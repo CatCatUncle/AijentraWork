@@ -36,3 +36,6 @@ const metrics = read("docs/采用与反馈.md"); assert.ok(metrics.includes("缺
 for (const file of ["docs/index.html", "docs/zh/index.html"]) { const text = read(file); assert.match(text, /utm_source=website&amp;utm_medium=referral&amp;utm_campaign=first_result/); assert.ok(text.includes("#quick-start")); assert.ok(!text.includes("follow releases")); }
 count++; console.log("✓ Website links identify the reverse direction and point to the same first-success path");
 console.log(`README onboarding: ${count} checks passed`);
+
+// CI 已执行此套件，顺便防止文档站生成器重新写回旧地址。
+require("./docs-seo");

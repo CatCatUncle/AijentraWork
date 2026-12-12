@@ -1,9 +1,9 @@
 <p align="center"><img src="build/icon.png" width="64" alt="Aijentra Work"></p>
 <h1 align="center">Aijentra Work</h1>
 <p align="center">Aijentra Work was formerly <b>OpenWorkBuddy</b>. This is the same project. Existing installers and the <code>openworkbuddy</code> command keep the previous name. Aijentra Work is an independent project and is not affiliated with Tencent WorkBuddy.</p>
-<p align="center"><b>A local-first, self-hosted platform for building AI agents around your business workflows.</b><br>
-For people who prepare reports, decks, spreadsheets and documents, and teams that need self-hosting.<br>
-Choose your model, inspect execution, and review the delivered files.</p>
+<p align="center"><b>A local-first desktop AI agent for Mac and Windows, with self-hosting for teams.</b><br>
+Turn project notes and spreadsheets into editable presentations, documents and reports.<br>
+Use a local model, a cloud API or an existing Codex or Claude Code installation. Remote services receive the task data they need.</p>
 <p align="center"><a href="#quick-start"><b>▶ Make a project update deck</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">Download</a> · <a href="https://openworkbuddy.work/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">Project website</a> · <a href="#docs">Docs</a> · <a href="README.md">中文</a></p>
 <p align="center"><a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><img src="https://img.shields.io/github/v/release/CatCatUncle/AijentraWork?style=flat-square" alt="Published release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20NC-5b5ff7?style=flat-square" alt="PolyForm Noncommercial license"></a> <a href="https://github.com/CatCatUncle/AijentraWork/stargazers"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=flat-square&label=Star&color=5b5ff7" alt="Bookmark the project"></a></p>
 <p align="center"><a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28"></a></p>
@@ -44,7 +44,7 @@ and provide an openable file in the results panel.
 
 ```bash
 git clone https://github.com/CatCatUncle/AijentraWork.git
-cd Aijentra Work
+cd AijentraWork
 npm ci
 npm start
 ```
@@ -66,7 +66,7 @@ After the server starts, open <http://localhost:3800> and continue with steps 2�
 
 HTML embedded previews use isolated temporary storage (up to 64 MiB each for `localStorage` and `sessionStorage`, cleared when closed). For a web app that must keep records, choose **Open manually in browser** above the preview. It starts a loopback-only server and opens the current page in your browser, where data survives refreshes under that browser's native storage quota. Keep using the page's own export/backup feature for important data.
 
-Next, try the [core scenarios](#you-say-it-it-hands-you-the-file) or read the [user guide](https://openworkbuddy.work/guides/quick-start/). Star to bookmark the project; use **Watch → Custom → Releases** for release notifications.
+Next, try the [core scenarios](#you-say-it-it-hands-you-the-file) or read the [user guide](https://catcatuncle.github.io/AijentraWork/guides/user.html). Star to bookmark the project; use **Watch → Custom → Releases** for release notifications.
 
 Adjust font size, theme and density from the profile menu → Appearance.
 
@@ -231,7 +231,7 @@ Edit models, references and prompts on cards, compare versions and open Agent wh
 ## Put it on a server for your team: multi-user, self-hosted
 
 ```bash
-git clone https://github.com/CatCatUncle/AijentraWork.git && cd openworkbuddy
+git clone https://github.com/CatCatUncle/AijentraWork.git && cd AijentraWork
 bash deploy.sh --domain buddy.example.com # Docker + automatic HTTPS
 ```
 
@@ -358,7 +358,7 @@ First-success testing, timing definitions and missing metrics → [Adoption and 
 
 Most docs are in Chinese; the code and comments are the source of truth.
 
-Online guides: **[User guide](https://openworkbuddy.work/guides/quick-start/)** · **[Developer guide](https://openworkbuddy.work/developers/)** · [Bilingual project website](https://openworkbuddy.work/)
+Online guides: [Desktop user guide](https://catcatuncle.github.io/AijentraWork/guides/user.html) · [Developer guide](https://catcatuncle.github.io/AijentraWork/guides/developer.html) · [Project website](https://openworkbuddy.work/en/)
 
 | Doc | What's in it | Doc | What's in it |
 |---|---|---|---|
