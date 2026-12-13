@@ -7669,6 +7669,19 @@ const STREAM_CHECKS = `
   const ratio = naiveMs / splitMs;
   ok("比每帧重建整棵 DOM 快 " + ratio.toFixed(1) + " 倍（" + Math.round(naiveMs) + "ms → " + Math.round(splitMs) + "ms）", ratio > 1.5, naiveMs + " vs " + splitMs);
 
+  // 跨空行才闭合的链接不能走纯段落快路。正文定稿后的普通追加也要逐帧和全文一致。
+  for (const marker of ["普通段落", "[跨段链接"]) {
+    const probe = document.createElement("div");
+    probe._raw = "## 报告\\n\\n进度已经更新。\\n\\n".repeat(170) + marker + "\\n\\n" + "正文".repeat(240);
+    paintStream(probe);
+    const check = document.createElement("div");
+    for (const more of ["](https://example.org)", "\\n\\n**完成**", "\\n\\n- 下一项"]) {
+      probe._raw += more;
+      paintStream(probe);
+      check.innerHTML = renderMd(probe._raw, null, true);
+      ok("流式分段对照：" + marker + more.trim(), probe._split.done.innerHTML + probe._split.live.innerHTML === check.innerHTML);
+    }
+  }
   // 尾巴没变就别碰 DOM
   const liveNode = el._split.live.firstElementChild;
   paintStream(el);
@@ -14244,7 +14257,7 @@ const laneHtml = (sideW) => "<!doctype html><meta charset='utf-8'><style>" + UI_
   + "<button id='toggle-files'><span id='session-file-count'>文件</span></button><aside style='width:" + sideW + "px'>"
   + "<div class='lane-tabs' id='lane-tabs' role='tablist' aria-label='工作线'></div>"
   // 标题行那个计数徽章也摆上：它现在有「平时不显示、过滤时才写」这条规矩，没有这个元素就验不了
-  + "<div class='side-label'><span class='sl-t'>任务历史</span><span class='sl-n' id='hist-count'></span></div>"
+  + INDEX_SRC.slice(INDEX_SRC.lastIndexOf('<div class="side-label">', INDEX_SRC.indexOf('id="hist-find"')), INDEX_SRC.indexOf('<div id="history">'))
   + "<div id='history'></div></aside><button id='new-task'>新任务</button></body>";
 
 // ================= 侧栏：主次分明 + 任务历史可拖 =================
@@ -14456,6 +14469,7 @@ const SIDEBAR_CHECKS = `
 const LANE_HTML = laneHtml(250);
 const LANE_NARROW_HTML = laneHtml(180);
 const LANE_STUBS = [
+  "var imeKey = e => e.isComposing || e.keyCode === 229;",
   IC_STUB,
   "var esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');",
   "var stripSceneTag = (s) => String(s || '');",
@@ -14679,6 +14693,26 @@ const LANE_CHECKS = `
 
   byLane("cli").click();
 
+  const findBtn = document.getElementById("hist-find"), searchBox = document.getElementById("hist-q");
+  const press = (key, isComposing = false) => searchBox.dispatchEvent(new KeyboardEvent("keydown", { key, isComposing, bubbles:true }));
+  sessions[0].files = 2;
+  sessions[1].pinned_at = 1;
+  findBtn.click();
+  document.querySelector('[data-scope="files"]').click();
+  ok("没有关键词也能找产出过文件的任务", ids() === "k1" && document.activeElement === searchBox, ids());
+  document.querySelector('[data-scope="pinned"]').click();
+  ok("切到已置顶后，不残留文件筛选", ids() === "k2", ids());
+  press("Escape", true);
+  ok("输入法选词不关搜索", !searchBox.hidden);
+  press("ArrowDown");
+  ok("方向键选中可见任务", hist.querySelector(".key-pick")?.dataset.id === "k2");
+  let openedHit = "";
+  hist.addEventListener("click", e => { openedHit = e.target.dataset.id; }, {once:true});
+  press("Enter");
+  ok("回车打开当前选择", openedHit === "k2", openedHit);
+  press("Escape");
+  ok("关闭搜索恢复列表和焦点", searchBox.hidden && document.activeElement === findBtn && histScope === "" && !hist.querySelector(".key-pick") && ids().split(",").length === 2);
+
   // ---- ⑧ 空态：告诉人「怎么让它出现」，不是干巴巴一句没有任务 ----
   sessions = []; cliLiveRows = [];
   renderHistory();
@@ -14765,6 +14799,9 @@ const LANE_CHECKS = `
     bgs.join(" / "));
   ok("注意力·等你（黄）和出错（红）的颜色分得开", bgs[3] !== bgs[1], bgs.join(" / "));
   syncAttentionInbox();
+  ok("收件箱·关闭时只更新角标，不创建通知行", document.getElementById("inbox-count").textContent === "3"
+    && !document.querySelector("#attention-inbox .inbox-row"));
+  document.getElementById("inbox-toggle").click();
   const inboxRows = [...document.querySelectorAll("#attention-inbox .inbox-row")];
   ok("收件箱·时间倒序，执行状态不抢占新消息", inboxRows.map((r) => r.dataset.inboxId).join() === "a1,a2,a3,a4", inboxRows.map((r) => r.dataset.inboxId).join());
   ok("收件箱·状态各自可辨，干净任务不列入", inboxRows.map((r) => r.dataset.state).join() === "running,error,unseen,ask" && !inboxRows.some((r) => r.dataset.inboxId === "a5"), inboxRows.map((r) => r.dataset.state).join());
@@ -14774,6 +14811,8 @@ const LANE_CHECKS = `
   scheduleInboxById.set("run-alone", { id: "run-alone", name: "独立排期结果", session_id: "schedule-session" });
   scheduleInboxRows = [{ id: "__schedule__:run-alone", title: "独立排期结果", state: "unseen", status: "定时任务已完成", at: 9 }];
   syncAttentionInbox();
+  ok("收件箱·关闭后刷新释放旧行", !document.querySelector("#attention-inbox .inbox-row"));
+  document.getElementById("inbox-toggle").click();
   const scheduleInboxRow = document.querySelector('[data-inbox-id="__schedule__:run-alone"]');
   ok("收件箱·独立排期结果也能进入列表", !!scheduleInboxRow && scheduleInboxRow.textContent.includes("定时任务已完成"));
   __OPENED.length = 0; scheduleInboxRow.click(); await Promise.resolve();
@@ -14902,6 +14941,13 @@ const HIST_KEYED_CHECKS = `
   ok("按行改·有题要答的顶到最上：顺序对、DOM 一字不差", same() && order() === "d,a,b,c", order());
   ok("按行改·挪位置不重建：a/b/c 还是原节点", row("a") === A && row("b") === B2 && row("c") === C);
   attnForget("d");
+
+  sessions[1].files = 4;
+  renderHistory();
+  ok("按行改·原地更新文件数不会沿用旧提示", row("b").title.includes("4 个文件"));
+  sessions[1].pinned_at = 12;
+  renderHistory();
+  ok("按行改·原地置顶更新按钮和排序", row("b").querySelector(".hpin").getAttribute("aria-pressed") === "true" && order() === "b,a,c,d");
 
   // ③ 删掉 b：b 没了，其余不换
   sessions = sessions.filter((s) => s.id !== "b");

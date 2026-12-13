@@ -165,10 +165,22 @@ function printSessions(dir, count) {
   const { listSessions } = require("./src/cli/cli-sessions");
   let rows;
   try {
-    rows = listSessions(dir, count, { project: opts.project || "", search: opts.search || "" });
+    rows = listSessions(dir, count, { project: opts.project || "", search: opts.search || "",
+      pinned: opts.pinned, withFiles: opts.withFiles });
   } catch {
     process.stderr.write(red("无法读取会话目录，请用 openworkbuddy paths sessions 确认位置和权限。\n"));
     process.exitCode = 1;
+    return;
+  }
+  // 人读的列表不让会话标题换行或改写终端；JSON 保留原始文字。
+  const line = (s) => String(s).replace(/[\x00-\x1f\x7f-\x9f\u2028\u2029]+/g, " ").trim();
+  if (opts.ids) {
+    if (rows.some((r) => !r.id || line(r.id) !== r.id)) {
+      process.stderr.write("会话 ID 含控制字符或首尾空格，请用 --json 查看。\n");
+      process.exitCode = 1;
+      return;
+    }
+    for (const r of rows) process.stdout.write(r.id + "\n");
     return;
   }
   if (opts.json) {
@@ -179,14 +191,14 @@ function printSessions(dir, count) {
     return;
   }
   if (!rows.length) {
-    const empty = opts.search ? "没有匹配的会话" : opts.project ? `项目「${opts.project}」还没有会话` : "还没有任何会话";
+    const empty = opts.search || opts.pinned || opts.withFiles ? "没有匹配的会话" : opts.project ? `项目「${opts.project}」还没有会话` : "还没有任何会话";
     process.stdout.write(`（${empty}）\n`);
     return;
   }
   for (const r of rows) {
     const d = new Date(r.mtime), q = (n) => String(n).padStart(2, "0");
     const when = `${d.getFullYear()}-${q(d.getMonth() + 1)}-${q(d.getDate())} ${q(d.getHours())}:${q(d.getMinutes())}`;
-    process.stdout.write(`${r.id}  ${when}  ${r.from}  ${String(r.turns).padStart(3)} 轮  ${r.title}${r.engine ? dim("  [" + r.engine + "]") : ""}\n`);
+    process.stdout.write(`${line(r.id)}  ${when}  ${r.from}  ${String(r.turns).padStart(3)} 轮  ${line(r.title)}${r.engine ? dim("  [" + line(r.engine) + "]") : ""}\n`);
   }
   process.stdout.write(dim('\n续接：openworkbuddy resume <id> "接着做…"；不给 id 就接最近动过的那个（桌面开的也能接）\n'));
 }
@@ -195,7 +207,7 @@ if (parsed.subcommand === "sessions" || (!parsed.subcommand && opts.list)) {
   const { dataPath } = require("./src/platform/paths");
   const count = words[1] === undefined ? opts.list || 10 : Number(words[1]);
   if (words.length > 2 || !Number.isSafeInteger(count) || count <= 0 || (words[1] !== undefined && !/^\d+$/.test(words[1]))) {
-    process.stderr.write(red("用法：openworkbuddy sessions [正整数] [--search <关键词>] [--project <项目名>] [--json]\n"));
+    process.stderr.write(red("用法：openworkbuddy sessions [正整数] [--search <关键词>] [--project <项目名>] [--pinned] [--with-files] [--ids|--json]\n"));
     process.exit(2);
   }
   if (opts.project) {

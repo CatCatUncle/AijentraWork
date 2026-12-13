@@ -6141,6 +6141,19 @@ function testPathSafety() {
  *    它一抛，整条任务就跟着炸）；② desktop_pet 工具在服务端模式下必须如实报错，绝不能假装做好了。
  */
 async function testDesktopPet() {
+  const { spawnSync } = require("child_process");
+  const headless = spawnSync(process.execPath, ["-e", `
+    const assert = require("node:assert/strict");
+    const loader = require("node:module"), load = loader._load;
+    let attempted = false;
+    loader._load = function (name, ...args) {
+      if (name === "electron") { attempted = true; throw new Error("desktop binary absent"); }
+      return load.call(this, name, ...args);
+    };
+    assert.equal(require(process.argv[1]).create(), null);
+    assert.equal(attempted, false, "纯 Node 不应加载会按需下载桌面二进制的 Electron 模块");
+  `, modPath("pet")], { encoding: "utf8", timeout: 5000 });
+  assert.strictEqual(headless.status, 0, headless.stderr || String(headless.error || ""));
   const pet = require(modPath("pet"));
   // ① 空壳降级：全套方法在纯 node 下都得安静地什么都不做
   assert.strictEqual(pet.create(), null, "纯 node 模式不该真造出宠物窗口");
@@ -8254,12 +8267,12 @@ async function testSessionSearchLive() {
     if (data) r.write(data);
     r.end();
   });
-  const search = async (port, cookie, q) =>
-    (await req(port, "GET", "/api/sessions/search?q=" + encodeURIComponent(q), null, cookie)).json || {};
+  const search = async (port, cookie, q, scope = "") =>
+    (await req(port, "GET", "/api/sessions/search?q=" + encodeURIComponent(q) + "&scope=" + scope, null, cookie)).json || {};
 
   // 三条会话：标题一律起得跟人会搜的词不沾边，逼着检索去翻正文和产出文件名
   const sessions = {
-    s_a1: { title: "本周工作小结", user: "", turns: [["帮我把这周的进展写成周报，发给主管", "好的，周报已经生成。"]], files: ["周报-0918.docx"] },
+    s_a1: { title: "本周工作小结", user: "", turns: [["帮我把这周的进展写成周报，发给主管", "好的，周报已经生成。"]], files: [] },
     s_a2: { title: "表格清洗", user: "", turns: [["这个 csv 里有很多重复的行，帮我挑出来去掉", "已去重，共删除 128 行。"]], files: ["清洗结果.xlsx"] },
     s_b1: { title: "别人的活儿", user: "", turns: [["帮我把这周的进展写成周报", "好。"]], files: ["周报-别人的.docx"] },
   };
@@ -8297,7 +8310,7 @@ async function testSessionSearchLive() {
         ] });
       }
       fs.writeFileSync(path.join(dir, id + ".json"), JSON.stringify({
-        title: s.title, user: s.user, transcript, history: [], updated_at: Date.now(), lane: "work",
+        title: s.title, user: s.user, transcript, history: [], updated_at: Date.now(), lane: "work", pinned_at: id === "s_a1" ? 123 : 0,
       }));
     }
 
@@ -8312,6 +8325,13 @@ async function testSessionSearchLive() {
     // ② 产出文件名命中：只记得导出过一个 xlsx
     const r2 = await search(port, ca, "xlsx");
     assert(r2.hits.length === 1 && r2.hits[0].why === "产出文件", "文件名没进搜索范围：" + JSON.stringify(r2.hits).slice(0, 300));
+
+    const pinned = await search(port, ca, "周报", "pinned");
+    const withFiles = await search(port, ca, "xlsx", "files");
+    const excluded = await search(port, ca, "周报", "files");
+    assert(pinned.scanned === 1 && pinned.hits[0]?.id === "s_a1", "置顶结果或范围不对");
+    assert(withFiles.scanned === 1 && withFiles.hits[0]?.id === "s_a2", "有文件筛选没按实际产出过滤");
+    assert(excluded.scanned === 1 && excluded.hits.length === 0, "筛选后不能包含其他用户或无文件会话");
 
     // ③ 没走语义要明说，不许悄悄降级
     assert(r2.semantic === false && /没走/.test(r2.note || ""),
@@ -8330,6 +8350,18 @@ async function testSessionSearchLive() {
     // ⑤ 反向对照：不相干的词一条都不给
     const r5 = await search(port, ca, "今天天气怎么样");
     assert((r5.hits || []).length === 0, "不相干的词也硬凑了几条出来：" + JSON.stringify(r5.hits).slice(0, 200));
+
+    // 热缓存不能让筛选继续显示已更新或已删除的会话。
+    const changedPath = path.join(dir, "s_a2.json");
+    const changedSession = JSON.parse(fs.readFileSync(changedPath, "utf8"));
+    changedSession.transcript = [{ type: "user", text: "橙子库存" }];
+    fs.writeFileSync(changedPath, JSON.stringify(changedSession));
+    fs.utimesSync(changedPath, 1600000000, 1600000000);
+    const changedHit = await search(port, ca, "橙子库存");
+    assert(changedHit.hits[0]?.id === "s_a2" && (await search(port, ca, "xlsx", "files")).scanned === 0,
+      "文件变化后没有重建摘要或产出筛选");
+    fs.unlinkSync(changedPath);
+    assert((await search(port, ca, "橙子库存")).hits.length === 0, "已删除会话还在搜索里");
 
     // ⑥ 没登录就搜不了：这扇门跟别的门同一道闸
     const anon = await req(port, "GET", "/api/sessions/search?q=" + encodeURIComponent("周报"));
@@ -14077,8 +14109,8 @@ function releasePipelineDrift(src) {
 
   // —— 一键安装的用法说明里还留着占位符 = 照着复制的人拿到 404
   if (/<你的仓库>/.test(ish)) miss.push("install.sh 的 curl 用法说明里还是占位符仓库地址");
-  if (/pnpm install/.test(ish) && !/--no-frozen-lockfile/.test(ish)) {
-    miss.push("install.sh 走 pnpm 但没关 frozen-lockfile：仓库不带 pnpm-lock.yaml，CI 环境下会直接装不上");
+  if (!/^npm ci --include=dev\b/m.test(ish)) {
+    miss.push("install.sh 没按 package-lock.json 安装包含桌面开发环境的依赖");
   }
   if (/\[ -t 1 \]/.test(ish) && !/\[ -t 0 \]/.test(ish)) {
     miss.push("install.sh 的交互守卫只判 stdout：curl | bash 时 read 撞 EOF，set -e 会让脚本装完反而报失败");
@@ -14133,7 +14165,7 @@ function testReleasePipeline() {
     ["Linux 目标配了但流水线不打", { "package.json": src["package.json"].replace('"dist:mac"', '"dist:linux": "x",\n    "dist:mac"') }],
     ["AppImage 配了但上传路径不收它", { "electron-builder.config.js": src["electron-builder.config.js"].replace("portable: {", 'linux: { target: "AppImage" },\n  portable: {') }],
     ["curl 用法说明退回占位符", { "install.sh": src["install.sh"].replace("CatCatUncle/AijentraWork/main/install.sh", "<你的仓库>/main/install.sh") }],
-    ["pnpm 分支又吃 frozen-lockfile", { "install.sh": src["install.sh"].replace(" --no-frozen-lockfile", "") }],
+    ["一键安装不再使用锁文件", { "install.sh": src["install.sh"].replace("npm ci --include=dev", "npm install") }],
     ["curl | bash 装完反而报失败", { "install.sh": src["install.sh"].replace("[ -t 0 ] && ", "") }],
     ["「这一版改了什么」那个脚本没了", { "scripts/release-notes.js": "" }],
     ["算出来了却没摆进正文", { ".github/workflows/release.yml": src[".github/workflows/release.yml"].replace("${{ steps.notes.outputs.md }}", "") }],

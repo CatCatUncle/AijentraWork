@@ -27,16 +27,30 @@ const SNIP_PAD = 24;       // 命中片段前后各留这些字
 const LIT_BAND = 1;        // 字面命中比词面 / 语义高出的那一整档（见 rank 里的算分）
 
 /** 把一轮助手回复里的文字抠出来。事件流那种形状（events[]）和老的 {text} 都认 */
-function assistantText(turn) {
-  if (!turn) return "";
-  if (typeof turn.text === "string") return turn.text;
-  const evs = Array.isArray(turn.events) ? turn.events : [];
-  const out = [];
-  for (const e of evs) {
-    if (!e) continue;
-    if (e.type === "text" && e.delta) out.push(String(e.delta));
+function* assistantChunks(turn) {
+  if (!turn) return;
+  if (typeof turn.text === "string") { yield turn.text; return; }
+  for (const e of (Array.isArray(turn.events) ? turn.events : [])) {
+    if (!e || e.type !== "text") continue;
+    const delta = e.delta;
+    if (delta) yield String(delta);
   }
-  return out.join("");
+}
+function assistantText(turn) {
+  return [...assistantChunks(turn)].join("");
+}
+
+/** 等价于 assistantText(turn).trim().slice(0, limit)，只保留摘要需要的前缀。 */
+function assistantPrefix(turn, limit) {
+  let out = "";
+  for (const chunk of assistantChunks(turn)) {
+    const part = out ? chunk : chunk.trimStart();
+    const left = limit - out.length;
+    out += part.slice(0, left);
+    // 截点落在空白中：后面还有正文才是段内空格，否则要去掉末尾空白。
+    if (out.length === limit && (/\S$/.test(out) || /\S/.test(part.slice(left)))) return out;
+  }
+  return out.trimEnd();
 }
 
 /** 这趟产出过哪些文件。人记得住文件名的概率，比记得住标题高得多 */
@@ -57,28 +71,25 @@ function filesOf(sess) {
  * 人说的话排在前面、一句不删（到上限为止）——他要找的就是自己说过的那句；
  * 助手的回复只各取个开头，那是最啰嗦也最不好记的部分，整段收进来只会把人自己的话挤出去。
  */
-function digestOf(sess, max = MAX_DIGEST) {
+function digestOf(sess, max = MAX_DIGEST, names = undefined) {
   const t = Array.isArray(sess && sess.transcript) ? sess.transcript : [];
-  const mine = [];
-  const theirs = [];
-  for (const turn of t) {
-    if (!turn) continue;
-    if (turn.type === "user" && (turn.shown || turn.text)) mine.push(String(turn.shown || turn.text).trim()); // shown=人说的那句，text 可能前面拼着给模型的说明
-    else if (turn.type === "assistant") {
-      const s = assistantText(turn).trim();
-      if (s) theirs.push(s.slice(0, 160));
-    }
-  }
-  const files = filesOf(sess);
-  const parts = [];
-  if (files.length) parts.push(files.join(" "));
-  parts.push(...mine, ...theirs);
+  if (max <= 0) return "";
   let out = "";
-  for (const p of parts) {
-    const sep = out ? "\n" : "";
-    const room = max - out.length - sep.length;   // 分隔符也占位：不减它的话说好 4000，实际每多一段就超一个字
-    if (room <= 0) break;
-    out += sep + p.slice(0, room);
+  // 预算先给文件名和用户原话。只要已经填满，就不用再把流式回复拼成整段。
+  const room = () => max - out.length - (out ? 1 : 0);
+  const append = (s) => { out += (out ? "\n" : "") + s.slice(0, room()); };
+  const files = names || filesOf(sess);
+  if (files.length) append(files.join(" "));
+  for (const turn of t) {
+    if (room() <= 0) return out;
+    // shown 是人说的原话；text 可能拼着给模型的说明。
+    if (turn && turn.type === "user" && (turn.shown || turn.text)) append(String(turn.shown || turn.text).trim());
+  }
+  for (const turn of t) {
+    if (room() <= 0) break;
+    if (!turn || turn.type !== "assistant") continue;
+    const s = assistantPrefix(turn, Math.min(160, room()));
+    if (s) append(s);
   }
   return out;
 }

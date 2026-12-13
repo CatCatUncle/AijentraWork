@@ -40,7 +40,7 @@ and provide an openable file in the results panel.
 **Timing:** start when installation begins and stop when the first file opens and passes review. Record download, startup, model setup and task wait separately. Three minutes is a design target; actual time depends on network, model readiness and execution. No measured first-success rate has been published yet.
 
 <details>
-<summary><b>Run from source: Node.js 22+, npm and Git</b></summary>
+<summary><b>Run from source: Node.js 22.13+ on the 22.x line or 24+, plus npm and Git</b></summary>
 
 ```bash
 git clone https://github.com/CatCatUncle/AijentraWork.git
@@ -58,7 +58,7 @@ After the server starts, open <http://localhost:3800> and continue with steps 2�
 | Where it fails | Next step |
 |---|---|
 | The OS blocks first launch | Follow the OS-specific [launch instructions](docs/安装与启动.md) |
-| `npm ci` fails downloading Electron | Check network access and Node version; see [source troubleshooting](docs/安装与启动.md#启动时容易卡住的几件事) |
+| A download fails during setup or first desktop launch | Check network access and Node version; see [source troubleshooting](docs/安装与启动.md#启动时容易卡住的几件事) |
 | The server port is in use | macOS / Linux: `PORT=3801 npm start`; Windows cmd: `set PORT=3801 && npm start`; open the new port |
 | Model testing or the task returns an upstream error | Check the API URL, model ID, key and provider quota; see [model setup](docs/配置模型.md) |
 | The task waits for an answer or approval | Review the question or approval card above the input, or open the inbox |

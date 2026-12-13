@@ -165,7 +165,20 @@
   .side-label .sl-b .i { width: 13px; height: 13px; display: block; }
   /* 任务一多，翻列表不如打字。收起时完全不占位（hidden），按需才出现 */
   .hist-q { margin: 0 6px 4px 10px; padding: 5px 8px; border: 1px solid var(--owb-border); border-radius: var(--radius-md); background: var(--owb-bg); color: var(--owb-text); font-size: 12px; outline: none; }
-  .hist-q:focus { border-color: var(--owb-brand); }
+  .hist-q:focus { border-color: var(--owb-brand); box-shadow: 0 0 0 2px var(--owb-brand-weak); }
+  #hist-scopes { flex: none; margin: 2px 6px 4px 10px; }
+  #hist-scopes [role=group] { display: flex; padding: 2px; border-radius: var(--radius-md); background: var(--owb-bg-hover); }
+  #hist-scopes button, .hist-retry { flex: 1; padding: 4px 1px; min-height: 26px; cursor: pointer; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--owb-text-2); font-size: 11px; }
+  #hist-scopes button:hover { color: var(--owb-text); background: var(--owb-bg); }
+  #hist-scopes [aria-pressed=true], .hist-retry { color: var(--owb-brand-text); background: var(--owb-brand-weak); font-weight: 600; }
+  .hist-retry { padding: 3px 8px; }
+  #hist-selection { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #hist-keys { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: var(--owb-text-3); margin-top: 4px; line-height: 1.4; }
+  #history .hist-item.key-pick { outline: 2px solid var(--owb-brand); outline-offset: -2px; background: var(--owb-brand-weak); }
+  .hist-item.found { display: grid; grid-template-columns: minmax(0,1fr) auto; row-gap: 2px; }
+  .hist-item.found .hsnip, .hist-item.found .hit-meta { grid-column: 1/-1; overflow-wrap: anywhere; }
+  .hist-item.found .hit-meta { font-size: 11px; color: var(--owb-text-3); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .hist-item.found .ht { white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; color: var(--owb-text); }
   .hist-q::-webkit-search-cancel-button { cursor: pointer; }
   /* 横向的拖拽条，跟侧栏那条竖的同一个套路：热区 7px 好点中，平时只画一条淡线，
      悬停/拖动时才变成品牌色的短握把 */
@@ -3297,10 +3310,19 @@
   <div class="rsz-v" data-rszv="hist" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="拖动调整任务历史高度" title="拖动调整高度 · 双击恢复自适应"></div>
   <div class="side-label">
     <span class="sl-t">任务历史</span>
-    <span class="sl-n" id="hist-count"></span>
-    <button class="sl-b" id="hist-find" title="搜索任务历史" aria-label="搜索任务历史" aria-controls="hist-q" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-search"></use></svg></button>
+    <span class="sl-n" id="hist-count" aria-live="polite"></span>
+    <button class="sl-b" id="hist-find" title="搜索任务历史" aria-label="搜索任务历史" aria-controls="hist-q hist-scopes" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-search"></use></svg></button>
   </div>
-  <input id="hist-q" class="hist-q" type="search" placeholder="找任务：标题、说过的话、产出文件名…" hidden aria-label="搜索任务历史">
+  <input id="hist-q" class="hist-q" type="search" placeholder="找任务：标题、说过的话、产出文件名…" hidden aria-label="搜索任务历史" aria-controls="history" aria-describedby="hist-keys">
+  <div id="hist-scopes" hidden>
+    <div role="group" aria-label="筛选任务">
+      <button type="button" data-scope="" aria-pressed="true">全部</button>
+      <button type="button" data-scope="files" aria-pressed="false">有文件</button>
+      <button type="button" data-scope="pinned" aria-pressed="false">已置顶</button>
+    </div>
+    <div id="hist-keys">↑↓ 选择 · 回车打开 · Esc 关闭</div>
+    <div id="hist-selection" role="status"></div>
+  </div>
   <div id="history"></div>
   <div class="user-row" id="user-row" style="display:none">
     <div class="user-menu" id="user-menu"></div>

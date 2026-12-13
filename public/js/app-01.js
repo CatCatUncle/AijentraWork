@@ -920,9 +920,18 @@ function paintStream(el) {
     el.append(done, live);
     sp = el._split = { done, live, html: "", raw: "", live_html: null };
   }
+  // 只跨已验证的空行边界复用纯段落。能跨段的链接、SVG、代码围栏和裸语言名
+  // 都留给全文解析；每次推进切点时也仍按全文结果验证，收尾照旧整段渲染。
+  if (sp.plainHtml && sp.plainHtml === sp.html && el._raw.length - sp.raw.length <= STREAM_TAIL
+    && el._raw.startsWith(sp.raw) && el._raw[sp.raw.length] === "\n") {
+    const part = renderMd(el._raw.slice(sp.raw.length + 1), null, true);
+    const tail = part ? "\n" + part : "";
+    if (tail !== sp.live_html) { sp.live.innerHTML = tail; sp.live_html = tail; }
+    return;
+  }
   const html = renderMd(el._raw, null, true);
   if (!html.startsWith(sp.html)) { // 后来的字改了前面的排版：认赔，整块重来
-    sp.done.innerHTML = ""; sp.html = ""; sp.raw = ""; sp.live_html = null;
+    sp.done.innerHTML = ""; sp.html = ""; sp.raw = ""; sp.live_html = null; sp.plainHtml = null;
   }
   // 尾巴长了就把「空行之前、围栏闭合」的那一段固化进 done，之后每帧不再碰它
   if (el._raw.length - sp.raw.length > STREAM_TAIL) {
@@ -933,6 +942,7 @@ function paintStream(el) {
       if (html.startsWith(candHtml) && candHtml.startsWith(sp.html) && balancedHtml(candHtml)) {
         sp.done.insertAdjacentHTML("beforeend", candHtml.slice(sp.html.length));
         sp.html = candHtml; sp.raw = cand; sp.live_html = null;
+        sp.plainHtml = /[<`\x00\[]|^[^\S\n]*[a-z]+[^\S\n]*$/im.test(cand) ? null : candHtml;
       }
     }
   }
@@ -1624,7 +1634,8 @@ function createTurnUI(userText, turnMode, forSid, shown, into) {
     const el = ensureText();
     el._raw += delta;
     // 首段文字下一拍就画出来，后续每 100ms 合帧，只重写还在长的那一小截。
-    if (el._pend) return;
+    // 第一次脱离页面仍等一帧，兼容刚创建还没挂上的回合。已欠帧就等切回时 flush。
+    if (el._pend || (el._dirty && !el.isConnected)) return;
     el._pend = true;
     const delay = el.isConnected && !el._split ? 0 : 100;
     el._timer = setTimeout(() => {
@@ -1632,6 +1643,7 @@ function createTurnUI(userText, turnMode, forSid, shown, into) {
       // 后台对话的回合不在页面上（切走了），画了也没人看：只记一笔「欠一帧」，切回来时 flush 一次画完。
       // 2026-09-28 实测：6 个对话同时出字，每 100ms 一帧里 5/6 的排版花在看不见的 DOM 上，对话越多越卡
       if (!el.isConnected) { el._dirty = true; return; }
+      el._dirty = false;
       promoteTail(el); // 挪位置跟着渲染帧走，不在逐 chunk 的路上判
       paintStream(el);
       if (turnSid === sessionId) scrollBottom(); // 后台并行会话的增量不许滚动当前看的对话
@@ -2444,13 +2456,12 @@ function createTurnUI(userText, turnMode, forSid, shown, into) {
   /** 回合刚挂回页面（点回这条对话、刷新后接回）：后台期间欠下的那几帧一次画完。
    *  已经合回整块的段落 sealStream 当时就按全文画好了，这里只补还在长、又没排上帧的那一段 */
   const flush = () => {
-    for (const el of turn.querySelectorAll(".a-text")) {
-      if (!el._dirty) continue;
-      el._dirty = false;
-      if (el._sealed || el._pend) continue; // 已定稿的不用画；已经排上帧的等那一帧自己画
-      promoteTail(el);
-      paintStream(el);
-    }
+    // endText 已同步封存旧段，只有当前这一段能欠帧。长回合无需遍历所有历史节点。
+    const el = currentText;
+    if (!el || !el._dirty || el._sealed || el._pend) return;
+    el._dirty = false;
+    promoteTail(el);
+    paintStream(el);
   };
   /** 回放用：这一轮记录里的时间。直播时不调，按当下算 */
   function setTimes(userAt, replyAt) {

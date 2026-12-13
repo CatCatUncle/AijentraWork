@@ -75,6 +75,27 @@ console.log("\n① 摘要：人说的话在前，一句不删；助手的话只�
   ok(S.digestOf(周报, 20).length <= 20, "上限说多少就是多少");
   eq(S.digestOf(null), "", "（反向对照）喂 null 不炸，给空串");
   eq(S.digestOf({ transcript: "不是数组" }), "", "（反向对照）形状不对也不炸");
+  let decoded = 0;
+  const streamed = { type: "assistant", events: [
+    { type: "text", get delta() { decoded++; return "不该拼接的回复"; } },
+    { type: "files", files: [{ name: "a.txt" }] },
+  ] };
+  const transcript = [streamed, { type: "user", shown: "  优先看这句  ", text: "模型专用内容" }];
+  eq(S.digestOf({ transcript }, 11), "a.txt\n优先看这句", "文件名和用户原话填满预算时照样保留优先级");
+  eq(decoded, 0, "预算用完后不读取流式回复的正文");
+  eq(S.digestOf({ transcript }, 15), "a.txt\n优先看这句\n不该拼", "还有余量时才保留助手开头，计入换行");
+  const chunks = (...parts) => ({ type: "assistant", events: parts.map(delta => ({ type: "text", delta })) });
+  const longReply = chunks("  ", "甲".repeat(160));
+  longReply.events.push({ type: "text", get delta() { throw new Error("不应再读截点后的正文"); } },
+    { type: "files", files: [{ name: "last.pdf" }] });
+  eq(S.digestOf({ transcript: [longReply] }), "last.pdf\n" + "甲".repeat(160), "回复只读前缀，末尾文件仍能搜到");
+  eq(S.digestOf({ transcript: [chunks("　", "甲 ", "  ", "乙")] }, 3), "甲  ", "跨片段截在段内空白，空白原样保留");
+  eq(S.digestOf({ transcript: [chunks("  甲 ", " ", "　")] }, 3), "甲", "跨片段截在尾部空白，和整段 trim 一致");
+  const spaces = { transcript: [{ type: "user", text: "甲" }, { type: "user", text: "  " },
+    { type: "assistant", text: "  乙  " }] };
+  eq(S.digestOf(spaces), "甲\n\n乙", "保留用户空白轮次与旧版回复格式");
+  const veryMany = Array.from({ length: 200000 }, () => ({ type: "user", text: "甲" }));
+  eq(S.digestOf({ transcript: veryMany }, 3), "甲\n甲", "长会话不会把所有轮次铺成函数参数");
 }
 
 console.log("\n② 助手回复的两种形状都认得");
@@ -208,7 +229,7 @@ console.log("\n⑫ 服务端：接口在、走归属过滤、摘要变了就作�
   ok(/app\.get\("\/api\/sessions\/search"/.test(src), "★检索接口真的挂上去了★");
   const body = src.slice(src.indexOf('app.get("/api/sessions/search"'), src.indexOf('app.get("/api/sessions/search"') + 1800);
   ok(/ownSession\(req\.user/.test(body), "★搜索也过归属过滤★ 不过的话，搜索就成了绕过归属的后门");
-  ok(/ensureSessVectors\(\)\.then/.test(body) && !/await ensureSessVectors/.test(body),
+  ok(/ensureSessVectors\(rows\)\.then/.test(body) && !/await ensureSessVectors/.test(body),
     "★补算向量不 await★ await 的话第一次搜索要干等一轮网络请求，而字面那一路本来立刻就能出结果");
   ok(/searchNote/.test(body), "结果里带上那句实话");
   ok(/hit\.digest !== digest/.test(src) && /vec: changed \? null/.test(src),

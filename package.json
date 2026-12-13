@@ -1,13 +1,13 @@
 {
   "name": "openworkbuddy",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "description": "Aijentra Work（原 OpenWorkBuddy）— 本地桌面 AI Agent，支持自选模型、本机 CLI、团队自托管和可编辑的 PPTX、DOCX、XLSX 文件交付。",
   "keywords": ["aijentra-work", "openworkbuddy", "desktop-agent", "local-first", "office-automation", "self-hosted", "mcp", "cli"],
   "bugs": { "url": "https://github.com/CatCatUncle/AijentraWork/issues" },
   "type": "commonjs",
   "main": "electron-main.js",
   "engines": {
-    "node": ">=22"
+    "node": "^22.13.0 || >=24"
   },
   "scripts": {
     "start": "node server.js",

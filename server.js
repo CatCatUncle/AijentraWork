@@ -1032,7 +1032,8 @@ function saveSessIndex() {
   }, 2000);
   if (sessIndexTimer.unref) sessIndexTimer.unref(); // 测试里起完就关的进程，别被这个定时器吊住
 }
-function listSessionsOnDisk() {
+// 检索与侧栏共用目录快照。回调同步消费刚读出的会话，不把整份正文留在缓存里。
+function listSessionsOnDisk(scan) {
   loadSessIndex();
   let names = [];
   try { names = fs.readdirSync(SESS_DIR).filter((n) => n.endsWith(".json")); } catch { return []; }
@@ -1053,21 +1054,27 @@ function listSessionsOnDisk() {
             hit.row.created_at = new Date(Number(hit.row.at) || mtime).toISOString();
             sessIndexDirty = true;
           }
-          rows.push(hit.row);
+          if (scan) scan.visit(n, hit.row, mtime);
+          else rows.push(hit.row);
           if (typeof hit.row.files !== "number") sessFilesTodo.add(n);
         }
         continue;
       }
       const data = store.readJson(path.join(SESS_DIR, n), null);
-      const row = sessionRow(id, data);
+      const files = scan && data ? sessSearch.filesOf(data) : null;
+      const row = sessionRow(id, data, files);
       sessMetaCache.set(n, { mtime, row });
       sessIndexDirty = true;
-      if (row) rows.push(row);
+      if (row && scan) scan.visit(n, row, mtime, data, files);
+      else if (row) rows.push(row);
       continue;
     }
-    const row = sessionRow(id, live);
-    if (row) rows.push(row);
+    const files = scan ? sessSearch.filesOf(live) : null;
+    const row = sessionRow(id, live, files);
+    if (row && scan) scan.visit(n, row, null, live, files);
+    else if (row) rows.push(row);
   }
+  if (scan) scan.finish(seen);
   for (const k of sessMetaCache.keys()) if (!seen.has(k)) { sessMetaCache.delete(k); sessIndexDirty = true; } // 删掉的会话别赖在缓存里
   rows.sort((a, b) => b.at - a.at);
   saveSessIndex();
@@ -1108,7 +1115,7 @@ function fillSessFilesLater() {
   };
   later(500);
 }
-function sessionRow(id, s) {
+function sessionRow(id, s, files) {
   // 一句话都没说过的空壳不进侧栏：点进去还是空的，只会让人以为「历史又乱了」
   if (!s || !Array.isArray(s.transcript) || !s.transcript.length) return null;
   // 定时任务跑出来的那段会话也不进侧栏：一天几十条 cron 会把真正的对话整个挤下去。
@@ -1133,7 +1140,7 @@ function sessionRow(id, s) {
     billing_scope: s.billing_scope === "team" ? "team" : "personal",
     engine: typeof s.engine === "string" ? s.engine : undefined,
     pinned_at: Number(s.pinned_at) > 0 ? Number(s.pinned_at) : undefined,
-    files: sessFileCount(s),
+    files: files ? files.length : sessFileCount(s),
   };
 }
 /**
@@ -9194,30 +9201,37 @@ function saveSessSearchIdx() {
   }, 2000);
   if (sessSearchTimer.unref) sessSearchTimer.unref();
 }
-/** 摘要索引跟盘上的文件对齐。只重读 mtime 变过的，没变的直接用缓存 */
-function sessSearchIndex() {
+/** 先按归属和筛选条件缩小范围，再读缺失的摘要；不能先取前 40 条再筛。 */
+function searchSessionRows(visible, scope) {
   const idx = loadSessSearchIdx();
-  let names = [];
-  try { names = fs.readdirSync(SESS_DIR).filter((n) => n.endsWith(".json")); } catch { return idx; }
-  const seen = new Set(names);
-  for (const n of names) {
-    const id = n.slice(0, -5);
-    let mtime = 0;
-    try { mtime = fs.statSync(path.join(SESS_DIR, n)).mtimeMs; } catch { continue; }
-    const live = sessions.get(id);
-    const hit = idx.rows[n];
-    if (!live && hit && hit.mtime === mtime) continue;
-    const data = live || store.readJson(path.join(SESS_DIR, n), null);
-    if (!data) { delete idx.rows[n]; sessSearchDirty = true; continue; }
-    const digest = sessSearch.digestOf(data);
-    // 正文变了，旧向量就作废——留着的话，搜出来的「意思相近」说的是这条会话上一版的意思
-    const changed = !hit || hit.digest !== digest;
-    idx.rows[n] = { mtime, digest, files: sessSearch.filesOf(data), vec: changed ? null : (hit.vec || null) };
-    sessSearchDirty = true;
-  }
-  for (const k of Object.keys(idx.rows)) if (!seen.has(k)) { delete idx.rows[k]; sessSearchDirty = true; }
+  const rows = [];
+  listSessionsOnDisk({
+    visit(n, m, mtime, data, files) {
+      if (!visible(m) || (scope === "pinned" && !m.pinned_at) || (scope === "files" && m.files === 0)) return;
+      const hit = idx.rows[n];
+      let r = hit;
+      // 内存中的会话可能还没写盘，不能把这版摘要算作任何磁盘版本的命中。
+      if (mtime === null || !hit || hit.mtime !== mtime) {
+        if (!data) data = store.readJson(path.join(SESS_DIR, n), null);
+        if (!data) return;
+        if (!files) files = sessSearch.filesOf(data);
+        const digest = sessSearch.digestOf(data, undefined, files);
+        const changed = !hit || hit.digest !== digest;
+        if (changed || hit.mtime !== mtime || hit.files?.length !== files.length || files.some((f, i) => f !== hit.files[i])) {
+          r = idx.rows[n] = { mtime, digest, files, vec: changed ? null : (hit.vec || null) };
+          sessSearchDirty = true;
+        }
+      }
+      if (scope === "files" && !r.files?.length) return;
+      rows.push({ id: m.id, title: m.title, at: m.at, turns: m.turns, lane: m.lane, project: m.project,
+        digest: r.digest, files: r.files || [], vec: r.vec || null });
+    },
+    finish(seen) {
+      for (const k of Object.keys(idx.rows)) if (!seen.has(k)) { delete idx.rows[k]; sessSearchDirty = true; }
+    },
+  });
   saveSessSearchIdx();
-  return idx;
+  return rows;
 }
 
 // 向量那一路：配了 embeddings 渠道才有。没有就只走字面 + 词面，并在结果里明说这一路没走——
@@ -9225,8 +9239,8 @@ function sessSearchIndex() {
 const SESS_VEC_MAX = 400;   // 只给最近这些条算向量：更早的靠字面找得到，而每条向量都是一次真花钱的调用
 function setSessEmbedder(fn) { sessEmbedder = typeof fn === "function" ? fn : null; }
 /** 后台补算向量。尽力而为：算不动就下次再说，绝不拖住一次搜索 */
-async function ensureSessVectors() {
-  if (!sessEmbedder || sessVecRunning) return { computed: 0 };
+async function ensureSessVectors(rows) {
+  if (!rows.length || !sessEmbedder || sessVecRunning) return { computed: 0 };
   sessVecRunning = true;
   try {
     const idx = loadSessSearchIdx();
@@ -9238,17 +9252,22 @@ async function ensureSessVectors() {
       if (idx.model !== sessEmbedder.model) { for (const r of Object.values(idx.rows)) if (r) r.vec = null; idx.model = sessEmbedder.model; }
     }
     if (!idx.model) idx.model = sessEmbedder.model;
-    const todo = Object.entries(idx.rows)
-      .filter(([, r]) => r && !r.vec)
-      .sort((a, b) => Number(b[1].mtime || 0) - Number(a[1].mtime || 0))
-      .slice(0, SESS_VEC_MAX);
+    // 只为这次可见且仍是同一版的摘要计算；探针可能刚刚作废了旧向量，须以索引为准。
+    const todo = rows.filter((r) => {
+      const hit = idx.rows[r.id + ".json"];
+      return hit && !hit.vec && hit.digest === r.digest;
+    }).sort((a, b) => b.at - a.at).slice(0, SESS_VEC_MAX)
+      .map((r) => [r.id + ".json", idx.rows[r.id + ".json"]]);
     let computed = 0;
     for (let i = 0; i < todo.length; i += 16) {
       const batch = todo.slice(i, i + 16);
       const out = await sessEmbedder(batch.map(([n, r]) => sessSearch.embedTextOf({ title: n.slice(0, -5), digest: r.digest })));
       if (!out) break;  // embedder 自己记失败次数并停用，这儿不重试
-      batch.forEach(([n], j) => { idx.rows[n].vec = out[j].map((x) => Math.round(x * 1e5) / 1e5); });
-      computed += batch.length;
+      batch.forEach(([n, row], j) => {
+        if (idx.rows[n] !== row) return;
+        row.vec = out[j].map((x) => Math.round(x * 1e5) / 1e5);
+        computed++;
+      });
     }
     if (computed) { sessSearchDirty = true; saveSessSearchIdx(); }
     return { computed };
@@ -9269,18 +9288,11 @@ async function queryVector(q) {
 app.get("/api/sessions/search", async (req, res) => {
   const q = String((req.query || {}).q || "").trim();
   if (!q) return res.json({ q: "", hits: [], semantic: false, note: "" });
-  const meta = new Map(listSessionsOnDisk().filter((r) => ownSession(req.user, r)).map((r) => [r.id, r]));
-  const idx = sessSearchIndex();
-  const rows = [];
-  for (const [n, r] of Object.entries(idx.rows)) {
-    const m = meta.get(n.slice(0, -5));
-    if (!m || !r) continue;   // 侧栏看不见的（别人的、空壳的）也搜不到：搜索不是绕过归属的后门
-    rows.push({ id: m.id, title: m.title, at: m.at, turns: m.turns, lane: m.lane, project: m.project, digest: r.digest, files: r.files || [], vec: r.vec || null });
-  }
+  const rows = searchSessionRows((r) => ownSession(req.user, r), req.query.scope);
   const withVec = rows.filter((r) => r.vec).length;
-  const qVec = await queryVector(q);
+  const qVec = rows.length ? await queryVector(q) : null;
   const hits = sessSearch.rank(rows, q, { qVec, limit: 40 });
-  ensureSessVectors().then((x) => { if (x.computed) console.log(`[任务检索] 补算了 ${x.computed} 条向量`); }).catch(() => {});
+  ensureSessVectors(rows).then((x) => { if (x.computed) console.log(`[任务检索] 补算了 ${x.computed} 条向量`); }).catch(() => {});
   res.json({
     q,
     scanned: rows.length,

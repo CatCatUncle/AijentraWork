@@ -1124,6 +1124,25 @@ function projectOfSession(s) {
      服务端那层 —— 慢 300ms 跟上，正文、产出文件名、意思相近的一起找，带命中片段回来。
    服务端那层回来了就接管，没回来 / 失败了就一直是本地这层兜着，绝不会出现「先空一下再有」。 */
 let histQuery = "";
+let histScope = "";
+let histPick = ""; // 键盘选中的是任务，不是排序位置；正文检索回来可能重新排序。
+function histPickKey(el) { return el.dataset.id || el.dataset.cli || ""; }
+function paintHistPick(host) {
+  const hint = document.getElementById("hist-keys");
+  if (!hint || hint.parentElement.hidden) return;
+  const old = host.querySelector(".key-pick");
+  const item = histPick && [...host.querySelectorAll(".hist-item")].find((el) => histPickKey(el) === histPick);
+  if (old !== item) old?.classList.remove("key-pick");
+  if (item && item !== old) {
+    item.classList.add("key-pick");
+    item.scrollIntoView({ block: "nearest" });
+  }
+  const status = document.getElementById("hist-selection");
+  const selected = item ? item.querySelector(".ht")?.textContent || "" : "";
+  if (status && status.textContent !== selected) status.textContent = selected;
+  const label = histQuery && !histHits && !histErr ? I18N.t("正在搜索全部项目…") : I18N.t("↑↓ 选择 · 回车打开 · Esc 关闭");
+  if (hint.textContent !== label) hint.textContent = label;
+}
 let histHits = null;      // 服务端搜索结果；null = 还没回来 / 没在搜
 let histScanned = null;   // 正文检索覆盖全部历史，和当前项目的标题筛选范围不同
 let histNote = "";        // 这次是靠什么找的，如实说
@@ -1144,9 +1163,12 @@ function histMatch(t) {
   return !q || String(t || "").toLowerCase().includes(q);
 }
 /** 新词先筛标题，再防抖查正文。换词或收起时，已在路上的结果也作废。 */
-function setHistQuery(value) {
+function setHistQuery(value, scope = histScope, force = false) {
   const q = value.trim();
-  if (q === histQuery) return;
+  if (!force && q === histQuery && scope === histScope) return;
+  histScope = scope;
+  histPick = "";
+  for (const b of document.querySelectorAll("#hist-scopes [data-scope]")) b.setAttribute("aria-pressed", String(b.dataset.scope === scope));
   clearTimeout(histTimer);
   const seq = ++histSeq;
   histSearchCtl?.abort();
@@ -1160,7 +1182,7 @@ function setHistQuery(value) {
   histTimer = setTimeout(async () => {
     const ctl = histSearchCtl = new AbortController();
     try {
-      const r = await fetch("/api/sessions/search?q=" + encodeURIComponent(q), { signal: ctl.signal });
+      const r = await fetch("/api/sessions/search?q=" + encodeURIComponent(q) + (scope ? "&scope=" + scope : ""), { signal: ctl.signal });
       if (!r.ok) throw new Error("HTTP " + r.status);
       const j = await r.json();
       if (seq !== histSeq) return;
@@ -1187,8 +1209,10 @@ function histHitRow(h, activeId) {
       ? esc(s.slice(0, sn.at)) + "<mark>" + esc(s.slice(sn.at, sn.at + sn.len)) + "</mark>" + esc(s.slice(sn.at + sn.len))
       : esc(s);
   }
+  const meta = [h.project, h.at ? new Date(h.at).toLocaleDateString() : ""].filter(Boolean).join(" · ");
   return `<div class="hist-item found ${h.id === activeId ? "active" : ""}" data-id="${esc(h.id)}" title="${esc(t)}">`
     + `<span class="ht">${esc(t)}</span><span class="hwhy">${esc(h.why || "")}</span>`
+    + (meta ? `<div class="hit-meta">${esc(meta)}</div>` : "")
     + (snip ? `<div class="hsnip">${snip}</div>` : "")
     + `</div>`;
 }
@@ -1203,7 +1227,7 @@ function histHitRow(h, activeId) {
  * 这里不做 rAF 合批：好几处调用完马上就读侧栏的顺序（nextAttn 按行序挑下一条），得同步落地。
  */
 function patchHistRows(host, rows, fallback) {
-  if (!rows.length) { host.innerHTML = fallback; return; }
+  if (!rows.length) { host.innerHTML = fallback; paintHistPick(host); return; }
   const old = new Map();
   for (const el of host.children) if (el._hk && !old.has(el._hk)) old.set(el._hk, el);
   const tpl = document.createElement("template");
@@ -1225,6 +1249,7 @@ function patchHistRows(host, rows, fallback) {
   const keep = new Set(next);
   for (const el of [...host.children]) if (!keep.has(el)) el.remove();
   next.forEach((el, i) => { if (host.children[i] !== el) host.insertBefore(el, host.children[i] || null); });
+  paintHistPick(host);
 }
 let pinnedFiles = [];
 let pinnedFilesRequest = 0;
@@ -1290,6 +1315,24 @@ function wirePinnedFileRows() {
     };
   });
 }
+// 会话会原地改标题、置顶和文件数；只在所有展示字段都没变时复用上次的行。
+// 提示点每次现算（题面能变），日期分组和排序仍由 renderHistory 处理。
+const histRowCache = new WeakMap();
+function historySessionRow(s, dot) {
+  const active = s.id === sessionId, pinned = !!s.pinned_at;
+  const project = activeLane === "cli" ? s.project || "未归属" : "";
+  const prev = histRowCache.get(s);
+  if (prev && prev.id === s.id && prev.title === s.title && prev.files === s.files
+    && prev.active === active && prev.pinned === pinned && prev.project === project && prev.dot === dot) return prev.row;
+  const title = stripSceneTag(s.title);
+  const tip = title + (s.files > 0 ? ` · 产出过 ${s.files} 个文件` : "");
+  const row = ["i:" + s.id,
+    `<div class="hist-item ${active ? "active" : ""}${pinned ? " pinned" : ""}" data-id="${esc(s.id)}" draggable="true" title="${esc(tip)}"><span class="ht">${esc(title)}</span>`
+    + (project ? `<span class="h-project" title="所属项目：${esc(project)}">${esc(project)}</span>` : "")
+    + histPinHtml(s) + dot + histMoreHtml(title) + "</div>"];
+  histRowCache.set(s, { id: s.id, title: s.title, files: s.files, active, pinned, project, dot, row });
+  return row;
+}
 function renderHistory() {
   syncSessionHeader();
   syncAttentionInbox();
@@ -1306,7 +1349,8 @@ function renderHistory() {
     histMenuSync();
     return;
   }
-  const list = all.filter((s) => histMatch(stripSceneTag(s.title)));
+  const list = all.filter((s) => (!histScope || (histScope === "files" ? s.files > 0 : s.pinned_at))
+    && (!histQuery || histMatch(stripSceneTag(s.title))));
   const cnt = document.getElementById("hist-count");
   // 只在过滤时写「命中/总数」。平时那个数字是纯噪音：「我有几条任务」从来不是
   // 用户打开侧栏要问的问题，而它占掉的正是标题行里最显眼的位置。
@@ -1315,8 +1359,7 @@ function renderHistory() {
   // 人扫一眼侧栏最想知道的就是「哪条在等我」，它沉在第八行，点亮了也等于没亮
   const askFirst = (id) => (attnPick(sessionAttn.get(id), false) === "ask" ? 0 : 1);
   for (const id of histStopping) if (!runningSessions.has(id)) histStopping.delete(id); // 真收尾了，「正在停」这个态跟着撤
-  const row = (s) => ["i:" + s.id,
-    `<div class="hist-item ${s.id === sessionId ? "active" : ""}${s.pinned_at ? " pinned" : ""}" data-id="${s.id}" draggable="true" title="${esc(stripSceneTag(s.title) + (s.files > 0 ? ` · 产出过 ${s.files} 个文件` : ""))}"><span class="ht">${esc(stripSceneTag(s.title))}</span>${activeLane === "cli" ? `<span class="h-project" title="所属项目：${esc(s.project || "未归属")}">${esc(s.project || "未归属")}</span>` : ""}${histPinHtml(s)}${attnDotHtml(s.id)}${histMoreHtml(s)}</div>`];
+  const row = (s) => historySessionRow(s, attnDotHtml(s.id));
   const sec = (k, label) => ["h:" + k, `<div class="hist-sec" data-sec="${k}">${esc(label)}</div>`];
   // 置顶的单独一组排最上面，按顶上去的先后（后顶的在上）
   const pinned = list.filter((s) => s.pinned_at).sort((a, b) => b.pinned_at - a.pinned_at);
@@ -1330,14 +1373,14 @@ function renderHistory() {
     if (g && g.k === k) g.rows.push(s); else days.push({ k, label, rows: [s] });
   }
   const rows = pinned.length ? [sec("pin", "已置顶"), ...pinned.map(row)] : [];
-  if (pinnedFiles.length) rows.push(sec("files", I18N.t("文件置顶")), ...pinnedFiles.map((f) => ["f:" + pinFileId(f), pinnedFileHtml(f)]));
+  if (!histScope && !histQuery && pinnedFiles.length) rows.push(sec("files", I18N.t("文件置顶")), ...pinnedFiles.map((f) => ["f:" + pinFileId(f), pinnedFileHtml(f)]));
   for (const g of days) rows.push(sec(g.k, g.label), ...g.rows.sort((a, b) => askFirst(a.id) - askFirst(b.id)).map(row));
   // 终端里正在跑的那几条，直接排在同一张列表的最上面，不再单开一撮。
   // 以前这里是「任务历史 → 10 → 终端里（openworkbuddy 命令行） → 才轮到内容」，三行铺垫才见着第一条任务。
   // 现在是一张列表：来路和状态用行内的小图标表示，正在跑的排前面，不为一种来路单开一节。
   // 「怎么一开始显示：任务历史 10 终端里（命令行） 然后是具体的内容了」（原话里是改名前的旧命令名）
   let head = [];
-  if (activeLane === "cli") {
+  if (!histScope && activeLane === "cli") {
     const known = new Set(all.map((s) => s.id));
     const live = cliLiveRows.filter((r) => !known.has(r.id) && histMatch(stripSceneTag(r.title) || "终端里的任务"));
     // 正在跑的排最前，其余按原顺序。翻列表的人要找的多半就是还在跑的那条
@@ -1359,12 +1402,13 @@ function renderHistory() {
   }
   const empty = histQuery.trim()
     ? esc(I18N.t("没有名字里带「{query}」的任务，正文还在找", { query: histQuery }))
+    : histScope ? esc(I18N.t(histScope === "files" ? "没有产出文件的任务" : "暂无置顶任务"))
     : (activeLane === "cli"
       ? "还没有终端任务。在终端跑 <code>openworkbuddy 你的活儿</code> 就会出现在这里。"
       : (projectsLocked ? "这条线上还没有任务" : "该项目在这条线上还没有任务"));
-  if (histQuery && histErr) rows.push(["s:error", `<div class="hist-note" role="status">${esc(histErr)}</div>`]);
+  if (histQuery && histErr) rows.push(["s:error", `<div class="hist-note" role="status">${esc(histErr)} <button class="hist-retry" type="button">${esc(I18N.t("重试"))}</button></div>`]);
   patchHistRows(host, head.concat(rows), `<div class="hist-empty">${empty}</div>`);
-  wirePinnedFileRows();
+  if (!histScope && !histQuery && pinnedFiles.length) wirePinnedFileRows();
   histMenuSync();
 }
 /**
@@ -1446,8 +1490,8 @@ function histPinHtml(s) {
   const label = s.pinned_at ? "取消置顶" : "置顶";
   return `<button type="button" class="hpin${s.pinned_at ? " on" : ""}" title="${label}" aria-label="${label}" aria-pressed="${!!s.pinned_at}">${ic("pin")}</button>`;
 }
-function histMoreHtml(s) {
-  const t = stripSceneTag(s.title) || "任务";
+function histMoreHtml(title) {
+  const t = title || "任务";
   // aria-expanded 开合时直接改在键上，不写进这段 HTML：写进去的话一开一合整行都得重建，焦点跟着丢
   return `<button type="button" class="hmore" aria-haspopup="menu" aria-expanded="false" title="更多操作" aria-label="${esc(`更多操作「${t}」`)}">${ic("ellipsis")}</button>`;
 }
@@ -1852,13 +1896,22 @@ async function stopRowRun(sid) {
 (function initHistFind() {
   const btn = document.getElementById("hist-find"), q = document.getElementById("hist-q");
   if (!btn || !q) return;
+  const scopes = document.getElementById("hist-scopes");
+  const host = document.getElementById("history");
   let composing = false;
   const open = (on) => {
     q.hidden = !on;
+    scopes.hidden = !on;
     btn.classList.toggle("on", on);
     btn.setAttribute("aria-expanded", on ? "true" : "false");
-    if (on) q.focus();
-    else { composing = false; q.value = ""; setHistQuery(""); }
+    if (on) { q.focus(); paintHistPick(host); }
+    else {
+      composing = false;
+      q.value = "";
+      histPick = "";
+      host.querySelector(".key-pick")?.classList.remove("key-pick");
+      setHistQuery("", "");
+    }
   };
   btn.addEventListener("click", () => open(q.hidden));
   q.addEventListener("compositionstart", () => { composing = true; });
@@ -1867,7 +1920,44 @@ async function stopRowRun(sid) {
     if (!q.hidden) setHistQuery(q.value);
   });
   q.addEventListener("input", (e) => { if (!q.hidden && !composing && !e.isComposing) setHistQuery(q.value); });
-  q.addEventListener("keydown", (e) => { if (e.key === "Escape" && !imeKey(e)) { open(false); btn.focus(); } });
+  scopes.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-scope]");
+    if (!b) return;
+    setHistQuery(q.value, b.dataset.scope);
+    q.focus();
+  });
+  host.addEventListener("click", (e) => {
+    if (!e.target.closest(".hist-retry")) return;
+    setHistQuery(q.value, histScope, true);
+    q.focus();
+  });
+  const onKey = (e) => {
+    if (imeKey(e)) return;
+    if (composing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      open(false);
+      btn.focus();
+      return;
+    }
+    if (e.target !== q || !["ArrowDown", "ArrowUp", "Enter"].includes(e.key)) return;
+    const items = [...host.querySelectorAll(".hist-item")];
+    if (!items.length) return;
+    e.preventDefault();
+    const i = items.findIndex((el) => histPickKey(el) === histPick);
+    if (e.key === "Enter") {
+      // 如果原先选中的那条已经消失，不能误开新排在第一的另一条。
+      if (!e.repeat && (i >= 0 || !histPick)) items[Math.max(0, i)].click();
+      return;
+    }
+    const down = e.key === "ArrowDown";
+    const pos = i < 0 ? (down ? 0 : items.length - 1) : (i + (down ? 1 : -1) + items.length) % items.length;
+    histPick = histPickKey(items[pos]);
+    paintHistPick(host);
+  };
+  q.addEventListener("keydown", onKey);
+  scopes.addEventListener("keydown", onKey);
 })();
 document.getElementById("history").addEventListener("click", async (e) => {
   const item = e.target.closest(".hist-item");
