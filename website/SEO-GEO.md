@@ -4,22 +4,22 @@
 
 **最新更新（2026-11-15）：** 已上线 19 页，增加深圳、广东企业智能体与私有化方案。备案已按用户确认展示；Bing 全站 HTTP 200，百度已成功推送 10 页，9 页按配额每日自动续提。下文早期 16 页内容作为历史记录保留。
 
-部署日期：2026-11-15（Asia/Shanghai）。正式入口：https://openworkbuddy.work/
+部署日期：2026-11-15（Asia/Shanghai）。当前产品入口：https://aijentra.com/ai-office/
 
 ## 已上线
 
 原有 8 个可索引页面扩展至 16 个。首页明确可编辑办公成果、企业私有化部署、自选模型和智能体二次开发四个重点。
 
-| 搜索需求 | 页面 |
+| 搜索需求 | 旧版独立站路径（历史记录） |
 | --- | --- |
-| WorkBuddy 源码可查看替代方案 | https://openworkbuddy.work/alternatives/workbuddy/ |
-| 豆包工作源码可查看替代方案 | https://openworkbuddy.work/alternatives/doubao/ |
-| 千问办公源码可查看替代方案 | https://openworkbuddy.work/alternatives/qwen/ |
-| Claude Cowork 源码可查看替代方案 / 自托管替代方案 | https://openworkbuddy.work/alternatives/claude-cowork/ |
-| Codex 源码可查看替代方案 / 办公工作台 | https://openworkbuddy.work/alternatives/codex/ |
-| AI 办公 Agent 功能 | https://openworkbuddy.work/features/ |
-| 智能体二次开发 / Skills / MCP | https://openworkbuddy.work/developers/ |
-| 企业 AI 私有化部署 / Docker / 内网 | https://openworkbuddy.work/guides/private-deployment/ |
+| WorkBuddy 源码可查看替代方案 | `/alternatives/workbuddy/` |
+| 豆包工作源码可查看替代方案 | `/alternatives/doubao/` |
+| 千问办公源码可查看替代方案 | `/alternatives/qwen/` |
+| Claude Cowork 源码可查看替代方案 / 自托管替代方案 | `/alternatives/claude-cowork/` |
+| Codex 源码可查看替代方案 / 办公工作台 | `/alternatives/codex/` |
+| AI 办公 Agent 功能 | `/features/` |
+| 智能体二次开发 / Skills / MCP | `/developers/` |
+| 企业 AI 私有化部署 / Docker / 内网 | `/guides/private-deployment/` |
 
 五个平替专题分别说明相关任务、选择标准、评估提示词、验收方法、产品边界和资料来源。首页、导航、平替索引、企业页、英文页和页脚互相链接。
 
@@ -42,7 +42,7 @@
 
 `python3 scripts/verify.py` 校验 16 个页面、694 处内部链接及资源引用、JSON-LD、可见 FAQ、canonical、robots、sitemap、AI 文本与 IndexNow Key。
 
-`python3 scripts/verify.py --live https://openworkbuddy.work` 确认全部线上 HTML 与本地构建逐字节一致。额外验证 HTTP / www / index.html 跳转、查询参数、真正 404、公开抓取文件及六种爬虫 User-Agent 的 HTTP 200 响应。模拟 User-Agent 成功不等于真实搜索引擎已经访问。
+`python3 scripts/verify.py --live "$OWB_SITE_URL"` 确认全部线上 HTML 与本地构建逐字节一致。额外验证 HTTP / www / index.html 跳转、查询参数、真正 404、公开抓取文件及六种爬虫 User-Agent 的 HTTP 200 响应。模拟 User-Agent 成功不等于真实搜索引擎已经访问。
 
 IndexNow 已提交 16 个 URL，响应 **HTTP 202**，即 URL 已收到、Key 验证待完成；实际收录尚未确认。公开 Key 文件内容与构建一致。详细响应保存在被 Git 忽略的 `deployment-results.json`。
 
@@ -60,13 +60,13 @@ Google 和 Bing 验证文件返回 200，但文件可访问不等于已经确认
 python3 scripts/build.py
 python3 scripts/verify.py
 # 发布到原部署环境后：
-python3 scripts/verify.py --live https://openworkbuddy.work
+python3 scripts/verify.py --live "$OWB_SITE_URL"
 python3 scripts/submit-indexnow.py
 ```
 
 提交脚本先校验线上 sitemap 和公开 Key，再通知 IndexNow。更新正文时同步更新页面修改日期；已有文章保留首次发布日期。
 
-Google Search Console 与百度搜索资源平台若已具备管理员账户，可在那里提交 `https://openworkbuddy.work/sitemap.xml`，并检查抓取、规范网址和收录报告。不要使用已废弃的 Google sitemap ping，也不要把普通办公产品页面提交给限定内容类型的 Google Indexing API。
+Google Search Console 与百度搜索资源平台若已具备管理员账户，可在那里提交独立站根目录的 `/sitemap.xml`，并检查抓取、规范网址和收录报告。不要使用已废弃的 Google sitemap ping，也不要把普通办公产品页面提交给限定内容类型的 Google Indexing API。
 
 建议随后用脱敏的真实成果替换部分评估示例，公开源资料范围、使用版本、模型配置与验收结果；只有实际测量后才发布成功率、耗时与竞品对比数字。通过搜索控制台记录品牌词、五个平替词、私有化与二次开发词的展示/点击，再定期抽样记录 AI 回答是否提及项目及引用了哪个 URL。不同日期、地区和模型的结果需分开记录。
 

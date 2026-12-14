@@ -22,6 +22,7 @@ const ROOT = path.join(__dirname, "..");
 const DOCS = path.join(ROOT, "docs");
 const repo = require("../package.json").repository.url;
 const REPO = repo.replace(/\.git$/, "");
+const PRODUCT_URL = "https://aijentra.com/ai-office/";
 const SITE = "https://catcatuncle.github.io/" + REPO.split("/").pop() + "/";
 const stats = JSON.parse(fs.readFileSync(path.join(DOCS, "stats.json"), "utf8"));
 
@@ -215,8 +216,8 @@ function metadata(lang, { title, desc, url, alt, ld, home }) {
   const page = {
     "@context": "https://schema.org", "@type": home || ld ? "WebPage" : "TechArticle",
     "@id": url + "#page", url, name: title, headline: title, description: desc, inLanguage: zh ? "zh-CN" : "en",
-    about: { "@id": "https://openworkbuddy.work/#software", "@type": "SoftwareApplication", name: "Aijentra Work",
-      alternateName: ["OpenWorkBuddy", "艾景特工作"], url: "https://openworkbuddy.work/", license: REPO + "/blob/main/LICENSE" },
+    about: { "@id": PRODUCT_URL + "#software", "@type": "SoftwareApplication", name: "Aijentra Work",
+      alternateName: ["OpenWorkBuddy", "艾景特工作"], url: PRODUCT_URL, license: REPO + "/blob/main/LICENSE" },
     ...(ld ? { mainEntity: ld } : {}),
   };
   return `<title>${esc(title)}</title>

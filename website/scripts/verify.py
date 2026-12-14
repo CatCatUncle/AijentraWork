@@ -57,7 +57,7 @@ class Page(HTMLParser):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--directory', default=str(Path(__file__).resolve().parents[1] / 'dist'))
-    parser.add_argument('--live', help='Also compare deployed HTML with this build, e.g. https://openworkbuddy.work')
+    parser.add_argument('--live', help='Also compare deployed HTML with this build at the supplied site origin')
     args = parser.parse_args()
     out = Path(args.directory).resolve()
     ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}

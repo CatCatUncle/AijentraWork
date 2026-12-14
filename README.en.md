@@ -4,7 +4,7 @@
 <p align="center"><b>A local-first desktop AI agent for Mac and Windows, with self-hosting for teams.</b><br>
 Turn project notes and spreadsheets into editable presentations, documents and reports.<br>
 Use a local model, a cloud API or an existing Codex or Claude Code installation. Remote services receive the task data they need.</p>
-<p align="center"><a href="#quick-start"><b>▶ Make a project update deck</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">Download</a> · <a href="https://openworkbuddy.work/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">Project website</a> · <a href="#docs">Docs</a> · <a href="README.md">中文</a></p>
+<p align="center"><a href="#quick-start"><b>▶ Make a project update deck</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">Download</a> · <a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">Project website</a> · <a href="#docs">Docs</a> · <a href="README.md">中文</a></p>
 <p align="center"><a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><img src="https://img.shields.io/github/v/release/CatCatUncle/AijentraWork?style=flat-square" alt="Published release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20NC-5b5ff7?style=flat-square" alt="PolyForm Noncommercial license"></a> <a href="https://github.com/CatCatUncle/AijentraWork/stargazers"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=flat-square&label=Star&color=5b5ff7" alt="Bookmark the project"></a></p>
 <p align="center"><a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28"></a></p>
 <p align="center"><sub>Free for personal non-commercial use, schools and non-profits. Company and personal commercial use require a <a href="COMMERCIAL-LICENSE.md">commercial license</a>. To purchase: <a href="mailto:contact@aijentra.com">contact@aijentra.com</a> · WeChat: <b>agi_smith</b>. Model and media services have their own costs.</sub></p>
@@ -344,11 +344,11 @@ Looking for a **source-available alternative to Claude Cowork, Codex, Doubao or 
 
 | You use / you're looking for | Comparison |
 |---|---|
-| Claude Cowork | [Open-source Claude Cowork alternative — self-hosted, any model](https://openworkbuddy.work/alternatives/claude-cowork/) |
-| Codex | [Codex alternative for office work — and it can drive the Codex CLI](https://openworkbuddy.work/alternatives/codex/) |
-| Doubao | [Doubao office alternative — still runs Doubao models](https://openworkbuddy.work/alternatives/doubao/) |
-| Qwen | [Qwen office alternative — runs Qwen via DashScope or Ollama](https://openworkbuddy.work/alternatives/qwen/) |
-| DeepSeek | [DeepSeek agent harness — paste a key and it works](https://openworkbuddy.work/alternatives/) |
+| Claude Cowork | [Open-source Claude Cowork alternative — self-hosted, any model](https://catcatuncle.github.io/AijentraWork/alternatives/claude-cowork/) |
+| Codex | [Codex alternative for office work — and it can drive the Codex CLI](https://catcatuncle.github.io/AijentraWork/alternatives/codex/) |
+| Doubao | [Doubao office alternative — still runs Doubao models](https://catcatuncle.github.io/AijentraWork/alternatives/doubao/) |
+| Qwen | [Qwen office alternative — runs Qwen via DashScope or Ollama](https://catcatuncle.github.io/AijentraWork/alternatives/qwen/) |
+| DeepSeek | [DeepSeek agent harness — paste a key and it works](https://catcatuncle.github.io/AijentraWork/alternatives/deepseek-agent/) |
 
 Aijentra Work is an independent project under PolyForm Noncommercial 1.0.0, not affiliated with any of these companies. Commercial use requires a separate license.
 
@@ -358,7 +358,7 @@ First-success testing, timing definitions and missing metrics → [Adoption and 
 
 Most docs are in Chinese; the code and comments are the source of truth.
 
-Online guides: [Desktop user guide](https://catcatuncle.github.io/AijentraWork/guides/user.html) · [Developer guide](https://catcatuncle.github.io/AijentraWork/guides/developer.html) · [Project website](https://openworkbuddy.work/en/)
+Online guides: [Desktop user guide](https://catcatuncle.github.io/AijentraWork/guides/user.html) · [Developer guide](https://catcatuncle.github.io/AijentraWork/guides/developer.html) · [Project website](https://aijentra.com/ai-office/)
 
 | Doc | What's in it | Doc | What's in it |
 |---|---|---|---|

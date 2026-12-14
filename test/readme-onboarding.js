@@ -28,7 +28,7 @@ for (const [file, label, why, commercial] of [["README.md", "## 快速开始："
  assert.ok(prompt, file + ": a copyable presentation task is required");
  assert.equal(prompt[1] + "\n", read(file === "README.md" ? "examples/quick-start/task.md" : "examples/quick-start/task.en.md"), file + ": README and downloadable task must match");
  assert.ok(quick.includes("Craft")); assert.ok(quick.includes("examples/quick-start/"));
- assert.match(text, /utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result/);
+ assert.ok(text.slice(0, start).includes('href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result"'), file + ": first screen must link to the product page with referral tags");
  assert.ok(!text.includes('width="120"')); assert.ok(text.includes('src="docs/images/demo.gif"'));
  const mail = "contact@aijentra.com", wechat = "agi_smith";
  for (const [area, section] of [["first screen", text.slice(0, start)], ["commercial licensing", text.slice(text.indexOf(commercial))]]) {

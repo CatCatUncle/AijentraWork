@@ -56,7 +56,8 @@ function checkDocs() {
     assert.equal(ld.inLanguage, one(/<html lang="([^"]+)"/g));
     assert.equal(ld.about.name, "Aijentra Work");
     assert.equal(ld.about.license, "https://github.com/CatCatUncle/AijentraWork/blob/main/LICENSE");
-    assert.equal(ld.about["@id"], "https://openworkbuddy.work/#software");
+    assert.equal(ld.about.url, "https://aijentra.com/ai-office/");
+    assert.equal(ld.about["@id"], ld.about.url + "#software");
     assert.ok(ld.about.alternateName.includes("OpenWorkBuddy") && html.includes("PolyForm Noncommercial"));
     const rel = url.slice(SITE.length).replace(/^zh\//, "");
     const entry = entries.find((e) => e.includes("<loc>" + url + "</loc>"));

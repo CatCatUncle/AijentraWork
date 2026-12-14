@@ -4,7 +4,7 @@
 <p align="center"><b>一款运行在 Mac 和 Windows 上的本地桌面 AI Agent，也支持团队自托管。</b><br>
 读项目资料、整理表格、写周报，交付能继续编辑的 PPT、Word 和 Excel。<br>
 可接本机模型、云 API 或已有的 Codex、Claude Code。使用远程服务时，任务所需内容会发给相应服务商。</p>
-<p align="center"><a href="#quick-start"><b>▶ 做一份项目汇报 PPT</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">下载安装包</a> · <a href="https://openworkbuddy.work/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">项目网站</a> · <a href="#文档">文档</a> · <a href="README.en.md">English</a></p>
+<p align="center"><a href="#quick-start"><b>▶ 做一份项目汇报 PPT</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">下载安装包</a> · <a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">项目网站</a> · <a href="#文档">文档</a> · <a href="README.en.md">English</a></p>
 <p align="center"><a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><img src="https://img.shields.io/github/v/release/CatCatUncle/AijentraWork?style=flat-square" alt="正式发布版本"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20NC-5b5ff7?style=flat-square" alt="PolyForm Noncommercial 许可证"></a> <a href="https://github.com/CatCatUncle/AijentraWork/stargazers"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=flat-square&label=Star&color=5b5ff7" alt="收藏项目"></a></p>
 <p align="center"><a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28"></a></p>
 <p align="center"><sub>个人非商用、学校和公益机构免费；公司及个人商用须获 <a href="COMMERCIAL-LICENSE.md">商业授权</a>。购买授权：<a href="mailto:contact@aijentra.com">contact@aijentra.com</a> · 微信：<b>agi_smith</b>。模型与媒体服务的费用由所选服务商决定。</sub></p>
@@ -63,7 +63,7 @@ npm start
 | 任务在等批准或答复 | 查看输入框上方的审批卡或收件箱，处理后继续 |
 | 回复说完成但找不到文件 | 确认当前项目，在成果区和工作目录核对文件；让助理检查 `project-update.pptx`，不要直接把这次计作成功 |
 
-跑通后再试 [核心场景](#你说一句它交给你)，或阅读 [用户指南](https://openworkbuddy.work/guides/quick-start/)。觉得有用可以 Star 收藏；要收到新版本通知，设置 **Watch → Custom → Releases**。
+跑通后再试 [核心场景](#你说一句它交给你)，或阅读 [用户指南](https://catcatuncle.github.io/AijentraWork/zh/guides/user.html)。觉得有用可以 Star 收藏；要收到新版本通知，设置 **Watch → Custom → Releases**。
 
 字号、主题和显示密度可在「头像菜单 → 外观」调整。
 
@@ -384,11 +384,11 @@ openworkbuddy engines use claude-code # 换执行引擎：跑在你已经付过�
 
 | 你在用 / 在找 | 对比页 |
 |---|---|
-| Claude Cowork | [Claude Cowork 源码可查看替代方案：本机运行、模型可选](https://openworkbuddy.work/alternatives/claude-cowork/) |
-| Codex | [Codex 办公替代方案：交付的是文件，还能连接 Codex CLI](https://openworkbuddy.work/alternatives/codex/) |
-| 豆包办公 | [豆包办公替代方案：也能用豆包模型](https://openworkbuddy.work/alternatives/doubao/) |
-| 千问办公 | [千问办公替代方案：通义模型照样用](https://openworkbuddy.work/alternatives/qwen/) |
-| DeepSeek | [DeepSeek agent 外壳：填上 Key 就能干活](https://openworkbuddy.work/alternatives/) |
+| Claude Cowork | [Claude Cowork 源码可查看替代方案：本机运行、模型可选](https://catcatuncle.github.io/AijentraWork/zh/alternatives/claude-cowork/) |
+| Codex | [Codex 办公替代方案：交付的是文件，还能连接 Codex CLI](https://catcatuncle.github.io/AijentraWork/zh/alternatives/codex/) |
+| 豆包办公 | [豆包办公替代方案：也能用豆包模型](https://catcatuncle.github.io/AijentraWork/zh/alternatives/doubao/) |
+| 千问办公 | [千问办公替代方案：通义模型照样用](https://catcatuncle.github.io/AijentraWork/zh/alternatives/qwen/) |
+| DeepSeek | [DeepSeek agent 外壳：填上 Key 就能干活](https://catcatuncle.github.io/AijentraWork/zh/alternatives/deepseek-agent/) |
 
 Aijentra Work 是独立的源码可查看项目，按 PolyForm Noncommercial 1.0.0 授权，与上面这些公司没有关联。公司实际业务、个人商用和客户交付需购买商业授权。
 
@@ -396,7 +396,7 @@ Aijentra Work 是独立的源码可查看项目，按 PolyForm Noncommercial 1.0
 
 首次成功的试用流程、计时口径与缺失指标 → [采用与反馈](docs/采用与反馈.md)。
 
-在线文档：[快速开始](https://openworkbuddy.work/guides/quick-start/) · [桌面端用户指南](https://catcatuncle.github.io/AijentraWork/zh/guides/user.html) · [源码开发指南](https://catcatuncle.github.io/AijentraWork/zh/guides/developer.html) · [中英文项目网站](https://openworkbuddy.work/)
+在线文档：[快速开始](#quick-start) · [桌面端用户指南](https://catcatuncle.github.io/AijentraWork/zh/guides/user.html) · [源码开发指南](https://catcatuncle.github.io/AijentraWork/zh/guides/developer.html) · [中英文项目网站](https://aijentra.com/ai-office/)
 
 | 文档 | 一句话 | 文档 | 一句话 |
 |---|---|---|---|
