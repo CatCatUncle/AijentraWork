@@ -4,7 +4,7 @@
 <p align="center"><b>A local-first desktop AI agent for Mac and Windows, with self-hosting for teams.</b><br>
 Turn project notes and spreadsheets into editable presentations, documents and reports.<br>
 Use a local model, a cloud API or an existing Codex or Claude Code installation. Remote services receive the task data they need.</p>
-<p align="center"><a href="#quick-start"><b>▶ Make a project update deck</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">Download</a> · <a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">Project website</a> · <a href="#docs">Docs</a> · <a href="README.md">中文</a></p>
+<p align="center"><a href="#quick-start"><b>▶ Make a project update deck</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">Download</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.23.0">v0.23.0 release notes</a> · <a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">Project website</a> · <a href="#docs">Docs</a> · <a href="README.md">中文</a></p>
 <p align="center"><a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><img src="https://img.shields.io/github/v/release/CatCatUncle/AijentraWork?style=flat-square" alt="Published release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20NC-5b5ff7?style=flat-square" alt="PolyForm Noncommercial license"></a> <a href="https://github.com/CatCatUncle/AijentraWork/stargazers"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=flat-square&label=Star&color=5b5ff7" alt="Bookmark the project"></a></p>
 <p align="center"><a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28"></a></p>
 <p align="center"><sub>Free for personal non-commercial use, schools and non-profits. Company and personal commercial use require a <a href="COMMERCIAL-LICENSE.md">commercial license</a>. To purchase: <a href="mailto:contact@aijentra.com">contact@aijentra.com</a> · WeChat: <b>agi_smith</b>. Model and media services have their own costs.</sub></p>
@@ -18,7 +18,7 @@ Use a local model, a cloud API or an existing Codex or Claude Code installation.
 
 **Prerequisites:** a computer that can run the app and a usable model provider, installed local model, or authenticated local CLI. API use requires your own key. This example uses text and simple shapes; it needs no image/video model, messaging channel, or extra connector. Have PowerPoint, WPS or LibreOffice available to open and check the downloaded deck.
 
-1. **Install and launch.** Choose the macOS / Windows package for your architecture from [Releases](https://github.com/CatCatUncle/AijentraWork/releases/latest): Windows installer `*-win-setup.exe`, portable `*-win-x64-portable.exe` / `*-win-arm64-portable.exe`, or macOS `.dmg`. On Linux, use source below or [Docker deployment](docs/部署.md).
+1. **Install and launch.** On the [Releases page](https://github.com/CatCatUncle/AijentraWork/releases/latest), choose `*-win-setup.exe` for Windows. On a Mac, check **About This Mac**: use `*-mac-arm64.dmg` for Apple silicon or `*-mac-x64.dmg` for Intel. On Linux, use the source instructions below or [Docker](docs/部署.md).
 2. **Connect a model.** Register on first launch. In Settings → Models, enter the provider, exact model ID, API URL and key, then test the connection. An installed local CLI can also be selected under Settings → Agent.
 3. **Copy the task and open the result.** Select Craft mode and paste the task below. Preview or download `project-update.pptx` from the results panel, open it in presentation software and check all four slides. Then ask: “Turn the next-week plan on slide 4 into a two-column table. Keep the other slides unchanged.”
 
@@ -38,6 +38,16 @@ and provide an openable file in the results panel.
 **Success means:** a nonempty `project-update.pptx` exists on disk and opens in PowerPoint, WPS or LibreOffice; all four slides match the supplied facts, text is editable and nothing overflows; the follow-up updates slide 4 in the same file. A chat reply or successful installation alone does not satisfy this task. Copyable task files: [English](examples/quick-start/task.en.md) / [中文](examples/quick-start/task.md).
 
 **Timing:** start when installation begins and stop when the first file opens and passes review. Record download, startup, model setup and task wait separately. Three minutes is a design target; actual time depends on network, model readiness and execution. No measured first-success rate has been published yet.
+
+<details>
+<summary><b>Upgrading from an older version or using Windows portable</b></summary>
+
+- **Before updating**, let tasks finish, quit the app and back up your data folder: `~/OpenWorkBuddy` on macOS, `%USERPROFILE%\OpenWorkBuddy` on Windows, or your custom `OPENWORKBUDDY_HOME`.
+- **Installed app**: install the new build for your platform over the existing one. Installers still use the name `OpenWorkBuddy`. Keep your data folder name unchanged.
+- **Windows portable**: replace the executable with `*-win-x64-portable.exe` or `*-win-arm64-portable.exe` for your system. It extracts on each launch, so give it time to open.
+- **Verify your download** against `SHA256SUMS.txt` from the same release. Files ending in `.blockmap` or `.yml` are not installers.
+
+</details>
 
 <details>
 <summary><b>Run from source: Node.js 22.13+ on the 22.x line or 24+, plus npm and Git</b></summary>
@@ -65,6 +75,8 @@ After the server starts, open <http://localhost:3800> and continue with steps 2�
 | The reply says “done” but the file is missing | Check the active project and results folder; ask it to check `project-update.pptx`. Do not count this attempt as a success |
 
 HTML embedded previews use isolated temporary storage (up to 64 MiB each for `localStorage` and `sessionStorage`, cleared when closed). For a web app that must keep records, choose **Open manually in browser** above the preview. It starts a loopback-only server and opens the current page in your browser, where data survives refreshes under that browser's native storage quota. Keep using the page's own export/backup feature for important data.
+
+**Find the deck again:** open **Search task history** in the sidebar, choose **Files** and type `project-update.pptx`. Use ↑ / ↓ to select a conversation, Enter to open it and Esc to close search. Pin a frequent task to find it under **Pinned**.
 
 Next, try the [core scenarios](#you-say-it-it-hands-you-the-file) or read the [user guide](https://catcatuncle.github.io/AijentraWork/guides/user.html). Star to bookmark the project; use **Watch → Custom → Releases** for release notifications.
 
@@ -267,6 +279,8 @@ openworkbuddy paths config # print only the config path
 openworkbuddy models # list configured models and channels offline
 openworkbuddy models test "My Qwen gateway" # send one fixed ping to the selected channel
 openworkbuddy sessions --search "sales data" # search desktop and terminal sessions locally
+openworkbuddy sessions 5 --pinned --with-files # five most recent pinned sessions with files
+openworkbuddy sessions 1 --search "project-update.pptx" --with-files --ids # only the most recent matching session ID
 openworkbuddy run -m "My Qwen gateway" "write my weekly report" # select a named model for this run
 ```
 
@@ -286,6 +300,7 @@ The built-in Agent alternates model decisions and tool execution, with concurren
 
 ## What's new
 
+- **Dec 13** v0.23.0: Filter history by pinned tasks or generated files, open results with the keyboard and list session IDs in the CLI. Long replies and background conversations need less repeated rendering.
 - **Dec 6** v0.22.0: Branch conversations, delete individual replies, connect multiple messaging accounts, and search history more smoothly with Chinese input.
 - **Dec 4** v0.21.8: Allow unlimited task steps, resume Goal mode after run limits, and bundle a Windows console runtime for the CLI.
 - **Dec 2** v0.21.2: Use the up arrow on a queued message to send it to the running task with its attachments and notes.
