@@ -22,14 +22,22 @@
     const field = form.querySelector('[name="' + name + '"]');
     return field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement ? field.value.trim() : '';
   };
-  const deliverySelected = () => form.querySelector('[name="purpose"]:checked')?.getAttribute('value') === 'delivery';
+  const query = new URLSearchParams(location.search);
+  const options = Array.from(form.querySelectorAll('input[name="purpose"]'))
+    .filter((input) => input instanceof HTMLInputElement);
+  const requested = options.find((input) => input.value === query.get('purpose'));
+  if (requested) requested.checked = true;
+  const scenario = () => {
+    switch (options.find((item) => item.checked)?.value) {
+      case 'saas': return ['SaaS / 再分发', '例如：首批 10 个租户，预计 200 名使用者', '托管与再分发权、租户范围和品牌许可'];
+      case 'delivery': return ['给客户交付 / 产品集成', '例如：首期交付 2 家客户，各 1 套', '客户部署数量、二次开发和软件交付范围'];
+      default: return ['团队内部使用', '例如：先给 5 人试跑，后续团队约 30 人', '内部席位、部署范围与授权期限'];
+    }
+  };
+  const updatePurpose = () => { result.hidden = true; scale.placeholder = scenario()[1]; };
+  updatePurpose();
   form.addEventListener('input', () => { result.hidden = true; });
-  form.addEventListener('change', () => {
-    result.hidden = true;
-    scale.placeholder = deliverySelected()
-      ? '例如：先验证 1 个客户场景，计划服务约 10 家客户'
-      : '例如：先给 5 人试跑，后续团队约 30 人';
-  });
+  form.addEventListener('change', updatePurpose);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
@@ -43,13 +51,13 @@
       }
       return;
     }
-    const purpose = deliverySelected() ? '给客户交付 / 产品集成' : '团队内部使用';
+    const [purpose, , scope] = scenario();
     const source = new URLSearchParams(location.search).get('from');
-    const sourceNames = { video: '视频演示', homepage: '产品首页', enterprise: '企业方案', 'trial-guide': '项目试用与验收说明' };
+    const sourceNames = { company: '艾景特工作官网', github: 'GitHub 项目介绍', license: '商业授权页', video: '视频演示', homepage: '产品首页', enterprise: '企业方案', 'trial-guide': '项目试用与验收说明' };
     const sourceLabel = source && Object.prototype.hasOwnProperty.call(sourceNames, source)
       ? sourceNames[/** @type {keyof typeof sourceNames} */ (source)] : '';
     const text = [
-      'Aijentra Work 企业评估 / 一次任务试跑',
+      'Aijentra Work 商业授权与企业评估',
       '用途：' + purpose,
       '',
       '1. 要跑什么任务：\n' + value('task'),
@@ -57,7 +65,7 @@
       '3. 大约多少人或客户：' + value('scale'),
       '4. 什么时候要用：' + value('timeline'),
       '',
-      '希望围绕这项任务确认样例资料、试跑范围、验收方式与费用。',
+      '请确认' + scope + '，分列软件许可、可选实施维护与模型费用。',
       ...(sourceLabel ? ['来源：' + sourceLabel] : []),
     ].join('\n');
     brief.textContent = text;

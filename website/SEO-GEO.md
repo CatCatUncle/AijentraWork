@@ -91,3 +91,47 @@ GEO 文案改为可验证的内容与抓取说明，不承诺固定排名或 AI 
 本地构建验证：21 页、1043 处内部链接和资源引用通过 `python3 scripts/verify.py`。本轮线上发布后将补充线上一致性结果。
 
 参考：[Google AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)、[Google AI search optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)、[OpenAI crawler documentation](https://developers.openai.com/api/docs/bots)。
+
+## 企业自建 AI 内容簇（2026-12-12）
+
+正式网站继续使用 `https://openworkbuddy.work/`，项目名称统一为 Aijentra Work（艾景特工作），OpenWorkBuddy 保留为历史别名，不改域名、下载地址或 CLI。保留线上原有 23 个可索引 URL（含中英文 About），新增 2 个：
+
+- `/guides/enterprise-ai-system/`：SaaS、自托管和自行开发的选型、五层架构、脱敏试点和验收。
+- `/faq/`：品牌归属、部署与出网、二次开发、文件交付、试用及经常混淆的商业条件。
+
+原路径 `/guides/private-deployment/` 增加部署后试点并修正克隆目录；`/developers/` 增加从企业目标选择 Skill、MCP、插件或源码扩展的入口。首页和页脚链接这些入口，About 文案保留来源与纠错办法。HTML、JSON-LD、sitemap、hreflang 与 AI 阅读索引使用同一实体和正式域名。本轮不发布客户案例，不承诺搜索排名或 AI 引用。
+
+正式站走原 Nginx 静态站发布流程。发布目录：`/var/www/openworkbuddy/releases/20261212-aijentra-geo`；上一版 `20261209-aijentra-repo` 保留。官网独立构建及实网逐页内容比对验证通过：25 页、1340 处内部链接与资源引用。
+
+## 2026-12-12 第二次更新：实测、引用与搜索验证
+
+- 文章引用从可见正文中的项目文件、指定版本的实测源码、竞品官方页和实测报告提取。不要把一份 README 当作所有文章的证据。五个选型页各有独立任务与反例，未声称已运行竞品。
+- 中英文记录：/evidence/office-file-test/ 与 /en/evidence/office-file-test/。website/evidence 中保存样表、脚本和固定快照结果。测试时使用隔离工作目录内的已有依赖副本；脚本只检查工具读取，不代表模型准确率、客户案例或部署验收。更新时建立新版本的证据目录，核对输入和原始输出，不要仅替换日期或版本。
+- 本地重新构建：在仓库根目录执行 python3 website/scripts/build.py 和 python3 website/scripts/verify.py。构建需要 Pillow、原机字体和原有 docs/images/demo.mp4；独立工作树须另行复制未跟踪的演示文件。
+- 验收：27 页、18 篇技术文章。中英文互链和日期与 sitemap 对齐；核对正文可见引用、JSON、XLSX 和复现脚本哈希。线上检查增加 --live https://openworkbuddy.work，验证页面、抓取文件、证据和站长验证文件。工具输出中的状态码不等同于搜索展示、点击或 AI 引用。
+- 参考：https://developers.google.com/search/docs/fundamentals/creating-helpful-content 和 https://developers.google.com/search/docs/fundamentals/ai-optimization-guide 。
+
+## 本地桌面 Agent（本地构建，未发布）
+
+首页和中英文 README 先解释桌面工作流。企业自托管、授权与开发资料保留独立入口。桌面版下载指向项目 Releases，无弹窗推广、自动分享、用户追踪或会话导出。
+
+| 用户的问题 | 入口 | 可核对依据 |
+| --- | --- | --- |
+| Mac 或 Windows 选哪个包？ | /guides/local-desktop-agent/#install | Releases 与 docs/安装与启动.md，Linux 区分源码和 Docker |
+| 接本机 CLI 是否离线？ | /guides/local-desktop-agent/#models | 区分模型推理、工具调用和本地工作区 |
+| 历史找不到，文件在哪？ | /guides/local-desktop-agent/#data | src/platform/paths.js 和 openworkbuddy paths |
+| How do I find past work without a model? | /en/guides/local-desktop-agent/#history | src/cli/cli-sessions.js 和 docs/命令行用法.md |
+
+复核：在 website 目录运行 python3 scripts/build.py 和 python3 scripts/verify.py。验证 29 个页面的正式 URL、界面可见 FAQ、社交预览字段、双向语言映射、站点地图日期和正文文本；安装说明禁止再出现默认克隆后进入旧目录。无本地 demo.mp4 时使用仓库内已有的 GIF。不要把本地构建结果或允许抓取当作已上线、已收录或被引用。
+
+发布后再检查：
+1. 实网逐页比对，抽查两个新增地址的状态码、canonical、语言切换和下载跳转。确认正常后再提交更新后的 sitemap。
+2. 分开记录品牌词（含旧名）和非品牌词（本地桌面 Agent、Mac 办公 Agent、CLI 会话路径）的展示、点击、落地页与下载跳转。无下载事件数据时记为缺失，不拿 GitHub 总下载量代替来源归因。
+3. 每周用表中的原问题做一次中英文抽查，记录日期、平台、是否引用项目页、回答是否混淆本机与离线、来源地址。按 28 天窗口比较；没有命中时先改善答案和原始依据，不批量生成近义页面。
+
+
+## 2026-12-16 企业授权入口
+
+- 中文产品名为艾景特工作，英文为 Aijentra Work。OpenWorkBuddy 只标记项目沿革和兼容命令。与腾讯 WorkBuddy 无隶属关系。
+- 公司站 /ai-office/#licensing 解释企业内用、客户交付和 SaaS。项目站 /commercial-license/ 说明试用、授权与报价准备；GitHub 保留许可原文。
+- /enterprise-evaluation/ 根据 purpose=internal、delivery、saas 预选场景，来源标记 from=company、github、license。需求在浏览器生成，用户自行选择是否发送。来源记录只适用于实际收到的需求，不能将页面访问当作成交。

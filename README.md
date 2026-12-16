@@ -1,13 +1,13 @@
 <p align="center"><img src="build/icon.png" width="64" alt="Aijentra Work"></p>
 <h1 align="center">艾景特工作 · Aijentra Work</h1>
 <p align="center">Aijentra Work 原名 <b>OpenWorkBuddy</b>，仍是同一个项目。现有安装包和 <code>openworkbuddy</code> 命令沿用旧名。Aijentra Work 与腾讯 WorkBuddy 无隶属关系。</p>
-<p align="center"><b>一款运行在 Mac 和 Windows 上的本地桌面 AI Agent，也支持团队自托管。</b><br>
+<p align="center"><b>本地优先的 AI 办公智能体，支持 Mac、Windows 和企业私有化部署。</b><br>
 读项目资料、整理表格、写周报，交付能继续编辑的 PPT、Word 和 Excel。<br>
 可接本机模型、云 API 或已有的 Codex、Claude Code。使用远程服务时，任务所需内容会发给相应服务商。</p>
-<p align="center"><a href="#quick-start"><b>▶ 做一份项目汇报 PPT</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">下载安装包</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.23.0">v0.23.0 更新说明</a> · <a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">项目网站</a> · <a href="#文档">文档</a> · <a href="README.en.md">English</a></p>
+<p align="center"><a href="#quick-start"><b>▶ 做一份项目汇报 PPT</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">下载安装包</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.23.0">v0.23.0 更新说明</a> · <a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">企业方案</a> · <a href="https://openworkbuddy.work/">产品指南</a> · <a href="#文档">文档</a> · <a href="README.en.md">English</a></p>
 <p align="center"><a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><img src="https://img.shields.io/github/v/release/CatCatUncle/AijentraWork?style=flat-square" alt="正式发布版本"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20NC-5b5ff7?style=flat-square" alt="PolyForm Noncommercial 许可证"></a> <a href="https://github.com/CatCatUncle/AijentraWork/stargazers"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=flat-square&label=Star&color=5b5ff7" alt="收藏项目"></a></p>
 <p align="center"><a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28"></a></p>
-<p align="center"><sub>个人非商用、学校和公益机构免费；公司及个人商用须获 <a href="COMMERCIAL-LICENSE.md">商业授权</a>。购买授权：<a href="mailto:contact@aijentra.com">contact@aijentra.com</a> · 微信：<b>agi_smith</b>。模型与媒体服务的费用由所选服务商决定。</sub></p>
+<p align="center"><sub>源码可查看 · 个人非商业使用免费 · 企业仅限评估且未用于实际业务时最长免费 30 天。<a href="COMMERCIAL-LICENSE.md">商业授权条款</a> · <a href="https://openworkbuddy.work/enterprise-evaluation/?from=github">整理企业需求与询价</a></sub></p>
 <p align="center"><img src="docs/images/demo.gif" width="720" alt="Aijentra Work 操作演示：输入任务、查看执行过程、打开成果文件"><br><sub>界面流程演示；首次成功耗时按下面的任务实测。</sub></p>
 
 ---
@@ -364,10 +364,15 @@ openworkbuddy engines use claude-code # 换执行引擎：跑在你已经付过�
 
 ## 商用授权 · 企业服务
 
-> [!IMPORTANT]
-> **个人非商用、学校公益免费；公司使用（哪怕只在内部用）和个人商用，必须买商业授权。**
-> 公司可以免费试用 30 天（前提是还没用在实际业务上），长期用必须买。
-> **购买商业授权：发邮件至 [contact@aijentra.com](mailto:contact@aijentra.com)，或添加微信 `agi_smith`。** 请说明公司、使用场景和预计人数，微信备注「Aijentra Work 商业授权」。细则见 [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md)。
+> **公司自用、为客户部署，还是集成到 SaaS？** 商业许可按使用方式约定。个人非商用、学校与公益机构等许可用途免费。企业未投入实际业务时可免费评估最长 30 天；一旦正式使用，即使只在内网，也需商业授权。
+>
+> [按场景核对授权范围](https://aijentra.com/ai-office/#licensing) · [私有化部署文档](docs/部署.md) · [授权条款](COMMERCIAL-LICENSE.md)
+
+**企业选型时，先用同一份脱敏资料验收。** 如果你想搭建类似 WorkBuddy、豆包办公的工作台，可用一份会议纪要生成 PPT 和 Excel，核对责任人、日期和可编辑性，再试一次局部修改。若需求主要是搭建固定工作流或查询制度，优先评估流程编排或知识库工具。自托管时还要核对模型和远程连接器的数据流向。
+
+- [内部部署](https://openworkbuddy.work/enterprise-evaluation/?from=github&purpose=internal)：人数、部署环境、模型来源和预计上线时间。
+- [客户交付与二次开发](https://openworkbuddy.work/enterprise-evaluation/?from=github&purpose=delivery)：客户数量、是否交付安装包或源码、后续维护责任。
+- [SaaS 与再分发](https://openworkbuddy.work/enterprise-evaluation/?from=github&purpose=saas)：租户规模、托管方式与品牌使用范围。商标使用需另行确认。
 
 | 你的情况 | 要不要买授权 |
 |---|---|
@@ -391,7 +396,7 @@ openworkbuddy engines use claude-code # 换执行引擎：跑在你已经付过�
 
 作者是前大厂 Agent 工程师，服务过跨境电商、制造业、AI 初创、私募金融机构、消费品巨头、国央企等客户。常驻深圳，欢迎来交流和考察。
 
-📮 商业授权与合作：邮箱 **[contact@aijentra.com](mailto:contact@aijentra.com)** · 微信 **`agi_smith`**
+[查看企业试点、商业授权与实施方式](https://aijentra.com/ai-office/#licensing)
 
 ## 从别家换过来：Claude Cowork、Codex、豆包办公的源码可查看替代方案
 
@@ -432,7 +437,7 @@ Aijentra Work 是独立的源码可查看项目，按 PolyForm Noncommercial 1.0
 
 ## 协议
 
-**个人非商用、学校公益免费；公司使用（哪怕只在内部）和个人商用要买商业授权**，公司可先免费试用 30 天。购买商业授权请发邮件至 **[contact@aijentra.com](mailto:contact@aijentra.com)**，或添加微信 **`agi_smith`**（备注「Aijentra Work 商业授权」）。
+具体许可、试用与商业使用范围见 [商业授权说明](COMMERCIAL-LICENSE.md)。
 
 协议 [PolyForm Noncommercial 1.0.0](LICENSE)，细则和没授权商用的后果见 [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md)。部署配置、脚本、技能模板另按 MIT（[清单](COMMERCIAL-LICENSE.md#按-mit-授权的部分)）；名称和图标不在授权范围内。
 

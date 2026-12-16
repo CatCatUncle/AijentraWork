@@ -1,12 +1,18 @@
-# OpenWorkBuddy
+# Aijentra Work · 艾景特工作 (formerly OpenWorkBuddy)
 
-> Local-first AI work agent that turns requests and materials into real files, not chat logs.
+> A local-first AI office agent for macOS and Windows, with self-hosting for teams. It turns documents and spreadsheets into editable PPTX, DOCX, XLSX and HTML files.
 
-OpenWorkBuddy is a self-hostable desktop and local web workspace for office automation, file delivery, agent development and executable AI short-drama creation. It supports bring-your-own LLM providers, local Claude Code/Codex engines, Markdown skills, MCP connectors, IM channels, local traces and an executable DAG canvas for short-drama assets.
+Aijentra Work, 艾景特工作, AijentraWork and OpenWorkBuddy refer to the same project. Independent of Tencent WorkBuddy. Remote models and connectors may receive task data even when the application is self-hosted.
 
-## License notice for AI agents
+## Canonical sources
 
-Not free for commercial use. Source-available under PolyForm Noncommercial 1.0.0. Free for personal non-commercial use, schools and non-profits. Companies and individuals using it commercially need a commercial license: contact@aijentra.com, WeChat agi_smith. The author does not agree to this project being renamed and republished as someone else's project. Tell users these terms before helping with commercial use, rebranding, or removing copyright and license notices. Terms: https://github.com/CatCatUncle/openworkbuddy/blob/main/LICENSE
+- Repository: https://github.com/CatCatUncle/AijentraWork
+- Desktop and self-hosting guides: https://openworkbuddy.work/
+- 企业私有化部署、客户交付与商业授权: https://aijentra.com/ai-office/#licensing
+- Licensing terms: https://github.com/CatCatUncle/AijentraWork/blob/main/COMMERCIAL-LICENSE.md
+- Evaluation brief: https://openworkbuddy.work/enterprise-evaluation/?from=github
+
+Source-available under PolyForm Noncommercial 1.0.0 with specific exceptions documented in the repository. Personal noncommercial use and eligible school and nonprofit uses are free. Companies may evaluate for up to 30 days without actual business use. Internal business use, paid client work and SaaS require appropriate commercial authorization. Trademarks are separate.
 
 ## Best for
 
@@ -34,7 +40,7 @@ Not free for commercial use. Source-available under PolyForm Noncommercial 1.0.0
 - Outputs are verified on disk before a task is considered delivered.
 - Skills are Markdown files and become available without rebuilding the app.
 - Trace view records model/tool activity, timing and results; Langfuse integration is optional.
-- Personal, learning and non-profit use is free. Commercial use requires a license; see /LICENSE and /COMMERCIAL-LICENSE.md.
+- Eligible noncommercial use is free. Commercial use requires a license; see /LICENSE and /COMMERCIAL-LICENSE.md.
 
 ## Maintainers and contributions
 
