@@ -1,6 +1,6 @@
 <p align="center"><img src="build/icon.png" width="64" alt="Aijentra Work"></p>
 <h1 align="center">艾景特工作 · Aijentra Work</h1>
-<p align="center">Aijentra Work 原名 <b>OpenWorkBuddy</b>，仍是同一个项目。现有安装包和 <code>openworkbuddy</code> 命令沿用旧名。Aijentra Work 与腾讯 WorkBuddy 无隶属关系。</p>
+<p align="center"><b>艾景特工作</b>也叫<b>艾景特办公</b>，英文名 Aijentra Work，原名 <b>OpenWorkBuddy</b>。现有安装包和 <code>openworkbuddy</code> 命令沿用旧名。Aijentra Work 与腾讯 WorkBuddy 无隶属关系。</p>
 <p align="center"><b>本地优先的 AI 办公智能体，支持 Mac、Windows 和企业私有化部署。</b><br>
 读项目资料、整理表格、写周报，交付能继续编辑的 PPT、Word 和 Excel。<br>
 可接本机模型、云 API 或已有的 Codex、Claude Code。使用远程服务时，任务所需内容会发给相应服务商。</p>

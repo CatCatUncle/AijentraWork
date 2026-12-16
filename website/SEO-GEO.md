@@ -132,6 +132,6 @@ GEO 文案改为可验证的内容与抓取说明，不承诺固定排名或 AI 
 
 ## 2026-12-16 企业授权入口
 
-- 中文产品名为艾景特工作，英文为 Aijentra Work。OpenWorkBuddy 只标记项目沿革和兼容命令。与腾讯 WorkBuddy 无隶属关系。
+- 中文主名为艾景特工作，兼容别名艾景特办公，英文为 Aijentra Work。两个中文名称指向同一产品、授权条款和代码仓库。OpenWorkBuddy 只标记项目沿革和兼容命令。与腾讯 WorkBuddy 无隶属关系。
 - 公司站 /ai-office/#licensing 解释企业内用、客户交付和 SaaS。项目站 /commercial-license/ 说明试用、授权与报价准备；GitHub 保留许可原文。
 - /enterprise-evaluation/ 根据 purpose=internal、delivery、saas 预选场景，来源标记 from=company、github、license。需求在浏览器生成，用户自行选择是否发送。来源记录只适用于实际收到的需求，不能将页面访问当作成交。

@@ -7,8 +7,8 @@ RELEASE_DAY = '2026-12-12'
 FAQ = [
     ('AI 读取 Excel 时怎么核对是否漏行？',
      '先记录工作表名称、总行数和实际返回区间，再用独立公式核算。Aijentra Work 的样表实测中，明细表含表头共 121 行，第 3 至 6 行合计 1,400，而全部 120 笔合计 726,000。样表是合成数据，测试的是工具读取范围，不是模型准确率。'),
-    ('Aijentra Work 和 OpenWorkBuddy 是同一个项目吗？',
-     '是。艾景特工作（Aijentra Work）原名 OpenWorkBuddy，由开发者猫叔维护。官网仍为 openworkbuddy.work；旧安装包和 CLI 可能仍使用 openworkbuddy。它与腾讯 WorkBuddy 无隶属关系。'),
+    ('艾景特工作、艾景特办公、OpenWorkBuddy 有什么区别？',
+     '艾景特工作和艾景特办公是同一个产品，英文名 Aijentra Work，原名 OpenWorkBuddy，由开发者猫叔维护。两个中文名称对应同一个仓库和同一份授权条款。官网仍为 openworkbuddy.work；旧安装包和 CLI 可能仍使用 openworkbuddy。它与腾讯 WorkBuddy 无隶属关系。'),
     ('企业自建 AI 系统一定要训练自己的模型吗？',
      '不需要。Aijentra Work 是可自行部署的 Agent 工作台，不是基础模型。企业可接入已有模型服务或本地模型，先验证任务交付，再决定是否要增加知识检索、连接器或专用模型。'),
     ('Aijentra Work 可以在企业内网部署吗？',
@@ -60,7 +60,7 @@ def publish_geo_pages(doc, gh, base):
          '<p><a href="/enterprise-evaluation/?from=enterprise-ai-system">申请企业评估</a> · <a href="/about/">维护者、资料与纠错</a></p>'),
     ], article=True, published=RELEASE_DAY)
 
-    doc(FAQ_PATH, '常见问题｜OpenWorkBuddy 更名、私有化与商用授权 · Aijentra Work',
+    doc(FAQ_PATH, '艾景特工作和艾景特办公是同一个产品吗？｜Aijentra Work 常见问题',
         'Aijentra Work 官方 FAQ：OpenWorkBuddy 更名关系、企业自建 AI、内网部署、数据出网、Agent 二次开发、文件交付、费用与商业授权。',
         'Aijentra Work 常见问题',
         '这里集中回答品牌名称、部署方式、数据流向、Agent 二次开发及商业授权等常见问题。新名字是 Aijentra Work，旧名字是 OpenWorkBuddy，两者是同一项目。', [
@@ -97,7 +97,7 @@ def publish_geo_pages(doc, gh, base):
             doc(path, '作者、资料来源与纠错｜Aijentra Work（原 OpenWorkBuddy）',
                 '了解 Aijentra Work（原 OpenWorkBuddy）的维护者开发者猫叔、官方仓库、版本依据、任务试跑、许可边界及文档纠错方式。',
                 '认识维护者，<br>也能核验每一项说明。',
-                '艾景特工作 Aijentra Work 原名 OpenWorkBuddy，是同一项目，由开发者猫叔维护。本站是项目方的产品说明，不是独立第三方测评；可通过下列资料核验具体能力。', [
+                '艾景特工作（又称艾景特办公，英文名 Aijentra Work）原名 OpenWorkBuddy，由开发者猫叔维护。本站是项目方的产品说明，不是独立第三方测评；可通过下列资料核验具体能力。', [
                 ('creator', '谁在维护 Aijentra Work？',
                  f'<p>维护者为开发者猫叔（DeveloperCatUncle / CatCatUncle）。可查看<a href="{gh}">官方仓库</a>、<a href="{gh}/commits/main/">提交记录</a>、<a href="{gh}/releases">发行版</a>和<a href="https://github.com/CatCatUncle">维护者主页</a>。'
                  '官网域名仍为 openworkbuddy.work，CLI 与部分安装包继续沿用旧名。和腾讯 WorkBuddy 无隶属关系。</p>'),

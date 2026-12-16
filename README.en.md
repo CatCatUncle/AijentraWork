@@ -1,6 +1,6 @@
 <p align="center"><img src="build/icon.png" width="64" alt="Aijentra Work"></p>
 <h1 align="center">Aijentra Work</h1>
-<p align="center">Aijentra Work was formerly <b>OpenWorkBuddy</b>. This is the same project. Existing installers and the <code>openworkbuddy</code> command keep the previous name. Aijentra Work is an independent project and is not affiliated with Tencent WorkBuddy.</p>
+<p align="center">Aijentra Work (艾景特工作, also known as 艾景特办公) was formerly <b>OpenWorkBuddy</b>. Existing installers and the <code>openworkbuddy</code> command keep the previous name. Aijentra Work is an independent project and is not affiliated with Tencent WorkBuddy.</p>
 <p align="center"><b>A local-first desktop AI agent for Mac and Windows, with self-hosting for teams.</b><br>
 Turn project notes and spreadsheets into editable presentations, documents and reports.<br>
 Use a local model, a cloud API or an existing Codex or Claude Code installation. Remote services receive the task data they need.</p>

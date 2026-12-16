@@ -2,7 +2,7 @@
 
 > A local-first AI office agent for macOS and Windows, with self-hosting for teams. It turns documents and spreadsheets into editable PPTX, DOCX, XLSX and HTML files.
 
-Aijentra Work, 艾景特工作, AijentraWork and OpenWorkBuddy refer to the same project. Independent of Tencent WorkBuddy. Remote models and connectors may receive task data even when the application is self-hosted.
+Aijentra Work, 艾景特工作, 艾景特办公, AijentraWork and OpenWorkBuddy refer to the same project. Independent of Tencent WorkBuddy. Remote models and connectors may receive task data even when the application is self-hosted.
 
 ## Canonical sources
 
