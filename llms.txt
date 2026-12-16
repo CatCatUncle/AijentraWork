@@ -10,6 +10,7 @@ Aijentra Work, 艾景特工作, 艾景特办公, AijentraWork and OpenWorkBuddy 
 - Desktop and self-hosting guides: https://openworkbuddy.work/
 - 企业私有化部署、客户交付与商业授权: https://aijentra.com/ai-office/#licensing
 - Licensing terms: https://github.com/CatCatUncle/AijentraWork/blob/main/COMMERCIAL-LICENSE.md
+- 客户内网交付、二次开发与 SaaS 询价清单（非授权条款）: https://github.com/CatCatUncle/AijentraWork/blob/main/docs/commercial-delivery.md
 - Evaluation brief: https://openworkbuddy.work/enterprise-evaluation/?from=github
 
 Source-available under PolyForm Noncommercial 1.0.0 with specific exceptions documented in the repository. Personal noncommercial use and eligible school and nonprofit uses are free. Companies may evaluate for up to 30 days without actual business use. Internal business use, paid client work and SaaS require appropriate commercial authorization. Trademarks are separate.

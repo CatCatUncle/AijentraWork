@@ -368,6 +368,8 @@ openworkbuddy engines use claude-code # 换执行引擎：跑在你已经付过�
 >
 > [按场景核对授权范围](https://aijentra.com/ai-office/#licensing) · [私有化部署文档](docs/部署.md) · [授权条款](COMMERCIAL-LICENSE.md)
 
+**软件公司要二次开发后交给客户？** 先区分交付办公文件、交付安装包或源码、提供在线服务。用[客户私有化交付与商业授权询价单](docs/commercial-delivery.md)列出每家客户拿到什么、谁负责维护、增加客户如何计费。
+
 **企业选型时，先用同一份脱敏资料验收。** 如果你想搭建类似 WorkBuddy、豆包办公的工作台，可用一份会议纪要生成 PPT 和 Excel，核对责任人、日期和可编辑性，再试一次局部修改。若需求主要是搭建固定工作流或查询制度，优先评估流程编排或知识库工具。自托管时还要核对模型和远程连接器的数据流向。
 
 - [内部部署](https://openworkbuddy.work/enterprise-evaluation/?from=github&purpose=internal)：人数、部署环境、模型来源和预计上线时间。

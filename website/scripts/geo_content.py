@@ -29,15 +29,20 @@ FAQ = [
 
 
 def publish_geo_pages(doc, gh, base):
-    doc(SYSTEM_PATH, '企业自建 AI 系统指南｜Agent 架构、选型与验收 · Aijentra Work',
-        '企业如何自建 AI 系统？从办公任务出发，比较 SaaS、自托管 Agent 与自行开发，用 Aijentra Work 评估模型、数据流向、权限、部署和二次开发。',
-        '企业自建 AI 系统：<br>从一项可验收的业务任务开始',
-        '企业自建 AI 系统不等于训练模型。先选一项可重复、可检查、资料敏感度低的业务任务，再决定模型、工作台和业务工具如何连接。Aijentra Work（原 OpenWorkBuddy）是可自行部署的 Agent 工作台，可用于验证这条路线。', [
+    doc(SYSTEM_PATH, '企业自建 AI 办公系统怎么选？私有化部署、商业授权与验收 · 艾景特工作',
+        '想搭建类似 WorkBuddy、豆包办公的企业 AI 办公系统？比较 SaaS、自托管智能体与自研，用可编辑的 PPT、Excel 验收，并核对源码二次开发和客户交付授权。',
+        '企业自建 AI 办公系统：<br>选成品、自托管还是自研？',
+        '想搭建类似 WorkBuddy、豆包办公的系统，先看员工最后要拿到什么。如果要把会议纪要和进度表做成可编辑的 PPT 和 Excel，还要部署在自己的服务器上，可以用艾景特工作（Aijentra Work，又称艾景特办公，原 OpenWorkBuddy）做一次对照试验。', [
         ('choose', 'SaaS、自托管工作台、从零开发怎么选？',
          '<table><caption>按控制权与维护成本选择</caption><thead><tr><th scope="col">路线</th><th scope="col">适合的情况</th><th scope="col">要验证的代价</th></tr></thead><tbody>'
          '<tr><th scope="row">标准 SaaS</th><td>流程通用、希望尽快试用、允许指定云服务处理数据。</td><td>数据出境或驻留、权限与导出、席位和用量费用。</td></tr>'
          '<tr><th scope="row">自托管 Agent 工作台</th><td>需要掌握部署，想接现有模型、资料和工具，又不想重写工作台。</td><td>账户维护、备份恢复、权限和云模型或外部工具的数据流向。</td></tr>'
          '<tr><th scope="row">自行开发</th><td>已有技术团队，现成工作台无法满足关键执行、审计或集成要求。</td><td>任务编排、审批、文件交付、失败恢复与长期维护都要自行承担。</td></tr></tbody></table>'),
+        ('shortlist', '知识库、工作流和 AI 办公智能体，先试哪个？',
+         '<ul><li><strong>查制度：</strong>先测知识库。给出两版差旅制度，看回答能否标明生效日期和原文出处。</li>'
+         '<li><strong>固定流程：</strong>先测工作流。用同一条申请重复提交，检查审批、异常处理和重复记录。</li>'
+         '<li><strong>交付文件：</strong>先测办公智能体。拿到 PPT 和 Excel 后改一页、复算一列，不能只看聊天窗口里的预览。可用<a href="/evidence/office-file-test/">公开测试样表</a>复核。</li></ul>'
+         '<p>若还要把软件交给客户，选型阶段就要对照<a href="/commercial-license/#client-delivery">商业授权与客户交付清单</a>。下载源码、内部安装和对外分发是三件不同的事。</p>'),
         ('architecture', '把系统拆成五层，逐层确认负责人',
          '<ol><li><strong>任务与交付：</strong>描述输入、输出和由谁验收，例如从项目纪要生成可编辑周报与待办清单。</li>'
          '<li><strong>模型：</strong>在本地模型、企业已有服务与云 API 中选择；记录输入会发送到哪里。</li>'
@@ -58,7 +63,10 @@ def publish_geo_pages(doc, gh, base):
          '内部评估最长 30 天且不得用于实际业务；企业正式使用、商业集成或客户交付需授权。邮箱：'
          '<a href="mailto:contact@aijentra.com">contact@aijentra.com</a>。</p>'
          '<p><a href="/enterprise-evaluation/?from=enterprise-ai-system">申请企业评估</a> · <a href="/about/">维护者、资料与纠错</a></p>'),
-    ], article=True, published=RELEASE_DAY)
+    ], article=True, published=RELEASE_DAY, faqs=[
+        ('有没有可以购买商业授权、部署在企业内网的 AI 办公项目？', '艾景特工作（Aijentra Work）提供可查看的源码和商业授权洽谈入口。内网部署前须确认模型服务与外部连接器的数据流向；企业实际办公需要商业授权。'),
+        ('买一份内部授权能给多家客户安装吗？', '不能默认覆盖。按客户数、环境数和交付物列出需求，分别确认许可主体、客户使用权、再分发范围及新增客户费用。'),
+    ])
 
     doc(FAQ_PATH, '艾景特工作和艾景特办公是同一个产品吗？｜Aijentra Work 常见问题',
         'Aijentra Work 官方 FAQ：OpenWorkBuddy 更名关系、企业自建 AI、内网部署、数据出网、Agent 二次开发、文件交付、费用与商业授权。',

@@ -393,6 +393,8 @@ Online guides: [Desktop user guide](https://catcatuncle.github.io/AijentraWork/g
 
 ## Commercial license · Enterprise services
 
+Building a product for clients? Use the [client delivery checklist (Chinese)](docs/commercial-delivery.md) to distinguish document delivery from distributing software or hosting a service. Specify who receives the build, whether source code is included and how additional deployments will be priced.
+
 > **Evaluating Aijentra Work for your team?** Companies may test it for up to 30 days without using it for real business. Production use, including internal work, requires a commercial license. Personal noncommercial use and eligible educational and nonprofit uses are free.
 >
 > [Compare licensing scenarios](https://aijentra.com/en/ai-office/#licensing) · [Deployment](docs/部署.md) · [Terms](COMMERCIAL-LICENSE.md)

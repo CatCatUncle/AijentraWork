@@ -38,7 +38,8 @@ MODIFIED = {'/', '/en/', '/developers/', '/enterprise/', '/guides/private-deploy
 LANGUAGE_PAIRS = (('/', '/en/'), ABOUT_PATHS, PAIR, DESKTOP_PATHS)
 
 def modified_date(path):
-    if path in ('/', '/commercial-license/', '/enterprise-evaluation/', '/faq/', '/about/'): return '2026-12-16'
+    if path in (SYSTEM_PATH, '/commercial-license/', '/enterprise-evaluation/'): return '2026-12-17'
+    if path in ('/', '/faq/', '/about/'): return '2026-12-16'
     if path in PAIR: return DAY
     return RELEASE_DAY if path in MODIFIED else DATE
 
@@ -205,13 +206,20 @@ def documents():
       ('regional','深圳、广东企业的智能体与私有化方案',REGIONAL_LINKS+'<p>企业智能体业务和私有化部署，可评估 Aijentra Work。从岗位任务、业务资料与系统接入开始，逐步形成可复用的企业 Agent 能力。</p>'),
       ('scope','把授权和支持范围说清楚','<p>商业授权允许约定范围内的商业使用。团队人数、部署节点、使用场景、授权期限与支持内容由双方约定。公司内部提效、对外服务、客户交付、产品集成等用途都可以直接向作者说明。</p><p>品牌更名、换标和白标需求请单独沟通名称与标志的授权范围。商业授权、部署实施和后续支持的具体交付以双方约定为准。</p>'),
       ('contact','联系作者，沟通企业方案',f'<div class="callout"><p><strong>邮箱：</strong><a href="{MAIL}">contact@aijentra.com</a><br><strong>微信：</strong>agi_smith <button class="copy-btn" style="color:#254d3c" data-copy="agi_smith">复制微信号</button><br>备注：Aijentra Work 商业授权</p></div><p>沟通时建议提供：</p><ol><li>公司 / 团队名称，以及要解决的办公任务。</li><li>预计使用人数、部署方式和已有模型服务。</li><li>内部提效、对外产品或客户交付等使用范围。</li><li>希望上线的时间，以及需要的实施与支持内容。</li></ol><p><a class="btn" href="{MAIL}">发邮件咨询企业部署 ↗</a></p><p>完整授权规则见<a href="/commercial-license/">商业授权指南</a>及<a href="{GH}/blob/main/COMMERCIAL-LICENSE.md">仓库商业授权说明</a>。</p>')])
-    doc('/commercial-license/','Aijentra Work 商业授权与报价｜公司内用、客户交付和 SaaS','艾景特工作（艾景特办公）商业授权如何购买？按公司内网使用、客户私有化交付或 SaaS 集成核对授权范围、30 天评估条件与报价信息。','Aijentra Work 商业授权<br>按使用方式选择。','公司用虚构数据做评估，最长免费 30 天。正式业务从第一天起就需要授权，即使完全在内网使用。个人非商业使用按许可免费。',[
+    doc('/commercial-license/','AI 办公系统商业授权与报价｜二次开发、客户交付和 SaaS · 艾景特工作','艾景特工作（艾景特办公）商业授权如何购买？按公司内网使用、客户私有化交付或 SaaS 集成核对授权范围、30 天评估条件与报价信息。','艾景特工作商业授权<br>内部使用、客户交付与 SaaS','艾景特工作（Aijentra Work，又称艾景特办公）源码可查看。公司仅评估、未投入实际业务时最长免费 30 天。正式办公、商业二次开发和客户交付都需要相应授权，即使完全在内网运行。',[
       ('free','哪些使用场景可以免费？','<p>按<a href="https://github.com/CatCatUncle/AijentraWork/blob/main/COMMERCIAL-LICENSE.md">项目商业授权文件</a>，个人非商业自用、学习、研究、业余项目，学校、科研机构、公益组织和政府机构等许可用途可以免费使用。非商业目的的二次开发与分享应保留所需版权与许可声明。</p><p>公司内部评估可免费试用最长 30 天，前提是尚未用于实际业务。<strong>公司实际业务使用与个人商业使用需要商业授权。</strong></p>'),
       ('business','内部使用、客户交付和 SaaS 有什么不同？','''<table><thead><tr><th>使用方式</th><th>报价前需要确认</th></tr></thead><tbody>
         <tr><td><a href="/enterprise-evaluation/?from=license&amp;purpose=internal">公司内部使用 →</a></td><td>例如给 30 名员工生成周报。说明授权主体、人数、服务器位置和使用期限。</td></tr>
         <tr><td><a href="/enterprise-evaluation/?from=license&amp;purpose=delivery">客户交付或二开 →</a></td><td>例如为两家客户分别部署。说明交付份数、是否交付源码或安装包、谁负责升级维护。</td></tr>
         <tr><td><a href="/enterprise-evaluation/?from=license&amp;purpose=saas">SaaS 或再分发 →</a></td><td>说明租户规模、托管方式和用户范围。需要更换名称或标志时，另行确认品牌权利。</td></tr>
         </tbody></table><p>个人收费接单也属于商用。以上人数和客户数量仅是示例，不是套餐或价格门槛。</p>'''),
+      ('client-delivery','软件公司二次开发后，能部署到客户内网吗？','''<p><strong>可以洽谈覆盖客户部署的商业授权。</strong>不要默认公司内部使用许可也覆盖外部客户。询价时，先列出客户最终拿到什么。</p>
+        <ul><li><strong>只交报告：</strong>客户收到 PPT 或 Excel，不安装工作台。说明实际使用软件的团队和收费服务场景。</li>
+        <li><strong>交付软件：</strong>客户在自己的服务器运行。列清每家客户的生产与测试环境，区分安装包、镜像和修改后的源码。</li>
+        <li><strong>提供在线服务：</strong>客户登录你托管的平台。说明租户数量、是否嵌入现有产品，以及是否允许客户再向下游提供服务。</li></ul>
+        <p><strong>询价示例：</strong>我们为两家客户各部署一套内网系统，一家只接收镜像，另一家还需要修改后的源码。请分别确认交付范围、升级权和新增第三家客户的费用。</p>
+        <p>一次性付费不代表默认取得著作权、无限分发权或品牌使用权。需要贴牌（OEM）时，另行确认名称、图标和许可声明的处理方式。</p>
+        <p><a class="btn" href="/enterprise-evaluation/?from=license&amp;purpose=delivery">生成客户交付询价单 →</a> <a href="https://github.com/CatCatUncle/AijentraWork/blob/main/docs/commercial-delivery.md">复制完整采购清单（GitHub）</a></p>'''),
       ('quote','购买授权要花多少钱？','''<p>先确认用在哪里、给谁用、用多久。要求报价分列软件许可、部署与维护、模型 API 或本地推理资源。已有运维团队时，可以单独询问软件使用权。</p><p>例如：我们准备给 30 名同事在内网生成周报，使用内网模型，自行部署。请分别说明一年期许可范围和可选技术支持费用。</p><p><a class="btn" href="/enterprise-evaluation/?from=license">生成我的询价需求 →</a> <a href="https://aijentra.com/ai-office/#licensing">查看企业实施与交付方案 ↗</a></p>'''),
       ('license','商业授权如何交付？','<p>授权范围、期限、席位和支持内容由双方约定；买断、按年、按席位等合作方式可按场景讨论，具体以约定为准。</p><p>作者签发的授权码以 <code>OWB1.</code> 开头，管理员可在管理后台填写。授权码采用本机离线验签。公开仓库使用同一套代码，商业许可确认约定范围内的商业使用权，支持与实施内容按双方约定提供。</p>'),
       ('contact','购买授权：直接联系开发者猫叔',f'<div class="callout"><p><strong>商务邮箱：</strong><a href="{MAIL}">contact@aijentra.com</a><br><strong>微信：</strong>agi_smith <button class="copy-btn" style="color:#254d3c" data-copy="agi_smith">复制微信号</button><br><strong>添加备注：</strong>Aijentra Work 商业授权</p></div><p>请说明你是谁、打算怎么用，以及大致团队人数 / 客户规模。有企业私有化部署需求，也可以一起提供服务器、网络和模型环境。</p><p><a class="btn" href="{MAIL}">咨询并购买商业授权 ↗</a></p><p>本页是方便了解授权范围的摘要，完整内容以<a href="{GH}/blob/main/COMMERCIAL-LICENSE.md">项目商业授权说明</a>、<a href="{GH}/blob/main/LICENSE">LICENSE</a>和双方商业约定为准。</p>')])
