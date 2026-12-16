@@ -4,6 +4,8 @@
 
 项目主体按 PolyForm Noncommercial 1.0.0 提供，源码可查看，不等于可以免费商用。企业仅做评估且不投入实际业务时，最长可免费试用 30 天。用于实际业务前须取得相应商业授权。本文是询价清单，不授予任何权利。请核对 [商业授权说明](../COMMERCIAL-LICENSE.md)、[许可证](../LICENSE) 和双方签署的协议。
 
+**准备采购：** [直接选择用途并询价](https://aijentra.com/ai-office/?utm_source=github&utm_medium=delivery-doc&utm_campaign=license#buy-license) · [下载可编辑的 Excel 采购单](https://openworkbuddy.work/assets/license-procurement.xlsx)。第一张表由采购写明主体与期限，第二张表由 IT 按客户或环境拆分交付物，第三张表由财务核对费用。空白表示未确认，不代表免费。表格不会自动提交。
+
 ## 按客户拿到的东西确认范围
 
 | 项目 | 建议写入询价单 | 尤其要问 |

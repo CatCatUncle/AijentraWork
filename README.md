@@ -4,10 +4,10 @@
 <p align="center"><b>本地优先的 AI 办公智能体，支持 Mac、Windows 和企业私有化部署。</b><br>
 读项目资料、整理表格、写周报，交付能继续编辑的 PPT、Word 和 Excel。<br>
 可接本机模型、云 API 或已有的 Codex、Claude Code。使用远程服务时，任务所需内容会发给相应服务商。</p>
-<p align="center"><a href="#quick-start"><b>▶ 做一份项目汇报 PPT</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">下载安装包</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.23.0">v0.23.0 更新说明</a> · <a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">企业方案</a> · <a href="https://openworkbuddy.work/">产品指南</a> · <a href="#文档">文档</a> · <a href="README.en.md">English</a></p>
+<p align="center"><a href="#quick-start"><b>▶ 做一份项目汇报 PPT</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">下载安装包</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.23.0">v0.23.0 更新说明</a> · <a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=license#buy-license"><b>购买商业授权</b></a> · <a href="https://openworkbuddy.work/">产品指南</a> · <a href="#文档">文档</a> · <a href="README.en.md">English</a></p>
 <p align="center"><a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><img src="https://img.shields.io/github/v/release/CatCatUncle/AijentraWork?style=flat-square" alt="正式发布版本"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20NC-5b5ff7?style=flat-square" alt="PolyForm Noncommercial 许可证"></a> <a href="https://github.com/CatCatUncle/AijentraWork/stargazers"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=flat-square&label=Star&color=5b5ff7" alt="收藏项目"></a></p>
 <p align="center"><a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28"></a></p>
-<p align="center"><sub>源码可查看 · 个人非商业使用免费 · 企业仅限评估且未用于实际业务时最长免费 30 天。<a href="COMMERCIAL-LICENSE.md">商业授权条款</a> · <a href="https://openworkbuddy.work/enterprise-evaluation/?from=github">整理企业需求与询价</a></sub></p>
+<p align="center"><sub>源码可查看 · 个人非商业使用免费 · 企业仅限评估且未用于实际业务时最长免费 30 天。<a href="COMMERCIAL-LICENSE.md">商业授权条款</a> · <a href="https://openworkbuddy.work/enterprise-evaluation/?from=github">在线整理需求</a> · <a href="https://openworkbuddy.work/assets/license-procurement.xlsx">下载采购询价单（Excel）</a></sub></p>
 <p align="center"><img src="docs/images/demo.gif" width="720" alt="Aijentra Work 操作演示：输入任务、查看执行过程、打开成果文件"><br><sub>界面流程演示；首次成功耗时按下面的任务实测。</sub></p>
 
 ---
@@ -368,7 +368,7 @@ openworkbuddy engines use claude-code # 换执行引擎：跑在你已经付过�
 
 > **公司自用、为客户部署，还是集成到 SaaS？** 商业许可按使用方式约定。个人非商用、学校与公益机构等许可用途免费。企业未投入实际业务时可免费评估最长 30 天；一旦正式使用，即使只在内网，也需商业授权。
 >
-> [按场景核对授权范围](https://aijentra.com/ai-office/#licensing) · [私有化部署文档](docs/部署.md) · [授权条款](COMMERCIAL-LICENSE.md)
+> [企业自用询价](https://aijentra.com/ai-office/?utm_source=github&utm_medium=readme&utm_campaign=license#quote-internal) · [客户交付与二开](https://aijentra.com/ai-office/?utm_source=github&utm_medium=readme&utm_campaign=license#quote-delivery) · [SaaS 与分发](https://aijentra.com/ai-office/?utm_source=github&utm_medium=readme&utm_campaign=license#quote-saas) · [私有化部署文档](docs/部署.md) · [授权条款](COMMERCIAL-LICENSE.md)
 
 **软件公司要二次开发后交给客户？** 先区分交付办公文件、交付安装包或源码、提供在线服务。用[客户私有化交付与商业授权询价单](docs/commercial-delivery.md)列出每家客户拿到什么、谁负责维护、增加客户如何计费。
 
@@ -400,7 +400,7 @@ openworkbuddy engines use claude-code # 换执行引擎：跑在你已经付过�
 
 作者是前大厂 Agent 工程师，服务过跨境电商、制造业、AI 初创、私募金融机构、消费品巨头、国央企等客户。常驻深圳，欢迎来交流和考察。
 
-[查看企业试点、商业授权与实施方式](https://aijentra.com/ai-office/#licensing)
+[向艾景特科技询价并购买软件商业授权](https://aijentra.com/ai-office/?utm_source=github&utm_medium=readme&utm_campaign=license#buy-license)
 
 ## 从别家换过来：Claude Cowork、Codex、豆包办公的源码可查看替代方案
 
