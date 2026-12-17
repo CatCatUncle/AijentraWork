@@ -4,6 +4,8 @@
 
 项目主体按 PolyForm Noncommercial 1.0.0 提供，源码可查看，不等于可以免费商用。企业仅做评估且不投入实际业务时，最长可免费试用 30 天。用于实际业务前须取得相应商业授权。本文是询价清单，不授予任何权利。请核对 [商业授权说明](../COMMERCIAL-LICENSE.md)、[许可证](../LICENSE) 和双方签署的协议。
 
+**准备选型：** [对照六个项目的官方许可或版本说明](https://aijentra.com/ai-office/compare/?utm_source=github&utm_medium=delivery-doc&utm_campaign=license#options)，再用下方的[两轮试题](#office-trial)记录实际交付结果。不要把编辑组件、工作流和整套办公工作台按同一种产品报价。
+
 **给负责人报批：** [下载一页采购申请表（Word）](https://openworkbuddy.work/assets/license-approval.docx)。先写当前任务量、试跑结果和验收人，费用未确认时填“待报价”。对外询价不用发送内部预算、审批意见或客户名单。
 
 **既托管又交付，或需要换标：** [按 SaaS、镜像、源码与 OEM 组合生成询价单](https://aijentra.com/ai-office/saas-oem/?utm_source=github&utm_medium=delivery-doc&utm_campaign=license#scope)。例如两家客户用线上账号、一家要求内网镜像，勾选“在线账号”和“安装包或镜像”，分别写明租户数和部署套数。若要换品牌，再单列商标与声明要求。
@@ -43,3 +45,31 @@
 建议把验收要求写成：“用虚构会议纪要生成四页可编辑 PPT 和一份 Excel 待办表；核对负责人和日期，未提供的数字留空；只修改第四页，再确认前三页未变化。” 这是询价示例，不是客户案例或套餐承诺。
 
 [按客户交付生成询价摘要](https://openworkbuddy.work/enterprise-evaluation/?from=github&purpose=delivery) · [按 SaaS 生成询价摘要](https://openworkbuddy.work/enterprise-evaluation/?from=github&purpose=saas) · [查看企业采购与部署说明](https://aijentra.com/ai-office/#licensing)
+
+<a id="office-trial"></a>
+
+## 采购验收附录：同一份纪要，两个文件，两轮修改
+
+这是虚构的选型任务，没有预填任何项目的测试成绩。用单独会话测试每个候选工具，第二轮在各自的原会话中继续。也可以[打开网页版逐轮复制](https://aijentra.com/ai-office/compare/?utm_source=github&utm_medium=delivery-doc&utm_campaign=license#trial)。
+
+**第一次输入**
+
+> 根据这份模拟纪要生成可编辑的四页 PPTX 和一个 XLSX，不接受截图。项目为“青禾展会”。展板定稿由周宁负责，编号 0072，截止 2027-01-12；物料清点由林青负责，编号 0073，截止日期未定。PPT 第 1 页写项目名，第 2 页列分工，第 3 页写待确认事项，第 4 页列进度表。Excel 列为编号、任务、负责人、截止日期，未定日期留空，编号保留前导零。
+
+**第二次输入**
+
+> 保留第一版，另存第二版。仅把编号 0072 的截止日期改为 2027-01-15，同时更新 PPT 第 4 页和 Excel 对应行。不要改动 PPT 前三页或编号 0073 的记录。
+
+**验收记录**（每个候选项目复制一份；不把未测试项记作通过）
+
+项目和版本：____　模型与参数：____　测试人：____　人工修改时间：____
+
+| 核对项 | 预期结果 | 通过 / 未通过 / 未测 | 证据文件或位置 |
+| --- | --- | --- | --- |
+| 交付物 | 两份 PPTX 和两份 XLSX 能打开，文本框和单元格可修改后保存 | 未测 | |
+| 编号与负责人 | 0072 是周宁，0073 是林青，编号显示为四位 | 未测 | |
+| 缺失信息 | 两版表格的 0073 截止日期均为空 | 未测 | |
+| 局部修改 | 第 4 页与表格中 0072 的日期同步从 1 月 12 日改至 1 月 15 日 | 未测 | |
+| 其他内容 | 前三页内容与排版不变，0073 一行不变 | 未测 | |
+
+如果还要接入模型、开发插件或自行搭建员工入口，分别记下实施成本。验收通过不代表已获得交付或再分发许可。报价时请把授权主体、使用期限、部署范围与后续维护单列。

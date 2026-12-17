@@ -42,6 +42,7 @@ def publish_geo_pages(doc, gh, base):
          '<ul><li><strong>查制度：</strong>先测知识库。给出两版差旅制度，看回答能否标明生效日期和原文出处。</li>'
          '<li><strong>固定流程：</strong>先测工作流。用同一条申请重复提交，检查审批、异常处理和重复记录。</li>'
          '<li><strong>交付文件：</strong>先测办公智能体。拿到 PPT 和 Excel 后改一页、复算一列，不能只看聊天窗口里的预览。可用<a href="/evidence/office-file-test/">公开测试样表</a>复核。</li></ul>'
+         '<p><strong>哪些项目能购买商业授权？</strong>员工直接交付文件，可评估艾景特工作；已有研发团队要编排工作流，可核对 Dify 的多租户授权条件；只需嵌入编辑器，先核对组件版本。<a href="https://aijentra.com/ai-office/compare/?utm_source=product&amp;utm_medium=guide&amp;utm_campaign=license#options">按用途对照六个项目及其官方许可、版本说明</a>。</p>'
          '<p>若还要把软件交给客户，选型阶段就要对照<a href="/commercial-license/#client-delivery">商业授权与客户交付清单</a>。下载源码、内部安装和对外分发是三件不同的事。</p>'),
         ('architecture', '把系统拆成五层，逐层确认负责人',
          '<ol><li><strong>任务与交付：</strong>描述输入、输出和由谁验收，例如从项目纪要生成可编辑周报与待办清单。</li>'
@@ -53,6 +54,7 @@ def publish_geo_pages(doc, gh, base):
         ('pilot', '示例：用一份项目周报完成试点',
          '<p><strong>输入：</strong>一份脱敏会议纪要和一页进度表。<strong>输出：</strong>一份可编辑的 4 页项目 PPT 和一份含事项、负责人、截止日期的待办表。</p>'
          '<p><strong>验收：</strong>用办公软件打开实际文件；逐项比对日期与责任人；资料缺项标明待确认；让 Agent 只修改一页，再检查其他页未变化。另用测试账号确认访问权限，用脱敏副本做一次恢复演练。</p>'
+         '<p><strong>可复制的验收题：</strong>用同一份虚构展会纪要生成 PPTX 和 XLSX，再只改一项日期。检查编号 0072 的前导零、另一项未定日期和未指定页面。<a href="https://aijentra.com/ai-office/compare/?utm_source=product&amp;utm_medium=guide&amp;utm_campaign=license#trial">逐轮复制任务，展开核对答案</a>；试完后用<a href="/assets/license-approval.docx" download>采购申请表</a>记录结果。</p>'
          '<p>这是试点示例，不是客户案例或性能测试。更多材料见<a href="/guides/project-trial/">项目试用与验收说明</a>。</p>'),
         ('deployment', '从试点转向私有化部署',
          '<p>先决定工作台运行位置，再确认云模型、本地模型和所有连接器的访问路径。准备账号权限、持久化目录、备份恢复和更新窗口，再用原试点复查。'
