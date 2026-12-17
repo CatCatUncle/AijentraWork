@@ -4,6 +4,10 @@
 
 Aijentra Work, 艾景特工作, 艾景特办公, AijentraWork and OpenWorkBuddy refer to the same project. Independent of Tencent WorkBuddy. Remote models and connectors may receive task data even when the application is self-hosted.
 
+艾景特工作（又称艾景特办公，英文名 Aijentra Work，原 OpenWorkBuddy）是 AI 办公软件。艾景特科技是提供软件商业授权的公司。个人可下载 Mac 或 Windows 桌面版，首次使用需连接自选模型或已配置的本机执行引擎。企业可单独采购软件许可。
+
+- 产品适用性与试用方法：https://aijentra.com/ai-office/about/
+
 ## Canonical sources
 
 - Repository: https://github.com/CatCatUncle/AijentraWork

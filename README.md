@@ -1,7 +1,7 @@
 <p align="center"><img src="build/icon.png" width="64" alt="Aijentra Work"></p>
-<h1 align="center">艾景特工作 · Aijentra Work</h1>
+<h1 align="center">艾景特工作 · Aijentra Work｜AI 办公软件</h1>
 <p align="center"><b>艾景特工作</b>也叫<b>艾景特办公</b>，英文名 Aijentra Work，原名 <b>OpenWorkBuddy</b>。现有安装包和 <code>openworkbuddy</code> 命令沿用旧名。Aijentra Work 与腾讯 WorkBuddy 无隶属关系。</p>
-<p align="center"><b>本地优先的 AI 办公智能体，支持 Mac、Windows 和企业私有化部署。</b><br>
+<p align="center"><b>个人可下载 Mac 或 Windows 桌面版，不必先搭服务器。企业可自行部署，单独采购软件商业授权。</b><br>
 读项目资料、整理表格、写周报，交付能继续编辑的 PPT、Word 和 Excel。<br>
 可接本机模型、云 API 或已有的 Codex、Claude Code。使用远程服务时，任务所需内容会发给相应服务商。</p>
 <p align="center"><a href="#quick-start"><b>▶ 做一份项目汇报 PPT</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">下载安装包</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.23.0">v0.23.0 更新说明</a> · <a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=license#buy-license"><b>购买商业授权</b></a> · <a href="https://openworkbuddy.work/">产品指南</a> · <a href="#文档">文档</a> · <a href="README.en.md">English</a></p>
@@ -11,6 +11,12 @@
 <p align="center"><img src="docs/images/demo.gif" width="720" alt="Aijentra Work 操作演示：输入任务、查看执行过程、打开成果文件"><br><sub>界面流程演示；首次成功耗时按下面的任务实测。</sub></p>
 
 ---
+
+## 艾景特工作怎么样？先试一次局部修改
+
+如果你经常把材料改成汇报文件，可以用下面的任务做判断。先打开生成的 PPT，确认文字能改，再只改第 4 页，对照前 3 页有没有被误改。如果只想打开网页就用、不打算配置模型或执行引擎，桌面版多了一步准备工作。个人非商业使用免软件许可费，云模型费用另计。
+
+[个人安装与企业采购问答](https://aijentra.com/ai-office/about/) · [艾景特科技的软件授权询价入口](https://aijentra.com/ai-office/#buy-license)
 
 <a id="quick-start"></a>
 <a id="三分钟跑起来"></a>
