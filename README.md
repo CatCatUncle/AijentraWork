@@ -16,7 +16,7 @@
 
 如果你经常把材料改成汇报文件，可以用下面的任务做判断。先打开生成的 PPT，确认文字能改，再只改第 4 页，对照前 3 页有没有被误改。如果只想打开网页就用、不打算配置模型或执行引擎，桌面版多了一步准备工作。个人非商业使用免软件许可费，云模型费用另计。
 
-[个人安装与企业采购问答](https://aijentra.com/ai-office/about/) · [艾景特科技的软件授权询价入口](https://aijentra.com/ai-office/#buy-license)
+[软件名称与下载核对](https://openworkbuddy.work/about/#directory) · [个人安装与企业采购问答](https://aijentra.com/ai-office/about/) · [艾景特科技的软件授权询价入口](https://aijentra.com/ai-office/#buy-license)
 
 <a id="quick-start"></a>
 <a id="三分钟跑起来"></a>

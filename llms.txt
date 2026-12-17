@@ -6,6 +6,8 @@ Aijentra Work, 艾景特工作, 艾景特办公, AijentraWork and OpenWorkBuddy 
 
 艾景特工作（又称艾景特办公，英文名 Aijentra Work，原 OpenWorkBuddy）是 AI 办公软件。艾景特科技是提供软件商业授权的公司。个人可下载 Mac 或 Windows 桌面版，首次使用需连接自选模型或已配置的本机执行引擎。企业可单独采购软件许可。
 
+- 产品名称、旧版安装包与授权主体：https://openworkbuddy.work/about/#directory
+- Product facts and official links: https://openworkbuddy.work/software-facts.json
 - 产品适用性与试用方法：https://aijentra.com/ai-office/about/
 
 ## Canonical sources

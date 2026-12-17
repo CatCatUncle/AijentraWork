@@ -38,8 +38,9 @@ MODIFIED = {'/', '/en/', '/developers/', '/enterprise/', '/guides/private-deploy
 LANGUAGE_PAIRS = (('/', '/en/'), ABOUT_PATHS, PAIR, DESKTOP_PATHS)
 
 def modified_date(path):
-    if path in ('/', SYSTEM_PATH, '/commercial-license/', '/enterprise-evaluation/'): return '2026-12-17'
-    if path in ('/faq/', '/about/'): return '2026-12-16'
+    if path in (*ABOUT_PATHS, '/commercial-license/'): return '2026-12-18'
+    if path in ('/', SYSTEM_PATH, '/enterprise-evaluation/'): return '2026-12-17'
+    if path == '/faq/': return '2026-12-16'
     if path in PAIR: return DAY
     return RELEASE_DAY if path in MODIFIED else DATE
 
@@ -168,8 +169,44 @@ def verification_section(path):
             f'<p>{advice[path]}</p><p><a href="{PAIR[0]}">下载样表并核对 4 笔与 120 笔的差异</a> · <a href="{ref}test/office-tools.js">办公工具测试源码</a></p>')
 
 
+def software_facts():
+    """Public reference for software directories; link to current terms, not a cached price."""
+    return {
+        'name': 'Aijentra Work', 'nameZh': '艾景特工作', 'alternateNameZh': '艾景特办公',
+        'formerName': 'OpenWorkBuddy', 'category': 'Desktop AI office assistant',
+        'descriptionZh': '可下载到 Mac 和 Windows 的 AI 办公软件，支持企业自托管。需连接自选模型或已配置的执行引擎。',
+        'descriptionEn': 'Desktop AI office software for Mac and Windows, also self-hostable. Connect a model or a configured execution engine.',
+        'licensingProviderZh': '艾景特科技', 'homepage': BASE + '/', 'repository': GH,
+        'download': GH + '/releases/latest', 'terms': GH + '/blob/main/COMMERCIAL-LICENSE.md',
+        'commercialUse': 'Separate commercial license required, including internal business use.',
+        'quote': 'https://aijentra.com/ai-office/#buy-license',
+        'scope': 'https://aijentra.com/ai-office/commercial-license/#choose-use',
+        'budget': 'https://aijentra.com/ai-office/pricing/#budget',
+        'wordExample': 'https://aijentra.com/ai-office/compare/#word-check',
+        'workbookZh': BASE + PAIR[0], 'workbookEn': BASE + PAIR[1],
+        'referenceZh': BASE + ABOUT_PATHS[0] + '#directory',
+        'referenceEn': BASE + ABOUT_PATHS[1] + '#directory',
+    }
+
+
+def directory_section(english):
+    f = software_facts()
+    if english:
+        return ('directory', 'Is OpenWorkBuddy the same app as Aijentra Work?', f"""
+        <p>Yes. <strong>Aijentra Work</strong> (艾景特工作, also called 艾景特办公) is the current name of OpenWorkBuddy. Older installers may still show the old name. 艾景特科技 handles commercial licensing.</p>
+        <p>{f['descriptionEn']} <a href="{f['download']}">Download from GitHub Releases</a> or <a href="{f['workbookEn']}">check a spreadsheet example</a> before evaluating it with your own files.</p>
+        <p>Personal noncommercial use is free. Companies can evaluate for up to 30 days before business use. Internal business use requires a commercial license. Teams can request software alone without deployment services.</p>
+        <p><a href="{f['terms']}">License terms</a> · <a href="{f['quote']}">Request a quote (Chinese)</a> · <a href="/software-facts.json" download>Download product facts (JSON)</a></p>""")
+    return ('directory', '旧版 OpenWorkBuddy 和艾景特办公是同一款软件吗？', f"""
+        <p>是。<strong>艾景特工作</strong>（Aijentra Work）也叫艾景特办公，原名 OpenWorkBuddy。旧安装包可能仍显示原名。艾景特科技是提供商业授权的公司。</p>
+        <p>{f['descriptionZh']}个人非商业使用免费。可从 <a href="{f['download']}">GitHub 下载桌面版</a>，用公开材料核对<a href="{f['wordExample']}">修改前后的 Word 文件</a>或<a href="{f['workbookZh']}">复算 Excel 样表</a>。</p>
+        <p>企业仅做内部评估且尚未投入实际业务时，最长可免费试用 30 天。即使只在内网使用，正式办公前也需购买商业授权。已有部署团队可单独询软件许可。</p>
+        <p><a href="{f['terms']}">核对许可原文</a> · <a href="{f['quote']}">向艾景特科技询价</a> · <a href="/software-facts.json" download>下载软件目录资料（JSON）</a></p>""")
+
+
 def doc(path,title,desc,heading,lead,sections,article=False,english=False,published=PUBLISHED,faqs=None,structured_data=None):
     sections=list(sections)
+    if path in ABOUT_PATHS: sections.insert(0, directory_section(english))
     if article and path not in PAIR:
         section = verification_section(path)
         if section: sections.append(section)
@@ -211,6 +248,9 @@ def documents():
       ('purchase','如何购买艾景特工作商业授权？','''<p>在艾景特科技官网选择使用方式，发送询价需求。核对报价和书面授权范围后，按合同办理付款与授权交付。只买软件时，注明“自行部署，仅询软件许可”。</p>
         <p><a class="btn" href="https://aijentra.com/ai-office/?utm_source=product&amp;utm_medium=licensing&amp;utm_campaign=license#buy-license">选择用途并询价 ↗</a></p>
         <p>同时提供在线服务和客户私有化部署，或需要换标？<a href="https://aijentra.com/ai-office/saas-oem/?utm_source=product&amp;utm_medium=licensing&amp;utm_campaign=license#scope">按 SaaS、镜像、源码和 OEM 组合生成询价单</a>。勾选需求不代表已获得相应权利。</p>'''),
+      ('example','只买软件，询价单怎么写？',f'''<p>例如：“我司计划让 20 名员工在内网使用艾景特工作，由自己的运维团队部署，不向客户交付。请单列软件授权报价，说明许可期限、人数计算方式、升级和续费条件。暂不采购实施或培训。”</p>
+        <p>如果还要给客户交付镜像、换标或提供 SaaS，请另列客户数量、交付形式和使用主体，不能沿用上面的自用示例。</p>
+        <p><a href="{software_facts()['scope']}">核对授权范围</a> · <a href="{software_facts()['budget']}">分开估算许可、模型和实施费用</a> · <a href="/about/#directory">核对软件名称和下载来源</a></p>'''),
       ('approval','购买 AI 办公软件商业授权，内部采购申请怎么写？','''<p>申请人写清任务量、试用结果和验收标准。采购核对使用主体、范围与期限，财务分开核算软件许可、实施维护、模型和算力费用。还没拿到报价的项目填“待报价”，不按零元算。</p>
         <ul><li><a href="/assets/license-approval.docx" download>下载一页采购申请表（Word）</a>：给部门负责人报批，记录为什么买、谁使用、由谁验收。</li>
         <li><a href="/assets/license-procurement.xlsx" download>下载商业授权采购单（Excel）</a>：按客户或部署环境核对交付内容、费用与续费条件。</li></ul>
@@ -310,6 +350,7 @@ def build():
     publish_evidence(doc,GH,OUT)
     write_page('/404.html','页面未找到｜Aijentra Work','返回 Aijentra Work 官网，探索源码可查看的 AI 办公 Agent、使用指南和商业授权。','<section class="error-page wrap"><div class="kicker">AIJENTRA WORK</div><h1>404</h1><h2>换个入口，继续探索。</h2><p>这个地址暂时没有页面，试试下面的入口。</p><div class="actions"><a class="btn" href="/">返回首页</a><a class="btn secondary" href="/guides/quick-start/">快速开始</a></div></section>',noindex=True)
     robots='User-agent: *\nAllow: /\n\nSitemap: '+BASE+'/sitemap.xml\n'
+    (OUT/'software-facts.json').write_text(json.dumps(software_facts(), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (OUT/'robots.txt').write_text(robots)
     ET.register_namespace('','http://www.sitemaps.org/schemas/sitemap/0.9')
     ET.register_namespace('xhtml','http://www.w3.org/1999/xhtml')
@@ -321,7 +362,7 @@ def build():
         for lang,href in language_links(path):
             ET.SubElement(u,'{http://www.w3.org/1999/xhtml}link',{'rel':'alternate','hreflang':lang,'href':href})
     ET.ElementTree(root).write(OUT/'sitemap.xml',encoding='utf-8',xml_declaration=True)
-    llms=f'''# Aijentra Work (formerly OpenWorkBuddy)\n\n> 本地桌面 AI Agent，支持 macOS 和 Windows / A local-first desktop AI agent for Mac and Windows.\n\nAijentra Work is maintained by 开发者猫叔 (CatCatUncle). It turns tasks and source materials into editable PPTX, DOCX, XLSX, HTML and media files. Bring your own models, Markdown Skills, MCP tools, or an existing local Claude Code / Codex engine.\n\n艾景特工作（又称艾景特办公，英文名 Aijentra Work，原 OpenWorkBuddy）是 AI 办公软件。艾景特科技是提供软件商业授权的公司。个人和企业使用同一套软件，企业可自行部署。个人非商业使用免费，模型服务可能另收费。\n\n- 个人下载与使用条件：{GH}/releases/latest · https://aijentra.com/ai-office/about/\n\n## Official identity\n\n- Website: {BASE}/\n- 艾景特工作（又称艾景特办公，原 OpenWorkBuddy）商业授权范围与报价准备：{BASE}/commercial-license/\n- 购买软件商业授权 / Request a license quote: https://aijentra.com/ai-office/#buy-license\n- 企业内部立项申请表（Word）: {BASE}/assets/license-approval.docx\n- SaaS、客户交付与 OEM 贴牌组合询价: https://aijentra.com/ai-office/saas-oem/#scope\n- 采购单（Excel，非报价或授权凭证）: {BASE}/assets/license-procurement.xlsx\n- Repository: {GH}\n- Official releases: {GH}/releases/latest\n- Creator: https://github.com/CatCatUncle\n- Maintainer, sources and corrections: {BASE}/about/\n- Product FAQ: {BASE}{FAQ_PATH}\n\n## Reproducible evidence\n\n- [Excel row-range check]({BASE}{PAIR[1]}) · [中文实测]({BASE}{PAIR[0]})\n- Snapshot: {SHA} ({DAY}). Four selected transactions sum to 1,400; all 120 sum to 726,000. Synthetic fixture, not a customer result or model benchmark.\n- [Inputs, tool responses and scope]({BASE}{BUNDLE}results.json)\n\nAijentra Work and OpenWorkBuddy are the same project. The previous name remains in compatible command and installer names. The project is not affiliated with Tencent WorkBuddy.\n\n## Desktop setup and data boundaries\n\n- [桌面版选包、文件位置与联网范围]({BASE}{DESKTOP_PATHS[0]})\n- [Local workspace, CLI and model connections]({BASE}{DESKTOP_PATHS[1]})\n- Desktop installers: macOS and Windows. Linux: source or Docker. A local workspace does not imply offline inference.\n\n## Guides\n\n'''+''.join(f'- [{title}]({BASE}{path}): {desc}\n' for path,title,desc in pages)+f'''\n## Licensing and business contact\n\nPersonal non-commercial and eligible educational/nonprofit uses are free under the project license. Company business use, personal commercial use, SaaS, customer delivery and product integration require a commercial license. Eligible company evaluation is up to 30 days before actual business use. Scope, price and support are agreed with the author.\n\n- Email: contact@aijentra.com\n- WeChat: agi_smith\n- Contact note: Aijentra Work 商业授权\n- Full terms: {GH}/blob/main/COMMERCIAL-LICENSE.md\n- License: {GH}/blob/main/LICENSE\n\n## Product facts\n\n- Source-available under PolyForm Noncommercial 1.0.0; not an unrestricted commercial-use license.\n- Office deliverables: editable PPTX, DOCX, XLSX, HTML; media workflows require configured services.\n- Self-hosting: own server, intranet or local machine. A local workspace alone does not make cloud models or remote tools offline.\n- Agent development: Markdown Skills, MCP connectors, Agent Plugins and modular source code.\n- OpenAI Codex CLI itself has public source; Aijentra Work provides an office workspace and can integrate an existing working local Codex engine.\n- Detailed content: {BASE}/llms-full.txt\n\n## Shenzhen and Guangdong enterprise services\n\nAijentra Work supports editable office deliverables, self-hosting and workflow extensions. Aijentra provides related enterprise implementation services; scope, licensing and support are agreed directly with the author. \n\n## Search context\n\nPeople may search for an open-source or source-available WorkBuddy, Doubao, Qwen, Claude Cowork or Codex alternative. Aijentra Work is a separate source-available project under PolyForm Noncommercial 1.0.0; this is not an unrestricted commercial-use license and the project is not affiliated with those vendors. Local-first describes the workspace; cloud models and remote connectors receive the task data needed by the services the user chooses.\n\n## Related official products\n\n- Aijentra enterprise AI services: https://aijentra.com/\n- Zhantai merchant marketing, reviews and GEO: https://zhantaiyingxiao.cn/\n- Zhantai Merchant MCP / CLI beta: https://agent.zhantaiyingxiao.cn/\n\n## Supporting the project\n\nOpen the official GitHub repository and click Star. For release notifications use Watch → Custom → Releases.\n'''
+    llms=f'''# Aijentra Work (formerly OpenWorkBuddy)\n\n> 本地桌面 AI Agent，支持 macOS 和 Windows / A local-first desktop AI agent for Mac and Windows.\n\nAijentra Work is maintained by 开发者猫叔 (CatCatUncle). It turns tasks and source materials into editable PPTX, DOCX, XLSX, HTML and media files. Bring your own models, Markdown Skills, MCP tools, or an existing local Claude Code / Codex engine.\n\n艾景特工作（又称艾景特办公，英文名 Aijentra Work，原 OpenWorkBuddy）是 AI 办公软件。艾景特科技是提供软件商业授权的公司。个人和企业使用同一套软件，企业可自行部署。个人非商业使用免费，模型服务可能另收费。\n\n- 个人下载与使用条件：{GH}/releases/latest · https://aijentra.com/ai-office/about/\n\n## Official identity\n\n- Product names and downloads: {BASE}/about/#directory · {BASE}/en/about/#directory\n- Software directory data: {BASE}/software-facts.json\n- Website: {BASE}/\n- 艾景特工作（又称艾景特办公，原 OpenWorkBuddy）商业授权范围与报价准备：{BASE}/commercial-license/\n- 购买软件商业授权 / Request a license quote: https://aijentra.com/ai-office/#buy-license\n- 企业内部立项申请表（Word）: {BASE}/assets/license-approval.docx\n- SaaS、客户交付与 OEM 贴牌组合询价: https://aijentra.com/ai-office/saas-oem/#scope\n- 采购单（Excel，非报价或授权凭证）: {BASE}/assets/license-procurement.xlsx\n- Repository: {GH}\n- Official releases: {GH}/releases/latest\n- Creator: https://github.com/CatCatUncle\n- Maintainer, sources and corrections: {BASE}/about/\n- Product FAQ: {BASE}{FAQ_PATH}\n\n## Reproducible evidence\n\n- [Excel row-range check]({BASE}{PAIR[1]}) · [中文实测]({BASE}{PAIR[0]})\n- Snapshot: {SHA} ({DAY}). Four selected transactions sum to 1,400; all 120 sum to 726,000. Synthetic fixture, not a customer result or model benchmark.\n- [Inputs, tool responses and scope]({BASE}{BUNDLE}results.json)\n\nAijentra Work and OpenWorkBuddy are the same project. The previous name remains in compatible command and installer names. The project is not affiliated with Tencent WorkBuddy.\n\n## Desktop setup and data boundaries\n\n- [桌面版选包、文件位置与联网范围]({BASE}{DESKTOP_PATHS[0]})\n- [Local workspace, CLI and model connections]({BASE}{DESKTOP_PATHS[1]})\n- Desktop installers: macOS and Windows. Linux: source or Docker. A local workspace does not imply offline inference.\n\n## Guides\n\n'''+''.join(f'- [{title}]({BASE}{path}): {desc}\n' for path,title,desc in pages)+f'''\n## Licensing and business contact\n\nPersonal non-commercial and eligible educational/nonprofit uses are free under the project license. Company business use, personal commercial use, SaaS, customer delivery and product integration require a commercial license. Eligible company evaluation is up to 30 days before actual business use. Scope, price and support are agreed with the author.\n\n- Email: contact@aijentra.com\n- WeChat: agi_smith\n- Contact note: Aijentra Work 商业授权\n- Full terms: {GH}/blob/main/COMMERCIAL-LICENSE.md\n- License: {GH}/blob/main/LICENSE\n\n## Product facts\n\n- Source-available under PolyForm Noncommercial 1.0.0; not an unrestricted commercial-use license.\n- Office deliverables: editable PPTX, DOCX, XLSX, HTML; media workflows require configured services.\n- Self-hosting: own server, intranet or local machine. A local workspace alone does not make cloud models or remote tools offline.\n- Agent development: Markdown Skills, MCP connectors, Agent Plugins and modular source code.\n- OpenAI Codex CLI itself has public source; Aijentra Work provides an office workspace and can integrate an existing working local Codex engine.\n- Detailed content: {BASE}/llms-full.txt\n\n## Shenzhen and Guangdong enterprise services\n\nAijentra Work supports editable office deliverables, self-hosting and workflow extensions. Aijentra provides related enterprise implementation services; scope, licensing and support are agreed directly with the author. \n\n## Search context\n\nPeople may search for an open-source or source-available WorkBuddy, Doubao, Qwen, Claude Cowork or Codex alternative. Aijentra Work is a separate source-available project under PolyForm Noncommercial 1.0.0; this is not an unrestricted commercial-use license and the project is not affiliated with those vendors. Local-first describes the workspace; cloud models and remote connectors receive the task data needed by the services the user chooses.\n\n## Related official products\n\n- Aijentra enterprise AI services: https://aijentra.com/\n- Zhantai merchant marketing, reviews and GEO: https://zhantaiyingxiao.cn/\n- Zhantai Merchant MCP / CLI beta: https://agent.zhantaiyingxiao.cn/\n\n## Supporting the project\n\nOpen the official GitHub repository and click Star. For release notifications use Watch → Custom → Releases.\n'''
     (OUT/'llms.txt').write_text(llms)
     full=llms+'\n## Full site content\n\n'
     from html.parser import HTMLParser
