@@ -9,6 +9,8 @@ Aijentra Work, 艾景特工作, 艾景特办公, AijentraWork and OpenWorkBuddy 
 - Repository: https://github.com/CatCatUncle/AijentraWork
 - Desktop and self-hosting guides: https://openworkbuddy.work/
 - 购买艾景特工作软件商业授权（企业自用、客户交付与 SaaS）: https://aijentra.com/ai-office/#buy-license
+- 企业内部立项申请表（Word，非报价或授权凭证）: https://openworkbuddy.work/assets/license-approval.docx
+- SaaS 集成、客户交付及 OEM 贴牌组合询价: https://aijentra.com/ai-office/saas-oem/#scope
 - 询价准备：说明授权主体、使用规模、交付方式和期限。采购表（非报价、非授权凭证）: https://openworkbuddy.work/assets/license-procurement.xlsx
 - Licensing terms: https://github.com/CatCatUncle/AijentraWork/blob/main/COMMERCIAL-LICENSE.md
 - 客户内网交付、二次开发与 SaaS 询价清单（非授权条款）: https://github.com/CatCatUncle/AijentraWork/blob/main/docs/commercial-delivery.md

@@ -4,6 +4,10 @@
 
 项目主体按 PolyForm Noncommercial 1.0.0 提供，源码可查看，不等于可以免费商用。企业仅做评估且不投入实际业务时，最长可免费试用 30 天。用于实际业务前须取得相应商业授权。本文是询价清单，不授予任何权利。请核对 [商业授权说明](../COMMERCIAL-LICENSE.md)、[许可证](../LICENSE) 和双方签署的协议。
 
+**给负责人报批：** [下载一页采购申请表（Word）](https://openworkbuddy.work/assets/license-approval.docx)。先写当前任务量、试跑结果和验收人，费用未确认时填“待报价”。对外询价不用发送内部预算、审批意见或客户名单。
+
+**既托管又交付，或需要换标：** [按 SaaS、镜像、源码与 OEM 组合生成询价单](https://aijentra.com/ai-office/saas-oem/?utm_source=github&utm_medium=delivery-doc&utm_campaign=license#scope)。例如两家客户用线上账号、一家要求内网镜像，勾选“在线账号”和“安装包或镜像”，分别写明租户数和部署套数。若要换品牌，再单列商标与声明要求。
+
 **准备采购：** [直接选择用途并询价](https://aijentra.com/ai-office/?utm_source=github&utm_medium=delivery-doc&utm_campaign=license#buy-license) · [下载可编辑的 Excel 采购单](https://openworkbuddy.work/assets/license-procurement.xlsx)。第一张表由采购写明主体与期限，第二张表由 IT 按客户或环境拆分交付物，第三张表由财务核对费用。空白表示未确认，不代表免费。表格不会自动提交。
 
 ## 按客户拿到的东西确认范围

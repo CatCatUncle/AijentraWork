@@ -51,7 +51,7 @@ def publish_evaluation_pages(write_page, doc):
     <noscript><p>可直接发邮件至 <a href="mailto:contact@aijentra.com">contact@aijentra.com</a> 或添加微信 agi_smith，说明任务、使用对象、人数或客户数，以及期望时间。</p></noscript>
   </div>
 </section>
-<section class="evaluation-license wrap"><p>企业实际业务、客户交付与产品集成按<a href="/commercial-license/">商业授权</a>约定实施。试跑范围、费用与后续支持在开始前沟通确认。</p></section>
+<section class="evaluation-license wrap"><p><strong>试跑后要报批？</strong> 用<a href="/assets/license-approval.docx" download>一页 Word 采购申请表</a>记录试用结果和验收标准，再用<a href="/assets/license-procurement.xlsx" download>Excel 采购单</a>核对报价。预算与审批意见留在企业内部。</p><p>需要同时托管、交付源码或更换品牌？<a href="https://aijentra.com/ai-office/saas-oem/?utm_source=product&amp;utm_medium=evaluation&amp;utm_campaign=license#scope">生成 SaaS 与 OEM 组合询价单</a>。</p><p>企业实际业务、客户交付与产品集成按<a href="/commercial-license/">商业授权</a>约定实施。试跑范围、费用与后续支持在开始前沟通确认。</p></section>
 <script src="/assets/evaluation.js?v=20261216-license" defer></script>
 '''
     write_page(
