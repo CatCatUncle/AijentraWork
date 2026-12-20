@@ -41,7 +41,8 @@ LANGUAGE_PAIRS = (('/', '/en/'), ABOUT_PATHS, PAIR, DESKTOP_PATHS)
 
 def modified_date(path):
     if path == '/en/': return '2026-12-19'
-    if path in (*ABOUT_PATHS, '/commercial-license/'): return '2026-12-18'
+    if path == '/commercial-license/': return '2026-12-20'
+    if path in ABOUT_PATHS: return '2026-12-18'
     if path in ('/', SYSTEM_PATH, '/enterprise-evaluation/'): return '2026-12-17'
     if path == '/faq/': return '2026-12-16'
     if path in PAIR: return DAY
@@ -254,6 +255,17 @@ def documents():
       ('example','只买软件，询价单怎么写？',f'''<p>例如：“我司计划让 20 名员工在内网使用艾景特工作，由自己的运维团队部署，不向客户交付。请单列软件授权报价，说明许可期限、人数计算方式、升级和续费条件。暂不采购实施或培训。”</p>
         <p>如果还要给客户交付镜像、换标或提供 SaaS，请另列客户数量、交付形式和使用主体，不能沿用上面的自用示例。</p>
         <p><a href="{software_facts()['scope']}">核对授权范围</a> · <a href="{software_facts()['budget']}">分开估算许可、模型和实施费用</a> · <a href="/about/#directory">核对软件名称和下载来源</a></p>'''),
+      ('group','总部和子公司共用 AI 办公系统，商业授权怎么询价？','''<p><strong>先列实际使用的公司，再列部署实例。</strong>总部签约、两家公司共用一台服务器，并不能说明子公司已获授权。请在报价和授权文件中逐项确认使用主体、测试环境、跨环境席位和新增子公司的条件。</p>
+        <p><strong>艾景特工作项目方填表示例（模拟数据）</strong>：总部 40 人、子公司甲 20 人共用生产实例 P01。子公司甲另有 10 人使用测试实例 T01，这 10 人都在前面的 20 人中。采购单第 2 页列两个实例，第 4 页列三条关系：总部用 P01，子公司甲用 P01 和 T01。</p>
+        <p><strong>生产 60 人，测试 10 人，合计多少人？</strong>两边人数相加，减去重复使用者。只改变两份名单的重合人数，就有三种结果：</p>
+        <table><thead><tr><th>同时使用两个环境</th><th>不同使用者总数</th></tr></thead><tbody>
+        <tr><td>10 人（本例）</td><td>60 + 10 − 10 = 60 人</td></tr>
+        <tr><td>5 人</td><td>60 + 10 − 5 = 65 人</td></tr>
+        <tr><td>0 人</td><td>60 + 10 − 0 = 70 人</td></tr></tbody></table>
+        <p>若只有汇总数，重合人数填“待确认”。在企业内部核对名单，询价只提供汇总数。<strong>去重人数不是计费结论</strong>，示例不是客户案例、报价或授权凭证。</p>
+        <p><a href="/assets/license-group-example.xlsx" download>下载集团共用实例填表示例（Excel，4 页）</a> · <a href="/assets/license-procurement.xlsx" download>下载空白采购单（3 页）</a></p>
+        <p>可在询价单中补充：“总部拟签约，双方共 60 人，生产和测试各一套，测试人员与生产人员重合 10 人。自行部署，拟用 12 个月。请单列软件授权费用，并写明子公司、测试环境和跨环境使用的计费方式。”</p>
+        <p><a class="btn" href="https://aijentra.com/ai-office/?utm_source=product&amp;utm_medium=group_example&amp;utm_campaign=license#quote-internal">查看企业自用询价单 ↗</a> · <a href="https://github.com/CatCatUncle/AijentraWork/blob/main/COMMERCIAL-LICENSE.md">核对项目授权说明</a></p>'''),
       ('approval','购买 AI 办公软件商业授权，内部采购申请怎么写？','''<p>申请人写清任务量、试用结果和验收标准。采购核对使用主体、范围与期限，财务分开核算软件许可、实施维护、模型和算力费用。还没拿到报价的项目填“待报价”，不按零元算。</p>
         <ul><li><a href="/assets/license-approval.docx" download>下载一页采购申请表（Word）</a>：给部门负责人报批，记录为什么买、谁使用、由谁验收。</li>
         <li><a href="/assets/license-procurement.xlsx" download>下载商业授权采购单（Excel）</a>：按客户或部署环境核对交付内容、费用与续费条件。</li></ul>
@@ -317,7 +329,7 @@ def documents():
 def build():
     OUT.mkdir(parents=True,exist_ok=True)
     (OUT/'assets').mkdir(exist_ok=True)
-    for name in ('site.css','site.js','evaluation.js','license-procurement.xlsx','license-approval.docx'):shutil.copy2(ROOT/'assets'/name,OUT/'assets'/name)
+    for name in ('site.css','site.js','evaluation.js','license-procurement.xlsx','license-group-example.xlsx','license-approval.docx'):shutil.copy2(ROOT/'assets'/name,OUT/'assets'/name)
     from PIL import Image,ImageDraw,ImageFont
     icon=Image.open(REPO/'build/icon.png').convert('RGB')
     icon.resize((96,96)).save(OUT/'assets/icon.webp',quality=88)
