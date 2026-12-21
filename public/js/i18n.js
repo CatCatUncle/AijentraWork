@@ -1043,7 +1043,7 @@
       "这台服务器上大家共用一个工作目录，归平台管理员设": "Everyone on this server shares one working folder, set by the platform admin",
       "这台服务器上大家共用一个档位，归平台管理员设": "Everyone on this server shares one tier, set by the platform admin",
       "还没有任务产出过文件。跑一个任务，它写出来的东西会自动归到这儿。": "No task has produced a file yet. Run one and whatever it writes lands here automatically.",
-      "支持整仓库、tree 子目录、blob 单文件和 raw 直链；安装后立即生效": "Whole repos, tree subdirectories, single blob files and raw links all work; installed skills take effect immediately",
+      "用仓库、tree 目录或 SKILL.md 链接安装技能包；其他 .md 仅装单文件": "Repos, tree folders and SKILL.md links install packages; other .md links install one file",
       "一家服务商一条，Key 只填在这儿；上面各路的模型都只引用渠道，不抄 Key": "One row per provider, and the key is typed only here; the lanes above reference the provider instead of copying the key",
       "筛选任务": "Filter tasks",
       "有文件": "Files",

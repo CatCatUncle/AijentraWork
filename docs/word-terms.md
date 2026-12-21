@@ -6,7 +6,7 @@
 
 ## 先下载，再看答案
 
-[下载 A.docx](assets/word-check/A.docx?raw=1)　[下载 B.docx](assets/word-check/B.docx?raw=1)　[下载 C.docx](assets/word-check/C.docx?raw=1)
+[下载 A.docx](assets/word-check/A.docx)　[下载 B.docx](assets/word-check/B.docx)　[下载 C.docx](assets/word-check/C.docx)
 
 想比较不同 AI 办公软件，可以给每款工具开一个新会话，上传相同的三份文件，只发送下面这段话，不要把答案一并发过去。
 

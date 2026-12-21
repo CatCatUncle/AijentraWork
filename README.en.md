@@ -4,10 +4,11 @@
 <p align="center"><b>A local-first desktop AI agent for Mac and Windows, with self-hosting for teams.</b><br>
 Turn project notes and spreadsheets into editable presentations, documents and reports.<br>
 Use a local model, a cloud API or an existing Codex or Claude Code installation. Remote services receive the task data they need.</p>
-<p align="center"><a href="#quick-start"><b>▶ Make a project update deck</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">Download</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.23.0">v0.23.0 release notes</a> · <a href="https://aijentra.com/en/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=license#licensing"><b>Get a license quote</b></a> · <a href="https://openworkbuddy.work/en/">Product guide</a> · <a href="#docs">Docs</a> · <a href="README.md">中文</a></p>
+<p align="center"><a href="#quick-start"><b>▶ Make a project update deck</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">Download</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.23.1">v0.23.1 release notes</a> · <a href="https://aijentra.com/en/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=license#licensing"><b>Get a license quote</b></a> · <a href="https://openworkbuddy.work/en/">Product guide</a> · <a href="#docs">Docs</a> · <a href="README.md">中文</a></p>
 <p align="center"><a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><img src="https://img.shields.io/github/v/release/CatCatUncle/AijentraWork?style=flat-square" alt="Published release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20NC-5b5ff7?style=flat-square" alt="PolyForm Noncommercial license"></a> <a href="https://github.com/CatCatUncle/AijentraWork/stargazers"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=flat-square&label=Star&color=5b5ff7" alt="Bookmark the project"></a></p>
 <p align="center"><a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28"></a></p>
 <p align="center"><sub>Source available · Free for personal noncommercial use · Companies may evaluate for up to 30 days before business use. <a href="COMMERCIAL-LICENSE.md">License terms</a> · <a href="https://openworkbuddy.work/en/about/#directory">Product names and downloads</a> · <a href="https://aijentra.com/ai-office/#buy-license">Request a software license quote (Chinese)</a> · <a href="https://openworkbuddy.work/assets/license-procurement.xlsx">Procurement worksheet (XLSX, Chinese)</a></sub></p>
+<p align="center"><sub><a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">Product overview (Chinese)</a> · Licensing: <a href="mailto:contact@aijentra.com">contact@aijentra.com</a> · WeChat: <code>agi_smith</code></sub></p>
 <p align="center"><img src="docs/images/demo.gif" width="720" alt="Aijentra Work workflow: submit a task, inspect execution and open delivered files"><br><sub>Workflow demonstration. Measure first success with the task below.</sub></p>
 
 ---
@@ -69,6 +70,7 @@ After the server starts, open <http://localhost:3800> and continue with steps 2�
 |---|---|
 | The OS blocks first launch | Follow the OS-specific [launch instructions](docs/安装与启动.md) |
 | A download fails during setup or first desktop launch | Check network access and Node version; see [source troubleshooting](docs/安装与启动.md#启动时容易卡住的几件事) |
+| A GitHub skill is missing files or shows `fetch failed` | Back up local edits, then reinstall from the skill folder or its `SKILL.md` link. Check the installed file count. If the download fails, check the system proxy and VPN routing for the host shown in the error. [Details](docs/扩展.md#从-github-安装技能包) |
 | The server port is in use | macOS / Linux: `PORT=3801 npm start`; Windows cmd: `set PORT=3801 && npm start`; open the new port |
 | Model testing or the task returns an upstream error | Check the API URL, model ID, key and provider quota; see [model setup](docs/配置模型.md) |
 | The task waits for an answer or approval | Review the question or approval card above the input, or open the inbox |
@@ -300,6 +302,7 @@ The built-in Agent alternates model decisions and tool execution, with concurren
 
 ## What's new
 
+- **Dec 21** v0.23.1: GitHub `SKILL.md` links now install the folder with its scripts and templates. Desktop installs use the system proxy and try ZIP if Git fails. Reinstall incomplete skills after backing up local edits.
 - **Dec 13** v0.23.0: Filter history by pinned tasks or generated files, open results with the keyboard and list session IDs in the CLI. Long replies and background conversations need less repeated rendering.
 - **Dec 6** v0.22.0: Branch conversations, delete individual replies, connect multiple messaging accounts, and search history more smoothly with Chinese input.
 - **Dec 4** v0.21.8: Allow unlimited task steps, resume Goal mode after run limits, and bundle a Windows console runtime for the CLI.
@@ -392,6 +395,8 @@ Online guides: [Desktop user guide](https://catcatuncle.github.io/AijentraWork/g
 - **[toolward](https://github.com/CatCatUncle/toolward)** — a static safety check for agent skills and MCP connectors: 37 rules in six families, zero runtime dependencies, Node 20.10+. Run `npm i -g toolward` and Aijentra Work picks it up as a second ruler automatically; skip it and nothing changes. Like this project it is PolyForm Noncommercial.
 
 ## Commercial license · Enterprise services
+
+Licensing: [contact@aijentra.com](mailto:contact@aijentra.com) · WeChat: `agi_smith`
 
 Building a product for clients? Use the [client delivery checklist (Chinese)](docs/commercial-delivery.md) to distinguish document delivery from distributing software or hosting a service. Specify who receives the build, whether source code is included and how additional deployments will be priced.
 

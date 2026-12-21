@@ -9,6 +9,8 @@ each message says *why*, not *which file*, so it reads better than this list.
 
 ## 2026
 
+- **Dec 21** v0.23.1: Installing from a GitHub `SKILL.md` link now includes scripts, templates and other files in the same folder. The desktop app uses the system proxy and tries a ZIP download if Git fails. Reinstall previously incomplete skills to restore missing files. Installation reports show file counts and warn about skipped files over 5 MB. Network errors identify the host and, when available, the underlying error code.
+
 - **Dec 13** v0.23.0: Filter history by pinned tasks and generated files, navigate with the keyboard, and use --pinned, --with-files and --ids in the CLI. Reduce repeated rendering for long replies and background conversations. Improve search and startup checks.
 
 - **Dec 6** v0.22.0: Branch from a completed reply, delete a single reply, or delete an entire conversation. Connect multiple Lark bots, WeChat accounts, and WeCom apps to one login. History search waits for Chinese input composition, filters titles immediately, cancels older requests, and keeps title matches if conversation search fails.

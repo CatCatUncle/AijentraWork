@@ -45,6 +45,7 @@ Required Notice: Any use not permitted by the PolyForm Noncommercial License 1.0
 | nodemailer | 10.6.1 | MIT-0 | https://github.com/nodemailer/nodemailer |
 | pptxgenjs | 3.12.0 | MIT | https://github.com/gitbrent/PptxGenJS |
 | qrcode | 1.5.4 | MIT | https://github.com/soldair/node-qrcode |
+| undici | 7.30.2 | MIT | https://github.com/nodejs/undici |
 | Electron | 43.x | MIT | https://github.com/electron/electron |
 
 Apache-2.0 的那条（echarts）要求保留它自己的 NOTICE 和许可头——我们没有改它的源码，

@@ -172,6 +172,7 @@ const TABLE = Object.freeze({
   "session-search": "src/core/memory/session-search.js",
   "shot-history": "src/domains/media/shot-history.js",
   "skill-gate": "src/agent/gates/skill-gate.js",
+  "skill-github": "src/core/ext/skill-github.js",
   "skill-guard": "src/core/safety/skill-guard.js",
   skills: "src/core/ext/skills.js",
   "skill-frontmatter": "src/util/skill-frontmatter.js",
