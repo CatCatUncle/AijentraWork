@@ -432,7 +432,7 @@ The author is a former big-tech Agent engineer who has delivered AI solutions fo
 
 ## License
 
-For evaluation and commercial use, refer to [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
+Personal noncommercial use is free. Commercial use requires a commercial license. For evaluation and commercial use, refer to [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
 
 [PolyForm Noncommercial 1.0.0](LICENSE); terms and what unlicensed commercial use leads to are in [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md). Deploy configs, scripts and skill templates are also MIT ([the list](COMMERCIAL-LICENSE.md#按-mit-授权的部分)); the name and logo aren't licensed.
 

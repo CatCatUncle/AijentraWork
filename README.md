@@ -313,7 +313,7 @@ openworkbuddy engines use claude-code # 换执行引擎：跑在你已经付过�
 
 ## 最新动态
 
-- **12-21** v0.23.1：GitHub 的 `SKILL.md` 链接会连同脚本和模板一起安装。桌面版支持系统代理，Git 失败时改下 ZIP。缺文件的技能请备份后重装。
+- **12-21** v0.23.1：GitHub 的 `SKILL.md` 链接会连同脚本和模板一起安装。桌面版支持系统代理，Git 失败时改用 ZIP。请备份后重装缺文件的技能。
 - **12-13** v0.23.0：历史任务可按置顶、产出文件筛选，用方向键和回车打开。命令行可只列会话 ID，长回复和后台会话减少重复渲染。
 - **12-06** v0.22.0：对话可分支和删除回复，支持同账号多绑飞书、微信、企业微信，改进中文历史搜索。
 - **12-04** v0.21.8：任务步数可设为不限，Goal 到分段上限能验收并续跑，Windows 安装版 CLI 使用内置控制台运行时。
@@ -454,7 +454,7 @@ Aijentra Work 是独立的源码可查看项目，按 PolyForm Noncommercial 1.0
 
 ## 协议
 
-具体许可、试用与商业使用范围见 [商业授权说明](COMMERCIAL-LICENSE.md)。
+个人非商用免费，商用须获得商业授权。具体许可、试用与商业使用范围见 [商业授权说明](COMMERCIAL-LICENSE.md)。
 
 协议 [PolyForm Noncommercial 1.0.0](LICENSE)，细则和没授权商用的后果见 [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md)。部署配置、脚本、技能模板另按 MIT（[清单](COMMERCIAL-LICENSE.md#按-mit-授权的部分)）；名称和图标不在授权范围内。
 
