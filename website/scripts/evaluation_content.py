@@ -36,7 +36,7 @@ def publish_evaluation_pages(write_page, doc):
       <div class="evaluation-field"><label for="evaluation-audience"><span>02</span> 给谁用？</label><input id="evaluation-audience" name="audience" maxlength="240" required placeholder="例如：项目经理和业务负责人"></div>
       <div class="evaluation-field"><label for="evaluation-scale"><span>03</span> 大约多少人或客户？</label><input id="evaluation-scale" name="scale" maxlength="160" required placeholder="例如：先给 5 人试跑，后续团队约 30 人"></div>
       <div class="evaluation-field"><label for="evaluation-timeline"><span>04</span> 什么时候要用？</label><input id="evaluation-timeline" name="timeline" maxlength="160" required placeholder="例如：本周先看试跑结果，下个月开始团队试点"></div>
-      <div class="evaluation-field"><label for="evaluation-deployment"><span>05</span> 部署与交付要求（选填）</label><textarea id="evaluation-deployment" name="deployment" rows="2" maxlength="260" placeholder="例如：部署到公司内网，使用已有模型，由本公司维护"></textarea><small>只写环境和交付物，不要填写客户名称、地址或真实资料。</small></div>
+      <div class="evaluation-field"><label for="evaluation-deployment"><span>05</span> 部署与交付要求（选填，最多 260 字符）</label><textarea id="evaluation-deployment" name="deployment" rows="2" maxlength="260" placeholder="例如：部署到公司内网，使用已有模型，由本公司维护"></textarea><small>只填部署环境和交付物，不要粘贴整份询价单。自用可写“生产 2 台，一主一备；测试 1 台”，交付可按甲、乙分行写明谁收镜像、谁收源码。不要填写客户名称、地址或真实资料。</small></div>
       <button class="btn evaluation-submit" type="submit">生成授权与试用需求 <span aria-hidden="true">↗</span></button>
       <p class="evaluation-help" id="evaluation-help">先生成需求说明，再通过邮箱或微信发给我们。生成时不会自动发送。</p>
     </form>

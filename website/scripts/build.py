@@ -43,7 +43,8 @@ def modified_date(path):
     if path == '/en/': return '2026-12-19'
     if path == '/commercial-license/': return '2026-12-20'
     if path in ABOUT_PATHS: return '2026-12-18'
-    if path in ('/', SYSTEM_PATH, '/enterprise-evaluation/'): return '2026-12-17'
+    if path == '/enterprise-evaluation/': return '2026-12-26'
+    if path in ('/', SYSTEM_PATH): return '2026-12-17'
     if path == '/faq/': return '2026-12-16'
     if path in PAIR: return DAY
     return RELEASE_DAY if path in MODIFIED else DATE
