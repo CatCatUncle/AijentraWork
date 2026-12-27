@@ -9122,6 +9122,13 @@ async function testPortCollision() {
  * 数「屏幕上还剩几个汉字」的那种闸门看不见这一层（它根本不在 DOM 里），所以单开一条：
  * 先按形状比两本字典，再把三处文案在沙箱里真跑一遍，最后反过来查有没有人又写死了一句。
  */
+// 品牌名在中英文界面均为「艾景特工作」。必须原样保留且出现次数一致，其他中文仍报漏翻。
+function brandTranslationOK(source, english) {
+  const name = "艾景特工作";
+  const parts = english.split(name);
+  return parts.length === source.split(name).length && !/[一-鿿]/.test(parts.join(""));
+}
+
 function testShellI18n() {
   const src = fs.readFileSync(entry("electron-main"), "utf8");
   const CJK = /[一-鿿　-〿＀-￯]/;
@@ -9142,7 +9149,10 @@ function testShellI18n() {
 
   // 有几条是带端口号的函数，渲染一遍再比，别只比类型
   const 渲染 = (d, k) => (typeof d[k] === "function" ? String(d[k](3800)) : String(d[k]));
-  const 漏翻 = 中键.filter((k) => CJK.test(渲染(en, k)));
+  assert(brandTranslationOK("启动艾景特工作", "Start 艾景特工作"));
+  assert(!brandTranslationOK("启动艾景特工作", "Start OpenWorkBuddy"));
+  assert(!brandTranslationOK("启动艾景特工作", "艾景特工作 启动失败"));
+  const 漏翻 = 中键.filter((k) => !brandTranslationOK(渲染(zh, k), 渲染(en, k)));
   assert(!漏翻.length, "英文字典里这几条还是中文，英文用户会原样看见：" + JSON.stringify(漏翻));
   const 照抄 = 中键.filter((k) => 渲染(zh, k) === 渲染(en, k));
   assert(!照抄.length, "这几条两种语言一模一样，多半是复制过去忘了改：" + JSON.stringify(照抄));
@@ -9192,7 +9202,7 @@ function testShellI18n() {
   assert(src.includes('localStorage.getItem("' + 存的键 + '")'),
     "壳问的不是网页存语言的那个键（网页存的是 " + 存的键 + "）：右键菜单会跟着系统语言走，用户在界面里切过的那一下不算数");
 
-  console.log("✅ 桌面壳那层字：两本字典键对齐且英文里无汉字 · 右键菜单 8 条两种语言各跑一遍 · 启动失败页六种死法六句不同的修法 · 四处界面段里没有写死的中文 · 语言键跟网页对得上");
+  console.log("✅ 桌面壳那层字：两本字典键对齐、品牌名保留且其余英文文案无汉字 · 右键菜单 8 条两种语言各跑一遍 · 启动失败页六种死法六句不同的修法 · 四处界面段里没有写死的中文 · 语言键跟网页对得上");
 }
 
 async function testLocalEngineConnect() {
@@ -14856,7 +14866,7 @@ function testI18n() {
   assert(keys.length >= 600, "英文词典条目太少：" + keys.length);
   const badKey = keys.filter((k) => !k.trim() || k !== k.trim());
   assert(!badKey.length, "词典键带首尾空白/为空：" + JSON.stringify(badKey.slice(0, 5)));
-  const untranslated = keys.filter((k) => !String(en[k]).trim() || en[k] === k || CJK.test(en[k]));
+  const untranslated = keys.filter((k) => !String(en[k]).trim() || en[k] === k || !brandTranslationOK(k, en[k]));
   assert(!untranslated.length, "词条译文为空/等于原文/还含中文：" + JSON.stringify(untranslated.slice(0, 5)));
   // 2. node 里没有 window：默认中文，t() 原样返回；lookup/tr 按语言查
   assert(I.getLang() === "zh" && I.t("保存") === "保存", "无浏览器环境应默认中文");
@@ -14873,7 +14883,7 @@ function testI18n() {
   const htmlStrs = new Set();
   for (const m of visible.matchAll(/>([^<>]*[一-鿿][^<>]*)</g)) { const t = decode(m[1]).trim(); if (t) htmlStrs.add(t); }
   for (const m of visible.matchAll(/\b(?:placeholder|title|aria-label|alt)="([^"]*[一-鿿][^"]*)"/g)) htmlStrs.add(decode(m[1]).trim());
-  const covered = (t) => I.lookup(t, "en") != null;
+  const covered = (t) => t === "艾景特工作" || I.lookup(t, "en") != null;
   const missHtml = [...htmlStrs].filter((t) => !covered(t));
   assert(htmlStrs.size >= 50, "index.html 中文抓取异常：" + htmlStrs.size);
   assert(!missHtml.length, "index.html 里有中文没进词典：" + JSON.stringify(missHtml.slice(0, 8)));
