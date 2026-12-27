@@ -1,25 +1,16 @@
 <p align="center"><img src="build/icon.png" width="64" alt="艾景特工作"></p>
 <h1 align="center">艾景特工作</h1>
-<p align="center">艾景特工作与腾讯 WorkBuddy 无隶属关系。命令行仍使用 <code>openworkbuddy</code>。</p>
-<p align="center"><b>个人可下载 Mac 或 Windows 桌面版，不必先搭服务器。企业可自行部署，单独采购软件商业授权。</b><br>
-读项目资料、整理表格、写周报，交付能继续编辑的 PPT、Word 和 Excel。<br>
-可接本机模型、云 API 或已有的 Codex、Claude Code。使用远程服务时，任务所需内容会发给相应服务商。</p>
-<p align="center"><a href="#quick-start"><b>▶ 做一份项目汇报 PPT</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">下载安装包</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.24.1">v0.24.1 更新说明</a> · <a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=license#buy-license"><b>购买商业授权</b></a> · <a href="https://openworkbuddy.work/">产品指南</a> · <a href="#文档">文档</a> · <a href="README.en.md">English</a></p>
-<p align="center"><a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><img src="https://img.shields.io/github/v/release/CatCatUncle/AijentraWork?style=flat-square" alt="正式发布版本"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20NC-5b5ff7?style=flat-square" alt="PolyForm Noncommercial 许可证"></a> <a href="https://github.com/CatCatUncle/AijentraWork/stargazers"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=flat-square&label=Star&color=5b5ff7" alt="收藏项目"></a></p>
-<p align="center"><a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28"></a></p>
-<p align="center"><sub>源码可查看 · 个人非商业使用免费 · 企业仅限评估且未用于实际业务时最长免费 30 天。<a href="COMMERCIAL-LICENSE.md">商业授权条款</a> · <a href="https://openworkbuddy.work/enterprise-evaluation/?from=github">在线整理需求</a> · <a href="https://openworkbuddy.work/assets/license-approval.docx">立项申请（Word）</a> · <a href="https://openworkbuddy.work/assets/license-procurement.xlsx">采购询价（Excel）</a></sub></p>
-<p align="center"><sub><a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">产品介绍</a> · 授权咨询：<a href="mailto:contact@aijentra.com">contact@aijentra.com</a> · 微信：<code>agi_smith</code></sub></p>
+<p align="center"><b>把项目资料变成能继续编辑的 PPT、Word 和 Excel。</b><br>在 Mac 或 Windows 上处理文件，也可以把工作台部署到团队服务器。用已有的模型、Codex 或 Claude Code 开始。</p>
+<p align="center"><a href="https://catcatuncle.github.io/AijentraWork/showcase/yuzora/"><b>在线试做新品提案 →</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><b>下载安装包</b></a> · <a href="#quick-start">做第一份 PPT</a> · <a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=license#buy-license"><b>咨询商业授权</b></a> · <a href="README.en.md">English</a></p>
+<p align="center"><a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><img src="https://img.shields.io/github/v/release/CatCatUncle/AijentraWork?style=flat-square" alt="正式发布版本"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20NC-5b5ff7?style=flat-square" alt="PolyForm Noncommercial 许可证"></a> <a href="https://github.com/CatCatUncle/AijentraWork"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=flat-square&label=Star&color=5b5ff7" alt="收藏项目"></a></p>
+<p align="center"><sub>个人非商用免费。企业在未投入实际业务前可免费评估最长 30 天。 <a href="COMMERCIAL-LICENSE.md">授权条款</a></sub></p>
 <p align="center"><a href="docs/images/aijentra-work-home.png"><img src="docs/images/aijentra-work-home.png" width="1080" alt="艾景特工作首页：新建任务、办公快捷入口和对话模型选择"></a><br><sub>点「制作汇报 PPT」开始，或直接输入任务。输入框右下角的「对话」可切换聊天模型。</sub></p>
-
-<p align="center"><a href="https://catcatuncle.github.io/AijentraWork/showcase/yuzora/"><b>不用安装，先试一份新品发布提案 →</b></a></p>
+<p align="center">想下次带着自己的资料再试？点右上角的 <b>Star</b>，就能在 GitHub 的 Stars 列表里找到它。</p>
+<p align="center"><sub><a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">产品介绍</a> · 授权咨询：<a href="mailto:contact@aijentra.com">contact@aijentra.com</a> · 微信：<code>agi_smith</code></sub></p>
 
 ---
 
-## 艾景特工作怎么样？先试一次局部修改
-
-如果你经常把材料改成汇报文件，可以用下面的任务做判断。先打开生成的 PPT，确认文字能改，再只改第 4 页，对照前 3 页有没有被误改。如果只想打开网页就用、不打算配置模型或执行引擎，桌面版多了一步准备工作。个人非商业使用免软件许可费，云模型费用另计。
-
-[软件名称与下载核对](https://openworkbuddy.work/about/#directory) · [个人安装与企业采购问答](https://aijentra.com/ai-office/about/) · [艾景特科技的软件授权询价入口](https://aijentra.com/ai-office/#buy-license)
+[v0.24.1 更新说明](https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.24.1) · [产品指南](https://openworkbuddy.work/) · [文档](#文档)
 
 <a id="quick-start"></a>
 <a id="三分钟跑起来"></a>
@@ -44,6 +35,8 @@
 ```
 
 **成功标准**：磁盘上有非空的 `project-update.pptx`；PowerPoint、WPS 或 LibreOffice 能打开，四页内容与输入一致、文字可编辑、排版无溢出；第二次要求能更新同一份文件的第 4 页。看到聊天回复或“安装完成”，都还未达到这次任务的成功标准。可复制的任务文件：[中文](examples/quick-start/task.md) / [English](examples/quick-start/task.en.md)。
+
+**再试一次局部修改**：让它只改第 4 页。重新打开文件，核对前 3 页的文字、图形和版式有没有变化。
 
 **计时方式**：从开始安装计到首次打开且核对通过，分别记录下载、启动、模型配置和任务等待。“三分钟”是优化目标，实际时间取决于网络、模型准备情况和任务执行，当前没有发布实测成功率。
 
@@ -138,14 +131,14 @@ HTML 内嵌预览使用隔离的临时存储（`localStorage`、`sessionStorage`
 
 <b>📄 文件是真的。</b>
 
-PPT / Word / Excel / 网页都真生成，成果面板里点开就能验收。交付后在成果区和磁盘上核对实际文件。
+从「成果文件」打开报告、表格或演示文稿。用 PowerPoint 修改一页标题，或用 Excel 复核一列公式，再发给同事。
 
 </td>
 <td width="50%" valign="top">
 
-<b>🔌 模型随便换，东西全在你手里。</b>
+<b>🔌 模型随便换。</b>
 
-DeepSeek / 通义 / 智谱 / Kimi / OpenRouter / Ollama 界面点一下就切；本机装了 <b>Claude Code / Codex</b> 的，一键拿它当发动机，不用另买 token。配置与成果文件留在本机，默认只听 <code>127.0.0.1</code>；云模型和远程连接器会收到完成任务所需的数据。
+DeepSeek / 通义 / 智谱 / Kimi / OpenRouter / Ollama 界面点一下就切；本机装了 <b>Claude Code / Codex</b> 的，可以沿用已有登录，额度和计费按所选服务执行。配置与成果文件留在本机，默认只听 <code>127.0.0.1</code>；云模型和远程连接器会收到完成任务所需的数据。
 
 </td>
 </tr>
@@ -174,7 +167,7 @@ DeepSeek / 通义 / 智谱 / Kimi / OpenRouter / Ollama 界面点一下就切；
 艾景特工作：源码可查看的 AI 办公工作台，跑在自己的电脑上（PolyForm Noncommercial 1.0.0）。
 说一句话，它自己规划、动手、验收，交给你能打开的 PPT / Word / Excel / 网页，不是一段聊天记录。
 · 模型随便换：DeepSeek、通义、Kimi、智谱、Ollama，本机的 Claude Code / Codex 也能直接当发动机
-· 数据全在本机，默认只听 127.0.0.1；也能放服务器给团队用，每个人绑自己的微信、飞书
+· 工作文件保存在本机，使用远程服务时会发送任务所需内容；也能放服务器给团队用，每个人绑自己的微信、飞书
 · 加个能力 = 丢一个 Markdown 文件
 适合：天天做 PPT、周报、调研报告的人；想私有化部署 AI 助理的团队；想读懂 Agent 怎么搭的开发者。
 个人非商用免费：https://github.com/CatCatUncle/AijentraWork
@@ -182,7 +175,7 @@ DeepSeek / 通义 / 智谱 / Kimi / OpenRouter / Ollama 界面点一下就切；
 
 </details>
 
-## 长这样
+## 实际能交付什么
 
 **一罐柚子气泡饮，电商、社媒、门店怎么上新？**
 
@@ -206,11 +199,33 @@ DeepSeek / 通义 / 智谱 / Kimi / OpenRouter / Ollama 界面点一下就切；
 
 **<https://hunan-travel.pages.dev/>** —— 点开就能逛。一个 HTML 加一个图片文件夹，不挂任何外部 CDN，扔到静态托管上就是一个站。这不是截图拼的示意图，是它交出来的那份东西本身。
 
-**「我要去北京玩三天，给我做一个旅游规划，用地图组件」**
+**每天 7:00，把天气变成门店开店清单，发到飞书群。**
+
+给值班同事的早报，只写会影响今天工作的事。比如午后有阵雨，就把「午市前收起露天展架」排进清单。
+
+<p align="center"><img src="docs/images/feishu-brief.svg" width="960" alt="艾景特工作定时推送示例：早上七点，深圳南山店收到天气、防滑垫检查和展架避雨提醒"></p>
+
+<details>
+<summary>复制这条任务，换成你的城市和门店</summary>
+
+> 查询深圳南山区今天的天气，标明预报来源和更新时间。给门店早班写两条提醒，分别写清开店前、午市前要做的事。没有可靠预报就注明「天气待确认」，不要猜测。
+
+1. 在「设置 → 助理设置 → 飞书」保存机器人凭证和通知接收 ID，确认机器人能向目标群发消息。
+2. 在「自动化 → 定时任务」设置每天 07:00，粘贴上面的任务并开启飞书通知。保持应用运行，并配置能查询天气的数据源。
+3. 在「自动化 → 运行记录」分别检查任务执行结果和消息送达状态。[查看配置说明](docs/IM与定时任务.md#定时任务)
+
+</details>
+
+**北京三日游：把地点排成路线，再发到手机。**
 
 <p align="center">
  <img src="docs/images/case-trip-map.jpg" width="860" alt="北京三日游行程卡的地图视图：第 1 天天坛、天安门、故宫、景山、前门按顺序标在地图上，右边是带照片的地点卡片，顶上是「打开路线」和「发到手机」">
 </p>
+
+切换日期查看各站，点「打开路线」导航，或用「发到手机」扫码带走。无需 Key 即可使用；管理员可在「设置 → 地图」选配高德 Web 服务 Key，用于国内地点检索。
+
+<details>
+<summary>展开路线和时间线截图</summary>
 
 <p align="center">
  <img src="docs/images/case-trip-route.jpg" width="860" alt="点「打开路线」换成 Google 地图打开的第 1 天：天坛公园、天安门广场、故宫博物院、景山公园、前门大街五站按顺序连成一条路线，站名和行程卡上的一样">
@@ -220,17 +235,9 @@ DeepSeek / 通义 / 智谱 / Kimi / OpenRouter / Ollama 界面点一下就切；
  <img src="docs/images/case-trip-timeline.jpg" width="860" alt="同一张行程卡切到时间线：第 3 天从上午的颐和园排到南锣鼓巷">
 </p>
 
-回答里的行程直接画成一张行程卡：按天切换，地图上按顺序标好每个地点，右边是带照片的地点卡片。点「打开路线」，这一天的几站按顺序整条带进地图，站名和卡上一样；国内默认用高德打开，旁边能换成 Google（上面第二张就是），国外开 Google 地图；「发到手机」出二维码，扫了在手机上接着走。右上角切到「时间线」，一天从上午排到晚上。不填 Key 也能用；在 设置 → 地图 填了高德 Key，国内地点更准。
+</details>
 
-**「每天早上七点，把今天的天气和该注意的事发到我飞书」**
-
-<p align="center">
- <img src="docs/images/case-schedule-feishu.jpg" width="820" alt="艾景特工作 的定时任务每天早上推到飞书的早报：今天的天气、紫外线、明天的雨，外加两句今天该干什么">
-</p>
-
-应用运行时，定时任务可自动执行；每趟过程和通知送达状态都在「自动化 → 运行记录」。飞书主动通知需在助理设置保存机器人凭证和接收 ID；详见 [IM 与定时任务](docs/IM与定时任务.md)。
-
-怎么做到的、本机 Claude Code 当发动机长什么样 → **[三个案例，拆开讲](docs/案例.md)**
+[更多案例与验收方法](docs/案例.md)
 
 ## 创作无限画布
 
@@ -380,10 +387,10 @@ openworkbuddy engines use claude-code # 换执行引擎：跑在你已经付过�
 
 ## 交流群
 
-用崩了、有想法、想一起改，进飞书群直接说：
+扫码加入艾景特工作飞书交流群。反馈问题时请附系统、版本和复现步骤，截图先遮住密钥和个人信息。
 
 <p align="center">
- <img src="docs/images/feishu-group.png" width="360" alt="艾景特工作 飞书交流群">
+ <img src="docs/images/feishu-group.png" width="208" alt="扫码加入艾景特工作飞书交流群">
 </p>
 
 ## 一起把它做下去
@@ -395,6 +402,10 @@ openworkbuddy engines use claude-code # 换执行引擎：跑在你已经付过�
 项目结构、测试、PR 规范都在 [参与贡献](CONTRIBUTING.md)。不用先开 issue 问，直接发 PR。
 
 ## 商用授权 · 企业服务
+
+**询价时写清三件事：多少人用、部署在哪里、要交付什么。** 例如：「12 人运营团队，内网部署，只给客户交 PPT 和海报，不交软件。请确认授权范围与报价。」
+
+[按团队用途咨询报价](https://aijentra.com/ai-office/?utm_source=github&utm_medium=readme&utm_campaign=license#buy-license) · [在线整理需求](https://openworkbuddy.work/enterprise-evaluation/?from=github) · [立项申请（Word）](https://openworkbuddy.work/assets/license-approval.docx) · [采购询价表（Excel）](https://openworkbuddy.work/assets/license-procurement.xlsx) · [采购问答](https://aijentra.com/ai-office/about/)
 
 授权咨询：[contact@aijentra.com](mailto:contact@aijentra.com) · 微信：`agi_smith`
 
@@ -491,19 +502,9 @@ Copyright (c) 2026 开发者猫叔 (DeveloperCatUncle)
 
 ## 支持这个项目
 
-<p align="center">
- <a href="https://github.com/CatCatUncle/AijentraWork">
- <img src="docs/images/star-guide.svg" width="640" alt="仓库右上角那颗 Star，点一下">
- </a>
-</p>
+用它交付过一份报告或跑通了一个定时任务？点仓库右上角的 **Star** 收藏。只想收到发版通知，选 **Watch → Custom → Releases**。
 
-<p align="center">
- <a href="https://github.com/CatCatUncle/AijentraWork"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=for-the-badge&logo=github&label=Star%20this%20repo&color=5b5ff7" alt="Star this repo"></a>
-</p>
-
-<p align="center">
- <sub>顺手把它转给一个天天手搓 PPT、周报、会议纪要的同事，比一百次曝光管用。</sub>
-</p>
+<p align="center"><a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28"></a></p>
 
 ## 贡献者
 

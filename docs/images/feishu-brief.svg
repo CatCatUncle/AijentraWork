@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 432" width="1080" height="432" role="img" aria-labelledby="title desc">
+  <title id="title">艾景特工作 · 门店开店早报</title>
+  <desc id="desc">示例：每天七点按深圳天气给门店群发飞书提醒。午后有阵雨，记得收回露天展架。</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#332675"/><stop offset=".54" stop-color="#7362ce"/><stop offset="1" stop-color="#ffb284"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1080" height="432" rx="24"/></clipPath>
+    <style>
+      text {font: 500 24px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;fill:#171734}
+      .light {fill:#fff} .muted {fill:#545973} .note {font-size:20px}
+      .large {font-size:34px;font-weight:700} .bold {font-weight:700}
+      .clock {font-size:82px;font-weight:650;letter-spacing:-3px}
+    </style>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1080" height="432" fill="#f0f0fa"/>
+    <rect width="348" height="432" fill="url(#sky)"/>
+    <circle cx="235" cy="312" r="86" fill="#ffcf9a" opacity=".18"/>
+    <circle cx="235" cy="312" r="66" fill="#ffcf9a" opacity=".25"/>
+    <circle cx="235" cy="312" r="48" fill="#fff3bd"/>
+    <path d="M0 328Q60 270 162 308T348 298V432H0Z" fill="#7565b1"/>
+    <path d="M0 330Q77 380 182 333T348 340V432H0Z" fill="#504996"/>
+    <path d="M0 392Q95 298 214 366T348 350V432H0Z" fill="#302b69"/>
+    <text x="36" y="60" class="light bold">艾景特工作</text>
+    <text x="32" y="160" class="clock light">07:00</text>
+    <text x="36" y="205" class="light">每天 · 飞书门店群</text>
+    <text x="36" y="400" class="light note">自动化  /  定时任务</text>
+    <rect x="376" y="28" width="676" height="376" rx="16" fill="#fff"/>
+    <circle cx="424" cy="80" r="24" fill="#ffefcf"/>
+    <circle cx="424" cy="80" r="9" fill="#ff9a30"/>
+    <path stroke="#e88b20" stroke-width="3" stroke-linecap="round" d="M424 64v3m0 26v3m-16-16h3m26 0h3m-27-11 2 2m18 18 2 2m0-22-2 2m-18 18-2 2"/>
+    <text class="large" x="464" y="92">南山店 · 开店早报</text>
+    <text class="muted note" text-anchor="end" x="1020" y="88">推送示例</text>
+    <text x="408" y="152">深圳   26–32°C   ·   午后有阵雨，紫外线强</text>
+    <path d="M408 184H1020" stroke="#e4e4f1" stroke-width="2"/>
+    <text x="408" y="236" class="bold">开店前</text>
+    <text x="526" y="236">检查门口防滑垫，备好雨伞袋。</text>
+    <text x="408" y="304" class="bold">午市前</text>
+    <text x="526" y="304">把露天展架移到檐下，避免淋雨。</text>
+    <text x="408" y="370" class="note muted">演示数据，非实时天气或实际发送记录</text>
+  </g>
+</svg>

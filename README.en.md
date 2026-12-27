@@ -1,19 +1,16 @@
 <p align="center"><img src="build/icon.png" width="64" alt="艾景特工作"></p>
 <h1 align="center">艾景特工作</h1>
-<p align="center">艾景特工作 is not affiliated with Tencent WorkBuddy. The command-line tool remains <code>openworkbuddy</code>.</p>
-<p align="center"><b>A local-first desktop AI agent for Mac and Windows, with self-hosting for teams.</b><br>
-Turn project notes and spreadsheets into editable presentations, documents and reports.<br>
-Use a local model, a cloud API or an existing Codex or Claude Code installation. Remote services receive the task data they need.</p>
-<p align="center"><a href="#quick-start"><b>▶ Make a project update deck</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">Download</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.24.1">v0.24.1 release notes</a> · <a href="https://aijentra.com/en/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=license#licensing"><b>Get a license quote</b></a> · <a href="https://openworkbuddy.work/en/">Product guide</a> · <a href="#docs">Docs</a> · <a href="README.md">中文</a></p>
-<p align="center"><a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><img src="https://img.shields.io/github/v/release/CatCatUncle/AijentraWork?style=flat-square" alt="Published release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20NC-5b5ff7?style=flat-square" alt="PolyForm Noncommercial license"></a> <a href="https://github.com/CatCatUncle/AijentraWork/stargazers"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=flat-square&label=Star&color=5b5ff7" alt="Bookmark the project"></a></p>
-<p align="center"><a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28"></a></p>
-<p align="center"><sub>Source available · Free for personal noncommercial use · Companies may evaluate for up to 30 days before business use. <a href="COMMERCIAL-LICENSE.md">License terms</a> · <a href="https://openworkbuddy.work/en/about/#directory">Product names and downloads</a> · <a href="https://aijentra.com/ai-office/#buy-license">Request a software license quote (Chinese)</a> · <a href="https://openworkbuddy.work/assets/license-procurement.xlsx">Procurement worksheet (XLSX, Chinese)</a></sub></p>
-<p align="center"><sub><a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">Product overview (Chinese)</a> · Licensing: <a href="mailto:contact@aijentra.com">contact@aijentra.com</a> · WeChat: <code>agi_smith</code></sub></p>
+<p align="center"><b>Turn project notes and spreadsheets into editable presentations, documents and reports.</b><br>Work on Mac or Windows, or self-host for a team. Connect a model, Codex or Claude Code.</p>
+<p align="center"><a href="https://catcatuncle.github.io/AijentraWork/showcase/yuzora/"><b>Try the launch demo (中文) →</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><b>Download</b></a> · <a href="#quick-start">Make your first deck</a> · <a href="https://aijentra.com/en/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=license#licensing"><b>Get a license quote</b></a> · <a href="README.md">中文</a></p>
+<p align="center"><a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><img src="https://img.shields.io/github/v/release/CatCatUncle/AijentraWork?style=flat-square" alt="Published release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20NC-5b5ff7?style=flat-square" alt="PolyForm Noncommercial license"></a> <a href="https://github.com/CatCatUncle/AijentraWork"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=flat-square&label=Star&color=5b5ff7" alt="Bookmark the project"></a></p>
+<p align="center"><sub>Free for personal noncommercial use. Companies can evaluate for up to 30 days before business use. <a href="COMMERCIAL-LICENSE.md">License terms</a></sub></p>
 <p align="center"><a href="docs/images/aijentra-work-home.en.png"><img src="docs/images/aijentra-work-home.en.png" width="1080" alt="艾景特工作 home screen with task shortcuts, chat model selector and composer"></a><br><sub>Choose a task or type a request. Select a chat model at the bottom right of the composer.</sub></p>
-
-<p align="center"><a href="https://catcatuncle.github.io/AijentraWork/showcase/yuzora/"><b>Try a product launch demo (中文) →</b></a></p>
+<p align="center">Found a useful example? Click <b>Star</b> at the top of the repository to find it again in your Stars.</p>
+<p align="center"><sub><a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">Product overview (Chinese)</a> · Licensing: <a href="mailto:contact@aijentra.com">contact@aijentra.com</a> · WeChat: <code>agi_smith</code></sub></p>
 
 ---
+
+[v0.24.1 release notes](https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.24.1) · [Product guide](https://openworkbuddy.work/en/) · [Docs](#docs)
 
 <a id="quick-start"></a>
 <a id="run-it-in-three-minutes"></a>
@@ -129,14 +126,14 @@ The current macOS packages use ad-hoc signing and are not Apple-notarized. Use i
 
 <b>📄 The files are real.</b>
 
-Decks, documents, spreadsheets and pages are actually generated — open them from the output panel and check. Review the output panel and the actual file on disk after delivery.
+Open the output from the Files panel. Edit a slide title in PowerPoint or check a formula in Excel before you share the file.
 
 </td>
 <td width="50%" valign="top">
 
-<b>🔌 Swap models freely; everything stays yours.</b>
+<b>🔌 Swap models freely.</b>
 
-DeepSeek / Qwen / GLM / Kimi / OpenRouter / Ollama switch with one click. Already have <b>Claude Code or Codex</b> on this machine? Use it as the engine — no second token bill. Settings and workspace files remain under your control; cloud models and remote connectors receive the data needed for the task. It listens on <code>127.0.0.1</code> by default.
+DeepSeek / Qwen / GLM / Kimi / OpenRouter / Ollama switch with one click. Already have <b>Claude Code or Codex</b> on this machine? Use the existing sign-in. Your provider’s usage limits and fees still apply. Settings and workspace files remain under your control; cloud models and remote connectors receive the data needed for the task. It listens on <code>127.0.0.1</code> by default.
 
 </td>
 </tr>
@@ -165,7 +162,7 @@ Model routing, tool calls, file acceptance, memory, permissions and local traces
 艾景特工作: a source-available AI office workbench that runs on your own machine under PolyForm Noncommercial 1.0.0.
 Ask once; it plans, does the work, checks it, and hands you a PPT / Word / Excel / web page you can open, not a chat log.
 · Any model: DeepSeek, Qwen, Kimi, GLM, Ollama, or the Claude Code / Codex already on your machine
-· Your data stays local and it listens on 127.0.0.1 by default; or run it on a server for your team, each person binding their own WeChat or Feishu
+· Files are stored locally. Remote services receive the data they need for each task; or run it on a server for your team, each person binding their own WeChat or Feishu
 · Adding a capability = dropping in one Markdown file
 Good for: people who live in decks, weekly reports and research docs; teams that want a self-hosted AI assistant; developers who want to see how an agent is built.
 Free for personal non-commercial use: https://github.com/CatCatUncle/AijentraWork
@@ -173,7 +170,7 @@ Free for personal non-commercial use: https://github.com/CatCatUncle/AijentraWor
 
 </details>
 
-## What it looks like
+## What you can deliver
 
 **One product, three channels: launch a summer drink**
 
@@ -197,11 +194,33 @@ A shopper needs to recognize the can in a thumbnail. A social post has room for 
 
 **<https://hunan-travel.pages.dev/>** — it's live, go click around. One HTML file plus a folder of images, no external CDN. Drop it on any static host and it's a site. Not a mockup — the thing it actually handed over.
 
-**"I'm spending three days in Beijing — plan the trip for me, and use the map card."**
+**At 7 a.m., send the opening shift a weather-based checklist on Feishu.**
+
+A forecast is more useful when the team knows what to do about it. If showers are expected, move the outdoor display under cover before lunch.
+
+<p align="center"><img src="docs/images/feishu-brief.en.svg" width="960" alt="Sample daily Feishu briefing for a Shenzhen store with a weather forecast and two opening tasks"></p>
+
+<details>
+<summary>Try the task with your own store and city</summary>
+
+> Check today's forecast for Nanshan, Shenzhen. Cite the source and update time. Write one action before opening and one before lunch. If no reliable forecast is available, say so instead of guessing.
+
+1. In Assistant settings → Feishu, enter the bot credentials and notification recipient ID. Confirm the bot can post to the group.
+2. Schedule the task at 07:00 daily under Automation and enable Feishu notifications. Keep the app running with access to a weather source.
+3. Check execution and delivery separately under Automation → Run history. [Setup guide (Chinese)](docs/IM与定时任务.md#定时任务)
+
+</details>
+
+**Three days in Beijing: turn a list of places into a route you can take on your phone.**
 
 <p align="center">
  <img src="docs/images/case-trip-map.jpg" width="860" alt="Map view of a three-day Beijing trip card: day 1's Temple of Heaven, Tiananmen, the Forbidden City, Jingshan and Qianmen pinned in order, with photo place cards on the right and “Open route” and “Send to phone” at the top">
 </p>
+
+Choose a day, open its route or scan the QR code to take it with you. No key is required. For place search in China, administrators can add an AMap Web Service key in Settings → Map.
+
+<details>
+<summary>View route and timeline screenshots</summary>
 
 <p align="center">
  <img src="docs/images/case-trip-route.jpg" width="860" alt="Day 1 after “Open route”, switched to Google Maps: the Temple of Heaven, Tiananmen Square, the Palace Museum, Jingshan Park and Qianmen Street joined into one route in order, under the same names as on the trip card">
@@ -211,17 +230,9 @@ A shopper needs to recognize the can in a thumbnail. A social post has room for 
  <img src="docs/images/case-trip-timeline.jpg" width="860" alt="The same trip card switched to the timeline: day 3 from the Summer Palace in the morning to Nanluoguxiang">
 </p>
 
-The itinerary in the answer becomes a trip card: switch between days, every stop is pinned on the map in order, and the place cards on the right come with photos. "Open route" carries the day's stops into the map in order, under the same names as on the card; in China it opens AMap by default with a switch to Google (that's the second shot), abroad it opens Google Maps; "Send to phone" shows a QR code to carry on from your phone. Flip to "Timeline" at the top right and the day runs from morning to evening. Works without a Key; add an AMap Key in Settings → Map and places in China get more accurate.
+</details>
 
-**"Every morning at seven, send me today's weather and what I should watch out for, on Feishu."**
-
-<p align="center">
- <img src="docs/images/case-schedule-feishu.jpg" width="820" alt="A scheduled 艾景特工作 task pushing a morning briefing to Feishu: today's weather and UV, tomorrow's rain, plus two things worth doing today">
-</p>
-
-Scheduled tasks run while the application is running. Automation → Run history shows execution and notification delivery separately. Feishu notifications require bot credentials and an explicit recipient ID in Assistant settings; see [IM and scheduled tasks](docs/IM与定时任务.md).
-
-How it pulled those off → **[三个案例，拆开讲](docs/案例.md)** (Chinese, but the screenshots speak for themselves)
+[More examples and verification steps (Chinese)](docs/案例.md)
 
 ## Creative infinite canvas
 
@@ -415,6 +426,10 @@ Online guides: [Desktop user guide](https://catcatuncle.github.io/AijentraWork/g
 
 ## Commercial license · Enterprise services
 
+**For a quote, include team size, deployment and deliverables.** For example: “Our 12-person marketing team will self-host internally. Clients receive decks and posters, not the software. Which license covers that use?”
+
+[Request a quote](https://aijentra.com/en/ai-office/?utm_source=github&utm_medium=readme&utm_campaign=license#licensing) · [Procurement worksheet (Chinese)](https://openworkbuddy.work/assets/license-procurement.xlsx) · [Product names and downloads](https://openworkbuddy.work/en/about/#directory)
+
 Licensing: [contact@aijentra.com](mailto:contact@aijentra.com) · WeChat: `agi_smith`
 
 Building a product for clients? Use the [client delivery checklist (Chinese)](docs/commercial-delivery.md) to distinguish document delivery from distributing software or hosting a service. Specify who receives the build, whether source code is included and how additional deployments will be priced.
@@ -469,19 +484,9 @@ An independent, source-available project under PolyForm Noncommercial 1.0.0, not
 
 ## Support this project
 
-<p align="center">
- <a href="https://github.com/CatCatUncle/AijentraWork">
- <img src="docs/images/star-guide.svg" width="640" alt="That Star button in the top-right corner — press it">
- </a>
-</p>
+If the project helped you ship a report or automate a task, click **Star** at the top of the repository. For release notifications only, choose **Watch → Custom → Releases**.
 
-<p align="center">
- <a href="https://github.com/CatCatUncle/AijentraWork"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=for-the-badge&logo=github&label=Star%20this%20repo&color=5b5ff7" alt="Star this repo"></a>
-</p>
-
-<p align="center">
- <sub>Pass it to one colleague who hand-builds decks, weekly reports and meeting notes — worth more than a hundred impressions.</sub>
-</p>
+<p align="center"><a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28"></a></p>
 
 ## Contributors
 

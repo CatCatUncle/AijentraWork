@@ -34,6 +34,14 @@ for (const [file, label, why, commercial] of [["README.md", "## 快速开始："
  const hero = text.slice(0, start);
  assert.ok(hero.includes('src="' + home + '"') && hero.includes('href="' + home + '"'), file + ": link to the current home screenshot");
  assert.ok(!hero.includes("docs/images/demo.gif"), file + ": do not show the legacy demo");
+ const brief = file === "README.md" ? "docs/images/feishu-brief.svg" : "docs/images/feishu-brief.en.svg";
+ assert.ok(text.includes('src="' + brief + '"') && !text.includes("case-schedule-feishu.jpg"), file + ": use the current Feishu example");
+ assert.match(read(brief), /艾景特工作/);
+ assert.match(read(brief), /07:00/);
+ for (const [, src] of text.matchAll(/<img[^>]+src="(docs\/images\/[^"]+)"/g)) {
+  assert.ok(fs.existsSync(path.join(root, src)), file + ": missing " + src);
+  if (src.endsWith(".svg")) assert.doesNotMatch(read(src), /OpenWorkBuddy|OPENWORKBUDDY|艾景特办公/, src);
+ }
  const screenshot = fs.readFileSync(path.join(root, home));
  assert.equal(screenshot.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
  assert.ok(screenshot.readUInt32BE(16) >= 1080, file + ": readable home screenshot");

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1050" role="img" aria-labelledby="title desc">
-  <title id="title">OpenWorkBuddy 技术架构</title>
+  <title id="title">艾景特工作 技术架构</title>
   <desc id="desc">入口与应用宿主调用 Agent Runtime；Runtime 协调模型、安全审批、工具、项目上下文、成果交付和执行追踪。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#65708a"/></marker>

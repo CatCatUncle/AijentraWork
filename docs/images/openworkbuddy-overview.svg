@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
-  <title id="title">OpenWorkBuddy 本地 AI 工作台</title>
+  <title id="title">艾景特工作 本地 AI 工作台</title>
   <desc id="desc">脱敏示意动画：任务进入后，Agent 读取素材、生成文件并在画布中形成可追踪的工作流。</desc>
   <defs>
     <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#111827"/><stop offset="1" stop-color="#241b4b"/></linearGradient>
@@ -14,7 +14,7 @@
   </defs>
   <rect width="960" height="420" rx="28" fill="url(#bg)"/>
   <circle cx="825" cy="70" r="160" fill="#7168ff" opacity=".1"/><circle cx="120" cy="360" r="180" fill="#d946ef" opacity=".08"/>
-  <text x="54" y="58" class="sans white" font-size="24" font-weight="700">OpenWorkBuddy</text>
+  <text x="54" y="58" class="sans white" font-size="24" font-weight="700">艾景特工作</text>
   <text x="54" y="88" class="sans muted" font-size="14">本地优先 · 可执行 Agent · 真实文件交付</text>
   <rect x="54" y="124" width="852" height="62" rx="16" fill="#fff" opacity=".08" stroke="#fff" stroke-opacity=".12"/>
   <circle cx="83" cy="155" r="12" fill="url(#brand)"/><text x="110" y="162" class="sans white" font-size="16">做一支 6 镜头短剧，保留角色一致性并导出成片</text>
