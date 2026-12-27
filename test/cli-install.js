@@ -7,6 +7,11 @@ const { spawnSync } = require("child_process");
 const { installCli, launcher } = require("../src/desktop/cli-install");
 const root = path.resolve(__dirname, "..");
 (async () => {
+  const pkg = require("../package.json"), lock = require("../package-lock.json");
+  for (const name of ["aijentra", "openworkbuddy"]) {
+    assert.equal(pkg.bin[name], "./cli.js");
+    assert.equal(lock.packages[""].bin[name], "cli.js");
+  }
   const fakeApp = path.join(HOME, "App O'Brien 中文"), cwd = path.join(HOME, "project space");
   fs.mkdirSync(fakeApp); fs.mkdirSync(cwd);
   fs.writeFileSync(path.join(fakeApp, "cli.js"), "console.log(JSON.stringify({cwd:process.cwd(),args:process.argv.slice(2),home:process.env.OPENWORKBUDDY_HOME}));");
@@ -14,6 +19,10 @@ const root = path.resolve(__dirname, "..");
   const profile = path.join(home, ".zprofile"); fs.writeFileSync(profile, "# user config\nexport KEEP_THIS=1\n");
   const options = { appDir: fakeApp, executable: process.execPath, platform: "darwin", home, env: { PATH: "/usr/bin:/bin", SHELL: "/bin/zsh" } };
   let r = await installCli(options); assert.equal(r.ok, true);
+  assert.equal(path.basename(r.file), "aijentra");
+  assert.equal(path.basename(r.legacyFile), "openworkbuddy");
+  assert.deepEqual(fs.readFileSync(r.file), fs.readFileSync(r.legacyFile));
+  assert.equal((fs.statSync(r.legacyFile).mode & 0o111) > 0, true);
   assert.equal((fs.statSync(r.file).mode & 0o111) > 0, true);
   let child = spawnSync(r.file, ["hello world", "a'b", "中文"], { cwd, env: { PATH: process.env.PATH, HOME: home }, encoding: "utf8" });
   assert.equal(child.status, 0, child.stderr);
@@ -23,8 +32,19 @@ const root = path.resolve(__dirname, "..");
   await installCli(options); await installCli(options);
   assert.equal(fs.readFileSync(profile, "utf8").match(/# OpenWorkBuddy CLI launcher/g).length, 1);
   assert.ok(fs.readFileSync(profile, "utf8").startsWith("# user config\nexport KEEP_THIS=1\n"));
+  // A conflict on either name must not prevent repair of the other one.
+  fs.writeFileSync(r.legacyFile, "user-owned-command");
+  fs.unlinkSync(r.file);
+  const legacyConflict = await installCli(options);
+  assert.deepEqual(legacyConflict.conflicts, [r.legacyFile]);
+  assert.ok(fs.existsSync(r.file));
+  assert.equal(fs.readFileSync(r.legacyFile, "utf8"), "user-owned-command");
+  fs.unlinkSync(r.legacyFile);
   fs.writeFileSync(r.file, "user-owned-command");
-  assert.equal((await installCli(options)).reason, "conflict");
+  const primaryConflict = await installCli(options);
+  assert.equal(primaryConflict.reason, "conflict");
+  assert.deepEqual(primaryConflict.conflicts, [r.file]);
+  assert.ok(fs.existsSync(r.legacyFile));
   assert.equal(fs.readFileSync(r.file, "utf8"), "user-owned-command");
   assert.equal((await installCli({ ...options, env: { OPENWORKBUDDY_INSTALL_CLI: "0" } })).reason, "disabled");
   assert.equal((await installCli({ ...options, appDir: HOME })).reason, "missing-entry");
@@ -37,6 +57,9 @@ const root = path.resolve(__dirname, "..");
   assert.equal(r.ok, true); assert.equal(command.bin, "powershell.exe");
   const ps = Buffer.from(command.args.at(-1), "base64").toString("utf16le");
   assert.ok(ps.includes("O''Brien") && ps.includes("'Path','User'") && ps.includes("SendMessageTimeout"));
+  assert.equal(path.basename(r.file), "aijentra.cmd");
+  assert.equal(path.basename(r.legacyFile), "openworkbuddy.cmd");
+  assert.deepEqual(fs.readFileSync(r.file), fs.readFileSync(r.legacyFile));
   const cmd = fs.readFileSync(r.file, "utf8");
   assert.ok(cmd.includes("chcp 65001") && cmd.includes("chcp %_owb_cli_cp%") && cmd.includes("%*") && !/\bcd\b/i.test(cmd));
   assert.ok(cmd.includes(`"${runtime}"`) && cmd.includes('set "ELECTRON_RUN_AS_NODE="'));
@@ -50,7 +73,12 @@ const root = path.resolve(__dirname, "..");
   assert.equal(fs.readFileSync(r.file, "utf8"), cmd, "portable startup preserves the installed launcher");
   assert.ok(launcher({ platform: "win32", executable: "C:\\100%\\App.exe", cli: "C:\\a!b\\cli.js" }).includes("100%%"));
   if (process.platform === "darwin") {
-    fs.unlinkSync(path.join(home, ".local", "bin", "openworkbuddy"));
+    const primary = path.join(home, ".local", "bin", "aijentra");
+    fs.unlinkSync(primary);
+    fs.symlinkSync(profile, primary);
+    assert.deepEqual((await installCli(options)).conflicts, [primary]);
+    assert.equal(fs.readlinkSync(primary), profile);
+    fs.unlinkSync(primary);
     r = await installCli({ ...options, appDir: root, executable: require("electron") });
     const version = spawnSync(r.file, ["--version"], { cwd, env: { PATH: "/usr/bin:/bin", HOME: home, OPENWORKBUDDY_HOME: HOME }, encoding: "utf8", timeout: 20000 });
     assert.equal(version.status, 0, version.stderr);
@@ -58,13 +86,18 @@ const root = path.resolve(__dirname, "..");
     const fresh = path.join(HOME, "fresh-install");
     const freshConfig = path.join(fresh, "config.json");
     const freshEnv = { PATH: "/usr/bin:/bin", HOME: home, OPENWORKBUDDY_HOME: fresh };
-    const start = () => spawnSync(r.file, ["--no-mcp"], { cwd, env: freshEnv, encoding: "utf8", timeout: 20000 });
+    for (const file of [r.file, r.legacyFile]) {
+      const result = spawnSync(file, ["paths", "config"], { cwd, env: freshEnv, encoding: "utf8", timeout: 20000 });
+      assert.equal(result.status, 0, result.stderr);
+      assert.equal(result.stdout.trim(), freshConfig);
+    }
+    const start = (file = r.file) => spawnSync(file, ["--no-mcp"], { cwd, env: freshEnv, encoding: "utf8", timeout: 20000 });
     const cold = start();
     assert.ok((cold.stdout + cold.stderr).includes("艾景特工作 CLI") && !cold.stderr.includes("找不到 config.json"), cold.stderr);
     const seeded = JSON.parse(fs.readFileSync(freshConfig, "utf8"));
     const custom = { ...seeded, agent: { ...seeded.agent, max_steps: 777 } };
     fs.writeFileSync(freshConfig, JSON.stringify(custom));
-    start();
+    start(r.legacyFile);
     assert.deepEqual(JSON.parse(fs.readFileSync(freshConfig, "utf8")), custom, "the CLI preserves existing settings");
     console.log("✓ Bundled Electron runs the CLI with no system Node on PATH");
   }

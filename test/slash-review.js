@@ -124,7 +124,7 @@ eq(cliArgs.parse(["--max-steps", "abc", "x"]).problems.length, 1, "--max-steps a
 eq(cliArgs.parse(["--max-steps", "9999", "x"]).opts.maxSteps, 9999, "--max-steps 可以超过旧上限");
 eq(cliArgs.parse(["--max-steps", "9007199254740992", "x"]).problems.length, 1, "--max-steps 超出安全整数报错");
 eq(cliArgs.parse(["review", "main"]).words.join(" "), "review main", "review 是子命令");
-ok(/openworkbuddy review/.test(cliArgs.helpText()), "帮助里有 review");
+ok(/aijentra review/.test(cliArgs.helpText()), "帮助里有 review");
 
 console.log("\n【6】cli.js 接线");
 const src = fs.readFileSync(entry("cli"), "utf8");
@@ -136,7 +136,7 @@ ok(/runOnce\(runtime, [^;\n]*, 这趟模式, true[,)]/.test(loop), "主循环真
 ok(/repl\.parse\(line, \{ custom:/.test(src), "主循环 parse 时带上了自定义命令");
 ok(/customCmds\.expand\(c\.body, v\.arg\)/.test(loop), "自定义命令展开后才发");
 const sub = src.split('if (sub === "review") {')[1] || "";
-ok(/opts\.mode = "ask"/.test(sub.split("\n  }")[0]), "openworkbuddy review 也按 ask 跑");
+ok(/opts\.mode = "ask"/.test(sub.split("\n  }")[0]), "aijentra review 也按 ask 跑");
 ok(src.indexOf('if (sub === "review") {') > src.indexOf("const shot = splitFiles(oneShot);"), "review 的提示词不过 splitFiles（diff 里的路径不该被当附件摘走）");
 ok(/maxSteps: opts\.maxSteps/.test(src) && /opts\.appendSystem\]/.test(src), "--max-steps / --append-system 真传进了 runTask");
 

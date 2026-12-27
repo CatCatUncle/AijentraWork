@@ -6,21 +6,21 @@
  * OpenWorkBuddy CLI — 终端里直接跑 agent 任务，与 Web/IM 共用同一套运行时与配置。
  *
  * 用法：
- *   openworkbuddy "帮我调研xxx并写成报告"                 单发任务，跑完即退出
- *   openworkbuddy                                          交互式 REPL（连续对话，保留上下文）
- *   openworkbuddy -C ~/项目/报表 "把这个目录的表汇总一下"   指定这次在哪个目录干活
- *   openworkbuddy -f 图.png "这张图里写了什么"              带一个文件/图片一起问（可以写几次）
- *   cat err.log | openworkbuddy "这个报错什么意思"          管道进来的内容当附加材料
- *   openworkbuddy -c "接着上面那个继续"                     续接最近一次 CLI 会话
- *   openworkbuddy --json "..." | jq -r 'select(.type=="text").delta'   机器可读事件流
+ *   aijentra "帮我调研xxx并写成报告"                 单发任务，跑完即退出
+ *   aijentra                                          交互式 REPL（连续对话，保留上下文）
+ *   aijentra -C ~/项目/报表 "把这个目录的表汇总一下"   指定这次在哪个目录干活
+ *   aijentra -f 图.png "这张图里写了什么"              带一个文件/图片一起问（可以写几次）
+ *   cat err.log | aijentra "这个报错什么意思"          管道进来的内容当附加材料
+ *   aijentra -c "接着上面那个继续"                     续接最近一次 CLI 会话
+ *   aijentra --json "..." | jq -r 'select(.type=="text").delta'   机器可读事件流
  *
  * 两条约定，都是为了能塞进管道和脚本：
- *   1. **模型的回答走 stdout，进度和日志走 stderr。** 所以 `openworkbuddy "..." > 答案.md` 拿到的是
+ *   1. **模型的回答走 stdout，进度和日志走 stderr。** 所以 `aijentra "..." > 答案.md` 拿到的是
  *      干净的答案，不会混进「第 3 步 思考中…」那些行。
  *   2. **退出码说实话**：正常 0，任务出错 1，Ctrl+C 打断 130。以前无论如何都返回 0，
- *      `openworkbuddy ... && 下一步` 在任务失败时照样往下走。
+ *      `aijentra ... && 下一步` 在任务失败时照样往下走。
  *
- * npm link 后可直接用 `openworkbuddy "任务"`。
+ * npm link 后可直接用 `aijentra "任务"`。
  */
 
 // 这趟跑在本机终端、当前系统用户自己的权限下（tools.js memberMustSandbox 据此区分「没账号的服务端请求」）。不进子进程环境
@@ -46,7 +46,7 @@ if (opts.version) { console.log(`艾景特工作 ${require("./package.json").ver
 if (!parsed.problems.length && parsed.subcommand === "models") {
   const testing = words[1] === "test";
   if (opts.model !== null || (testing ? words.length !== 3 || !words[2].trim() : words.length !== 1)) {
-    process.stderr.write("用法：openworkbuddy models [--json] 或 openworkbuddy models test <模型名称> [--json]\n");
+    process.stderr.write("用法：aijentra models [--json] 或 aijentra models test <模型名称> [--json]\n");
     process.exit(2);
   }
   const { readFileSync } = require("fs");
@@ -58,7 +58,7 @@ if (!parsed.problems.length && parsed.subcommand === "models") {
     if (!saved || typeof saved !== "object" || Array.isArray(saved)) throw new Error();
   } catch (e) {
     process.stderr.write(e.code === "ENOENT" ? "还没有模型配置。请到设置 → 模型添加渠道。\n" :
-      "模型配置无法读取。用 openworkbuddy paths config 查看配置位置。\n");
+      "模型配置无法读取。用 aijentra paths config 查看配置位置。\n");
     process.exit(1);
   }
   if (testing) {
@@ -120,7 +120,7 @@ if (!parsed.problems.length && parsed.subcommand === "paths") {
   };
   const selector = words[1];
   if (words.length > 2 || (selector !== undefined && !Object.hasOwn(paths, selector))) {
-    process.stderr.write(`用法：openworkbuddy paths [${cliArgs.PATH_NAMES.join("|")}] [--json]\n`);
+    process.stderr.write(`用法：aijentra paths [${cliArgs.PATH_NAMES.join("|")}] [--json]\n`);
     process.exit(2);
   }
   const result = selector ? paths[selector] : paths;
@@ -132,7 +132,7 @@ if (!parsed.problems.length && parsed.subcommand === "paths") {
 
 if (!parsed.problems.length && parsed.subcommand === "run" &&
     (opts.list || (words.slice(1).every((word) => !word.trim()) && (!opts.readStdin || process.stdin.isTTY)))) {
-  process.stderr.write('用法：openworkbuddy run "任务" 或 openworkbuddy run < 任务.txt\n');
+  process.stderr.write('用法：aijentra run "任务" 或 aijentra run < 任务.txt\n');
   process.exit(2);
 }
 
@@ -154,9 +154,9 @@ const green = (s) => (ttyErr ? `\x1b[32m${s}\x1b[0m` : s);
 // ---------- 参数写错了 ----------
 if (parsed.problems.length) {
   // 退出码 2 单独留给「参数写错了」：脚本里能跟「任务失败」分开处理，
-  // 也免得 `openworkbuddy --qiet ... && 下一步` 在打错字的时候照样往下走
+  // 也免得 `aijentra --qiet ... && 下一步` 在打错字的时候照样往下走
   process.stderr.write(red(cliArgs.problemText(parsed.problems)));
-  process.stderr.write(dim("openworkbuddy --help 看全部用法。\n"));
+  process.stderr.write(dim("aijentra --help 看全部用法。\n"));
   process.exit(2);
 }
 
@@ -168,7 +168,7 @@ function printSessions(dir, count) {
     rows = listSessions(dir, count, { project: opts.project || "", search: opts.search || "",
       pinned: opts.pinned, withFiles: opts.withFiles });
   } catch {
-    process.stderr.write(red("无法读取会话目录，请用 openworkbuddy paths sessions 确认位置和权限。\n"));
+    process.stderr.write(red("无法读取会话目录，请用 aijentra paths sessions 确认位置和权限。\n"));
     process.exitCode = 1;
     return;
   }
@@ -200,14 +200,14 @@ function printSessions(dir, count) {
     const when = `${d.getFullYear()}-${q(d.getMonth() + 1)}-${q(d.getDate())} ${q(d.getHours())}:${q(d.getMinutes())}`;
     process.stdout.write(`${line(r.id)}  ${when}  ${r.from}  ${String(r.turns).padStart(3)} 轮  ${line(r.title)}${r.engine ? dim("  [" + line(r.engine) + "]") : ""}\n`);
   }
-  process.stdout.write(dim('\n续接：openworkbuddy resume <id> "接着做…"；不给 id 就接最近动过的那个（桌面开的也能接）\n'));
+  process.stdout.write(dim('\n续接：aijentra resume <id> "接着做…"；不给 id 就接最近动过的那个（桌面开的也能接）\n'));
 }
 
 if (parsed.subcommand === "sessions" || (!parsed.subcommand && opts.list)) {
   const { dataPath } = require("./src/platform/paths");
   const count = words[1] === undefined ? opts.list || 10 : Number(words[1]);
   if (words.length > 2 || !Number.isSafeInteger(count) || count <= 0 || (words[1] !== undefined && !/^\d+$/.test(words[1]))) {
-    process.stderr.write(red("用法：openworkbuddy sessions [正整数] [--search <关键词>] [--project <项目名>] [--pinned] [--with-files] [--ids|--json]\n"));
+    process.stderr.write(red("用法：aijentra sessions [正整数] [--search <关键词>] [--project <项目名>] [--pinned] [--with-files] [--ids|--json]\n"));
     process.exit(2);
   }
   if (opts.project) {
@@ -226,7 +226,7 @@ if (parsed.subcommand === "sessions" || (!parsed.subcommand && opts.list)) {
   return;
 }
 
-// ---------- openworkbuddy completion：把 Tab 补全脚本打到 stdout ----------
+// ---------- aijentra completion：把 Tab 补全脚本打到 stdout ----------
 // 排在读配置前面，跟 doctor 同理：装完就该能生成，不该要求先跑过一次把 config.json 造出来。
 // 脚本本身长在 cli-args.js 的同一张表上，改一行选项，三种 shell 的补全同时就有了。
 if (parsed.subcommand === "completion") {
@@ -241,11 +241,11 @@ if (parsed.subcommand === "completion") {
   let engineIds = [];
   try { engineIds = require("./src/engines").list().map((b) => b.id); } catch {}
   process.stdout.write(cliArgs.completionScript(shell, { sessionsDir: dataPath("data", "sessions"), engines: engineIds }));
-  // 装法写在 stderr：这样 `openworkbuddy completion zsh > _wb` 拿到的是干净的脚本，说明照样看得见
+  // 装法写在 stderr：这样 `aijentra completion zsh > _wb` 拿到的是干净的脚本，说明照样看得见
   const how = {
-    bash: "openworkbuddy completion bash > ~/.openworkbuddy-completion.bash\n然后在 ~/.bashrc 里加一行：source ~/.openworkbuddy-completion.bash",
-    zsh: "openworkbuddy completion zsh > ~/.zsh/completions/_openworkbuddy\n确认 ~/.zshrc 里有：fpath=(~/.zsh/completions $fpath) 和 autoload -Uz compinit && compinit",
-    fish: "openworkbuddy completion fish > ~/.config/fish/completions/openworkbuddy.fish\n新开一个窗口就生效",
+    bash: "aijentra completion bash > ~/.aijentra-completion.bash\n然后在 ~/.bashrc 里加一行：source ~/.aijentra-completion.bash",
+    zsh: "aijentra completion zsh > ~/.zsh/completions/_aijentra\n确认 ~/.zshrc 里有：fpath=(~/.zsh/completions $fpath) 和 autoload -Uz compinit && compinit",
+    fish: "aijentra completion fish > ~/.config/fish/conf.d/aijentra.fish\n新开一个窗口就生效",
   }[shell];
   if (!process.stdout.isTTY) process.stderr.write(dim(how + "\n"));
   else process.stderr.write(dim("\n上面这段要存成文件才起作用：\n" + how + "\n"));
@@ -390,7 +390,7 @@ function compactProgress(text) {
 }
 
 // ---------- workflow 面板 ----------
-// `openworkbuddy workflow` 在终端里跑的时候，屏幕上只有一块面板（画法见 workflow-panel.js）：
+// `aijentra workflow` 在终端里跑的时候，屏幕上只有一块面板（画法见 workflow-panel.js）：
 // 每一步的工具、正文、diff 一概不印——过程全进会话，网页/手机上照样逐条看得见。
 // 面板钉在最底下、每秒原地重画：往上挪它占的那几行、清到屏底、再画一遍。
 // 两条输出流在面板开着时各包一层：不管谁要印东西（审批单、提问单、报错），先把面板擦掉再印，
@@ -467,7 +467,7 @@ const emitJson = (o) => { if (opts.json) process.stdout.write(JSON.stringify(o) 
 /**
  * 正文要不要在终端里渲染成人看的样子。
  *
- * 只在 stdout 真的是终端时才渲染：`openworkbuddy "…" > 答案.md`、`openworkbuddy … | pbcopy` 要的是原始
+ * 只在 stdout 真的是终端时才渲染：`aijentra "…" > 答案.md`、`aijentra … | pbcopy` 要的是原始
  * Markdown——那才是能接着加工的东西（跟上面那条「回答走 stdout」是同一个约定）。
  * --json 走事件流不归这儿管，--raw 是人明说了别动。
  */
@@ -476,7 +476,7 @@ const newMdRenderer = () => (renderMd
   ? mdTty.createRenderer({ width: process.stdout.columns || 80, color: !noColorEnv })
   : null);
 
-// 子命令。动词式的写法（openworkbuddy resume / openworkbuddy sessions / openworkbuddy engines）是给人记的，
+// 子命令。动词式的写法（aijentra resume / aijentra sessions / aijentra engines）是给人记的，
 // 老的 --session / --list / -c 一个都没动，脚本不用改。
 let sub = "";
 if (parsed.subcommand) {
@@ -499,7 +499,7 @@ if (sub !== "doctor" && process.env.OPENWORKBUDDY_PACKAGED_CLI === "1" && !fs.ex
 }
 if (!fs.existsSync(CONFIG_PATH) && sub !== "doctor") {
   process.stderr.write(red("找不到 config.json，请先运行一次 npm start 生成，或从 config.example.json 复制。\n"));
-  process.stderr.write(dim("不确定是哪儿不对的话，先跑一句 openworkbuddy doctor。\n"));
+  process.stderr.write(dim("不确定是哪儿不对的话，先跑一句 aijentra doctor。\n"));
   process.exit(1);
 }
 const config = store.readJson(CONFIG_PATH, {});
@@ -564,7 +564,7 @@ if (opts.model !== null) {
 /** 当前档位（同一份真源，网页/命令行/审批都读它） */
 const permNow = () => security.permissionMode(config.security);
 
-// ---------- openworkbuddy pair：在终端里把手机连上来 ----------
+// ---------- aijentra pair：在终端里把手机连上来 ----------
 // 位置在 config 读完之后——要拿 config 里的端口去找那台正在跑的服务。
 // 为什么非得有服务在跑：配对码只活在服务进程的内存里（落盘的码会在硬盘上留下一把
 // 三分钟的钥匙，不值得）。命令行自己是独立进程，它生成的码服务端根本不认识。
@@ -580,7 +580,7 @@ if (sub === "pair") {
     const port = require("./src/platform/paths").resolvePort(process.env, config);
     const base = `http://127.0.0.1:${port}`;
     const A = account._internals;
-    const token = A.issueToken(u.username, { kind: "session", name: "openworkbuddy pair（临时）" });
+    const token = A.issueToken(u.username, { kind: "session", name: "aijentra pair（临时）" });
     const call = (p, init) => fetch(base + p, { ...init, headers: { ...(init || {}).headers, Cookie: `openworkbuddy_token=${token}` } });
     const cleanup = () => { try { A.revokeDevice(u.username, A.deviceId(token)); } catch {} };
     let d;
@@ -616,7 +616,7 @@ if (sub === "pair") {
     for (;;) {
       if (Date.now() > deadline + 2000) {
         cleanup();
-        prog(yellow("配对码过期了。再跑一次 openworkbuddy pair。\n"));
+        prog(yellow("配对码过期了。再跑一次 aijentra pair。\n"));
         process.exit(1);
       }
       await new Promise((r) => setTimeout(r, 1500));
@@ -632,13 +632,13 @@ if (sub === "pair") {
   return;
 }
 
-// ---------- openworkbuddy passwd / openworkbuddy 2fa：忘了密码、丢了手机时的救急口子 ----------
+// ---------- aijentra passwd / aijentra 2fa：忘了密码、丢了手机时的救急口子 ----------
 // 位置跟 pair 一样在读完 config 之后，但它们不连服务——直接改 users.json，
 // 所以服务开着关着都能用（服务开着时改完记得让本人重新登录：旧令牌已经全作废了）。
 // 凭什么让命令行干这件事，见 account.js resetPasswordLocally 头上那段：能读到
 // users.json 的人早就拿到了这台机器上的全部东西，再拦一道密码只剩下「忘了密码
 // 就彻底进不去」这一个后果。反过来，这两条**绝不能接到 HTTP 上**。
-// ---------- openworkbuddy owner：唯一的超级管理员进不去时的救场口 ----------
+// ---------- aijentra owner：唯一的超级管理员进不去时的救场口 ----------
 // 每个组织只有一个超管，而同级动不了同级——他离职、被停用、密码和手机一起丢了的话，
 // 界面上就没有出口了。凭据跟上面两条一样：你能读到 users.json，你本来就是机主。
 if (sub === "owner") {
@@ -660,7 +660,7 @@ if (sub === "owner") {
           ? `${name}：超级管理员是 ${bold(own.username)}${dim("（管理员 " + list.filter((u) => rbac.roleOf(u) === "admin").length + " 人 · 共 " + list.length + " 人）")}\n`
           : `${name}：${yellow("还没有超级管理员")}${dim("（共 " + list.length + " 人）")}\n`);
       }
-      process.stderr.write(dim("换人：openworkbuddy owner <用户名>　（原来那个会改任管理员）\n"));
+      process.stderr.write(dim("换人：aijentra owner <用户名>　（原来那个会改任管理员）\n"));
       process.exit(0);
     }
     const r = account.setOwnerLocally(who, { actor: "命令行" });
@@ -678,7 +678,7 @@ if (sub === "owner") {
   }
 }
 
-// ---------- openworkbuddy worktree：分身都在哪儿、哪些还没合回去 ----------
+// ---------- aijentra worktree：分身都在哪儿、哪些还没合回去 ----------
 // 分身是撞车时自动开的，用户没亲手建过，所以他也没有"去哪儿找"的直觉。
 // 这条就是那个找法：列出来，说清每根分支合回去的命令，顺手把白跑的那些收掉。
 if (sub === "worktree") {
@@ -707,7 +707,7 @@ if (sub === "worktree") {
     process.stdout.write(dim(`  目录 ${r.dir}\n`));
     if (!r.empty && r.repo) process.stdout.write(dim(`  合回来 git -C ${r.repo} merge ${r.branch}\n`));
   }
-  process.stderr.write(dim("收掉白跑的：openworkbuddy worktree 清理\n"));
+  process.stderr.write(dim("收掉白跑的：aijentra worktree 清理\n"));
   process.exit(0);
 }
 
@@ -716,7 +716,7 @@ if (sub === "passwd" || sub === "2fa") {
   const who = String(pos[0] || "").trim();
   const off = !!opts.off;
   if (!who) {
-    process.stderr.write(red(`要说改谁：openworkbuddy ${sub} <用户名>${sub === "2fa" ? " --off" : ""}\n`));
+    process.stderr.write(red(`要说改谁：aijentra ${sub} <用户名>${sub === "2fa" ? " --off" : ""}\n`));
     // 顺手把这台机器上有哪些账号列出来：忘了密码的人往往连自己的登录名都记不准
     let names = [];
     try { names = (account._internals.loadUsers().users || []).map((u) => u.username); } catch {}
@@ -733,7 +733,7 @@ if (sub === "passwd" || sub === "2fa") {
         process.stdout.write(st.on
           ? `${who} 的二次验证：${green("开着")}${dim("（" + new Date(st.since).toLocaleString() + " 开的，还剩 " + st.recovery_left + " 个恢复码）")}\n`
           : `${who} 的二次验证：${dim("没开")}\n`);
-        if (st.on) process.stderr.write(dim(`手机丢了就跑：openworkbuddy 2fa ${who} --off\n`));
+        if (st.on) process.stderr.write(dim(`手机丢了就跑：aijentra 2fa ${who} --off\n`));
         process.exit(0);
       }
       const had = account.disableTOTP(who, { byAdmin: true, actor: "命令行" });
@@ -742,16 +742,16 @@ if (sub === "passwd" || sub === "2fa") {
         : dim(`${who} 本来就没开二次验证，什么都没改。\n`));
       process.exit(0);
     }
-    // openworkbuddy passwd：不给新密码就随机生成一串（长度和复杂度跟着组织策略走）
+    // aijentra passwd：不给新密码就随机生成一串（长度和复杂度跟着组织策略走）
     const r = account.resetPasswordLocally(who, pos[1] || null, { actor: "命令行" });
     process.stdout.write(green(`✓ ${who} 的密码已改\n`));
     if (r.generated) {
       process.stdout.write(`\n  ${bold(r.password)}   ${dim("← 新密码，这一次之后不会再显示")}\n\n`);
-      process.stderr.write(dim("  自己定一个的话：openworkbuddy passwd " + who + " '你的新密码'\n"));
+      process.stderr.write(dim("  自己定一个的话：aijentra passwd " + who + " '你的新密码'\n"));
     }
     process.stderr.write(dim("  这个账号在别处的登录状态已经全部作废，需要重新登一次。\n"));
-    if (r.two_factor) process.stderr.write(yellow("  注意：这个账号还开着二次验证，光有密码登不进去。手机也丢了就跑：openworkbuddy 2fa " + who + " --off\n"));
-    if (r.disabled) process.stderr.write(yellow("  注意：这个账号是「已停用」状态，改了密码也登不上。到管理后台复职，或跑 openworkbuddy 里的离职/复职流程。\n"));
+    if (r.two_factor) process.stderr.write(yellow("  注意：这个账号还开着二次验证，光有密码登不进去。手机也丢了就跑：aijentra 2fa " + who + " --off\n"));
+    if (r.disabled) process.stderr.write(yellow("  注意：这个账号是「已停用」状态，改了密码也登不上。到管理后台复职，或跑 aijentra 里的离职/复职流程。\n"));
     process.exit(0);
   } catch (e) {
     process.stderr.write(red((e && e.message) || String(e)) + "\n");
@@ -759,7 +759,7 @@ if (sub === "passwd" || sub === "2fa") {
   }
 }
 
-// ---------- openworkbuddy jev：问一下判断模型 ----------
+// ---------- aijentra jev：问一下判断模型 ----------
 // 位置在 doctor 前面、createLLM 后面都行，它不碰 agent 那一套。
 // 三种用法一条命令收：不给参数是测活，两个参数是是非题，再多几个词就是单选（加 --score 变打分）。
 // 为什么不给它做成 /jev 那样的会话内命令：判断不是对话，它没有上下文、不产文字、不记进会话，
@@ -785,9 +785,9 @@ if (sub === "jev") {
       asked = out.state || "";
     } else if (words.length === 1) {
       process.stderr.write(red("还得说要判断什么。\n") + dim(
-        '  openworkbuddy jev "这段材料" "它急不急"                    → 是非题，回一个概率\n' +
-        '  openworkbuddy jev "这段材料" "该给谁做" 表格 写作 研究       → 单选题\n' +
-        '  openworkbuddy jev --score "这段材料" "风险多大" 低 中 高     → 打分题（从低到高）\n'));
+        '  aijentra jev "这段材料" "它急不急"                    → 是非题，回一个概率\n' +
+        '  aijentra jev "这段材料" "该给谁做" 表格 写作 研究       → 单选题\n' +
+        '  aijentra jev --score "这段材料" "风险多大" 低 中 高     → 打分题（从低到高）\n'));
       process.exit(2);
     } else {
       head();
@@ -819,7 +819,7 @@ if (sub === "jev") {
   return;
 }
 
-// ---------- openworkbuddy doctor：跑不起来时的一次性体检 ----------
+// ---------- aijentra doctor：跑不起来时的一次性体检 ----------
 // 位置很讲究：必须排在下面 createLLM 前面。模型一个都没配的机器上 createLLM 当场抛
 // 「未知 provider: undefined」——而那恰恰是最需要体检的时刻，体检工具自己先死没有道理。
 if (sub === "doctor") {
@@ -834,7 +834,7 @@ if (sub === "doctor") {
       bootCheck: require("./src/platform/boot-check"),
     });
     process.stdout.write(doctor.render(items, (t, lv) => (paint[lv] || ((x) => x))(t)));
-    // 退出码说实话：有要处理的就 1，好写进安装脚本和 CI（openworkbuddy doctor && npm start）
+    // 退出码说实话：有要处理的就 1，好写进安装脚本和 CI（aijentra doctor && npm start）
     process.exit(doctor.worst(items) >= doctor.LEVELS.bad ? 1 : 0);
   })();
   return; // CommonJS 的模块体本身就是个函数，这行是合法的「到此为止」，下面那一整套运行时不用再起
@@ -881,7 +881,7 @@ const mcpManager = new McpManager();
 // 没配渠道就返回 ok:false，goal.js 自己退回对话模型那条老路——命令行这边不用管
 const goalKit = require("./src/core/automation/goal").createGoalEngine({
   workspaceDir: getWorkspaceDir,
-  // 跟网页端同一道额度闸，主体是本机属主（见 openworkbuddy jev 那段）
+  // 跟网页端同一道额度闸，主体是本机属主（见 aijentra jev 那段）
   decide: (args) => require("./src/core/billing/quota").withActor(
     require("./src/domains/account/admin").ownerActor({ source: "cli", readConfig: () => config }),
     () => require("./src/core/judge/jev").askMetered(config, args, { meta: "目标验收" })),
@@ -932,13 +932,13 @@ function newSessionId() {
   const stamp = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
   return `cli_${stamp}_${Math.random().toString(36).slice(2, 5)}`;
 }
-// openworkbuddy resume 不给 id = 接最近动过的那个，不管它是在桌面开的还是命令行开的。
-// 这是"丝滑切换"的落点：桌面上做到一半，终端里 openworkbuddy resume 就能接着往下走。
+// aijentra resume 不给 id = 接最近动过的那个，不管它是在桌面开的还是命令行开的。
+// 这是"丝滑切换"的落点：桌面上做到一半，终端里 aijentra resume 就能接着往下走。
 if (sub === "resume" && !opts.session) {
   const last = listSessions(SESS_DIR, 1, { project: opts.project || "" })[0];
   if (!last) {
     process.stderr.write(red(opts.project ? `项目「${opts.project}」没有可续接的会话。\n`
-      : "没有可续接的会话。先跑一次 openworkbuddy \"任务\" 或在桌面端聊一句。\n"));
+      : "没有可续接的会话。先跑一次 aijentra \"任务\" 或在桌面端聊一句。\n"));
     process.exit(1);
   }
   opts.session = last.id;
@@ -956,7 +956,7 @@ if (opts.session && !fs.existsSync(sessFile)) {
   process.stderr.write(red(`没有这个会话：${want}\n`));
   process.stderr.write(dim(near.length
     ? `是不是这个：\n${near.map((r) => `  ${r.id}  ${r.title || "无标题"}`).join("\n")}\n`
-    : "openworkbuddy sessions 列出最近的会话\n"));
+    : "aijentra sessions 列出最近的会话\n"));
   process.exit(2);
 }
 // 跟网页端是同一批文件，写法也得一样：原子改名 + .bak，坏了先回退别直接覆盖
@@ -1570,7 +1570,7 @@ function raceRemote(id, readTerminal, mapRemote) {
  *
  * 没人坐在终端前（管道喂进来的、--json 给脚本读的）也照样进来：这儿不接键盘，
  * 只负责把超时和 Ctrl+C 变成 null，答案由手机那条路给。以前这种情况直接当「无人值守」，
- * 于是 `openworkbuddy < 任务.txt` 挂在后台时，agent 问的每一句都没人能答——手机在手上也没用。
+ * 于是 `aijentra < 任务.txt` 挂在后台时，agent 问的每一句都没人能答——手机在手上也没用。
  *
  * @returns {Promise<string|null>} null = 超时 / Ctrl+C / Ctrl+D / 被手机那边抢答后撤掉
  */
@@ -1803,14 +1803,14 @@ async function handleApprovalIn(entry) {
 /**
  * 把一次提问摆到终端上，等一个答案。
  *
- * 问题走 **stderr**：`openworkbuddy "…" > 报告.md` 的时候答案在文件里，问题得还在人眼前。
+ * 问题走 **stderr**：`aijentra "…" > 报告.md` 的时候答案在文件里，问题得还在人眼前。
  * 也不受 --quiet 管——把一道正在等回答的选择题静音，换来的不是清净是卡死。
  *
  * @param {(prompt: string) => Promise<string|null>} readLine 怎么读这一行（两种模式各给各的）
  * @param {Function} [pick] 摆 ↑↓ 单子挑（终端认按键时才有）；没有就敲一行
  * @returns {(a: {question: string, options: any[], timeoutMs: number}) => Promise<string|null>}
  */
-/** 等回答时的提示符。跟平时那个 `openworkbuddy>` 换个颜色和字，一眼看出来现在是它在等你，不是你在等它 */
+/** 等回答时的提示符。跟平时那个 `aijentra>` 换个颜色和字，一眼看出来现在是它在等你，不是你在等它 */
 const askPrompt = (t) => (ttyErr ? `\x1b[33m${t}\x1b[0m` : t);
 
 function makeAskUser(readLine, pick) {
@@ -2046,7 +2046,7 @@ async function runOnceIn(runtime, text, mode, interactive, shown) {
   });
   let finalText = "";
   // Goal 模式：第一次用这句话建目标（拆成验收标准），已有进行中的目标就直接接着冲。
-  // 目标卡存在会话里，跟网页端是同一份——在手机上起的头，回到终端 `openworkbuddy -s <会话>` 能接着干。
+  // 目标卡存在会话里，跟网页端是同一份——在手机上起的头，回到终端 `aijentra -s <会话>` 能接着干。
   if (modes.isGoalMode(mode)) {
     if (!sess.goal || sess.goal.status !== "active") {
       prog(dim("拆验收标准…\n"));
@@ -2079,7 +2079,7 @@ async function runOnceIn(runtime, text, mode, interactive, shown) {
       // 能问就问。终端前有人当然能问；人起了长任务就去开会了也照样能问——askUserBoth
       // 会把这一句同时推到手机上，两头哪头先答都算数。
       // ⚠️ 但「播出去了」不等于「有人在看」。live.live 只说明这趟活儿在盘上登记了，
-      // 没人扫过码、手机根本没打开的时候它一样是 true。管道喂进来的 `openworkbuddy < 任务.txt`、
+      // 没人扫过码、手机根本没打开的时候它一样是 true。管道喂进来的 `aijentra < 任务.txt`、
       // 挂在 crontab 里的 --json，那头确实没人：按「有人」算的话，模型每问一句都要
       // 干等满 5 分钟超时才肯往下走，一个夜里跑的批处理能就此堵成早上还没跑完。
       // 所以默认按 TTY 判；确实打算「人不在电脑前、答案从手机上给」的，显式写 --ask-remote。
@@ -2251,7 +2251,7 @@ function splitFiles(text) {
 
 // ---------- 主流程 ----------
 (async () => {
-  // ---------- openworkbuddy engines：看本机能拿什么当底层，以及一键切过去 ----------
+  // ---------- aijentra engines：看本机能拿什么当底层，以及一键切过去 ----------
   if (sub === "engines") {
     const engines = require("./src/engines");
     const want = words[0] === "use" ? String(words[1] || "").trim() : "";
@@ -2293,13 +2293,13 @@ function splitFiles(text) {
       process.stdout.write(dim(`     ${e.note}\n`));
       if (!e.installed && e.install) process.stdout.write(dim(`     装法：${e.install}\n`));
     }
-    process.stdout.write(dim("\n切换：openworkbuddy engines use <id>。选了本机 Claude Code / Codex，任务就跑在你已经付过钱的订阅上，不再消耗 API 额度。\n"));
+    process.stdout.write(dim("\n切换：aijentra engines use <id>。选了本机 Claude Code / Codex，任务就跑在你已经付过钱的订阅上，不再消耗 API 额度。\n"));
     process.exit(0);
   }
 
   if (opts.list) { printSessions(SESS_DIR, opts.list); return; }
 
-  // 带进来的文件。这一步必须排在读管道**前面**：`cat 报错.log | openworkbuddy "这什么意思"` 里
+  // 带进来的文件。这一步必须排在读管道**前面**：`cat 报错.log | aijentra "这什么意思"` 里
   // 提到的路径是材料不是附件，扫一遍会把人家日志里随口提到的文件都搬进工作目录
   const namedFiles = [];
   for (const ref of opts.files) {
@@ -2310,21 +2310,21 @@ function splitFiles(text) {
     if (!hit) { process.stderr.write(red(`-f ${ref}：找不到这个文件\n`)); process.exit(2); }
     namedFiles.push({ ref, path: hit });
   }
-  // openworkbuddy workflow 流程.json：文件先读、先校验，写错的地方一次列全，一步都不跑。
+  // aijentra workflow 流程.json：文件先读、先校验，写错的地方一次列全，一步都不跑。
   // 放在 splitFiles 前面：文件名本身不是附件
   let flow = null;
   // -i 只有流程认：单发任务里写了它，多半是把命令敲错了，悄悄丢掉等于让人以为自己填过了
   if (sub !== "workflow" && (opts.inputs || []).length) {
-    process.stderr.write(red(`-i 只配合 openworkbuddy workflow 用，这里用不上：${opts.inputs.join(" ")}\n`));
+    process.stderr.write(red(`-i 只配合 aijentra workflow 用，这里用不上：${opts.inputs.join(" ")}\n`));
     process.exit(2);
   }
   if (sub === "workflow") {
     const wf = require("./src/cli/workflow");
     const file = oneShot;
-    if (!file) { process.stderr.write(red("要给一个流程文件：openworkbuddy workflow 流程.json\n")); process.exit(2); }
+    if (!file) { process.stderr.write(red("要给一个流程文件：aijentra workflow 流程.json\n")); process.exit(2); }
     const full = path.resolve(process.cwd(), file);
     let text;
-    // 配方名当文件名用（openworkbuddy workflow promo-video）。当前目录真有这个文件时跑文件：
+    // 配方名当文件名用（aijentra workflow promo-video）。当前目录真有这个文件时跑文件：
     // 人明写的路径优先，配方名只是简写。配方模块懒加载，普通流程文件用不着它
     let recipes = null, recipe = null;
     if (!fs.existsSync(full)) {
@@ -2392,7 +2392,7 @@ function splitFiles(text) {
   for (const m of shot.missing) prog(yellow(`  ！${m} 找不到，当普通文字发过去了\n`));
   if (shot.files.length) oneShot = shot.text; // 没摘出东西就一个字都不动，双空格之类的原样留着
   const wanted = namedFiles.concat(shot.files);
-  // openworkbuddy review [基准]：diff 在这儿取好，按只看不动跑。放在 splitFiles 之后——
+  // aijentra review [基准]：diff 在这儿取好，按只看不动跑。放在 splitFiles 之后——
   // diff 里满是路径，过一遍那个摘附件的会把半份 diff 当文件摘走
   if (sub === "review") {
     const rv = require("./src/cli/review");
@@ -2404,7 +2404,7 @@ function splitFiles(text) {
     opts.mode = "ask";
   }
 
-  // 管道：有任务描述时当附加材料，没有时管道内容本身就是任务（openworkbuddy < 任务.txt）
+  // 管道：有任务描述时当附加材料，没有时管道内容本身就是任务（aijentra < 任务.txt）
   const piped = await readStdin(!!String(oneShot || "").trim());
   if (piped.hasContent) {
     const body = piped.length > STDIN_MAX
@@ -2422,11 +2422,11 @@ function splitFiles(text) {
   // 工作目录里就多出一份 报告-2.md——同一个文件躺两遍，之后谁也说不清该看哪一个
   if (!oneShot && wanted.length) {
     process.stderr.write(red(`带上了 ${wanted.map((f) => path.basename(f.path)).join("、")}，可没说要拿它干什么。\n`));
-    process.stderr.write(dim(`把要问的话也写上：openworkbuddy -f 图.png "这张图里写了什么"\n`));
+    process.stderr.write(dim(`把要问的话也写上：aijentra -f 图.png "这张图里写了什么"\n`));
     process.exit(2);
   }
   if (!oneShot && !flow && !process.stdin.isTTY) {
-    if (process.platform === "win32") process.stderr.write("交互模式需要可输入的终端。请在已打开的 PowerShell 或命令提示符中运行 openworkbuddy。\n");
+    if (process.platform === "win32") process.stderr.write("交互模式需要可输入的终端。请在已打开的 PowerShell 或命令提示符中运行 aijentra。\n");
     console.log(cliArgs.helpText());
     process.exit(1);
   }
@@ -2523,7 +2523,7 @@ function splitFiles(text) {
       }
       if (made.length) prog(dim(`\n▪ 这趟写过：${made.slice(0, 8).join("、")}${made.length > 8 ? ` 等 ${made.length} 个` : ""}\n`));
       hintOutputs(made, await drawOutputs(made), false);
-      prog(dim(`${made.length ? "" : "\n"}每步的过程：openworkbuddy resume ${sessionId}\n`));
+      prog(dim(`${made.length ? "" : "\n"}每步的过程：aijentra resume ${sessionId}\n`));
     }
     mcpManager.stopAll();
     process.exit(worst === "ok" ? 0 : 1);
@@ -2545,7 +2545,7 @@ function splitFiles(text) {
   //   4. Ctrl+D 之后等在 question 上的 Promise 永远不 resolve，MCP 子进程跟着挂死。
   // 现在一行输入先过 repl-commands 那张纯表，再由这儿决定怎么说、怎么做。
   const repl = require("./src/cli/repl-commands");
-  const PROMPT = ttyErr ? "\x1b[36mopenworkbuddy>\x1b[0m " : "openworkbuddy> ";
+  const PROMPT = ttyErr ? "\x1b[36maijentra>\x1b[0m " : "aijentra> ";
   const HIST_FILE = dataPath("data", "cli-history.txt");
   const loadHistory = () => {
     // 文件里老的在前（跟 bash 一样，人直接 cat 也顺眼），readline 要的是新的在前
@@ -2852,7 +2852,7 @@ function splitFiles(text) {
       readline.cursorTo(process.stdout, 0);
       readline.clearLine(process.stdout, 0);
     } catch { menuState.dead = true; }
-    const picked = await chooseFrom(rows, { title: "openworkbuddy> 把哪一句放回去改？", verb: "放回输入行", hint: "打字就筛你问过的话" });
+    const picked = await chooseFrom(rows, { title: "aijentra> 把哪一句放回去改？", verb: "放回输入行", hint: "打字就筛你问过的话" });
     try { rl.prompt(true); } catch { menuState.dead = true; }
     if (picked) loadComposer(picked.text);
     menuDraw();
@@ -2990,7 +2990,7 @@ function splitFiles(text) {
     rl.line = "";
     rl.cursor = 0;
     try { rl.prompt(true); readline.cursorTo(process.stdout, 0); readline.clearLine(process.stdout, 0); } catch { menuState.dead = true; }
-    const picked = await chooseFrom(rows, { title: "openworkbuddy> 搜以前问过的话", verb: "放回输入行", hint: "打几个字就筛", q: typed });
+    const picked = await chooseFrom(rows, { title: "aijentra> 搜以前问过的话", verb: "放回输入行", hint: "打几个字就筛", q: typed });
     try { rl.prompt(true); } catch { menuState.dead = true; }
     if (picked) loadComposer(picked.text);
     else if (typed) { rl.line = typed; rl.cursor = typed.length; try { rl.prompt(true); } catch { menuState.dead = true; } }
@@ -3232,7 +3232,7 @@ function splitFiles(text) {
       if (!v.arg && pickerUsable()) {
         const list = modes.EXEC_MODES;
         const picked = await chooseFrom(repl.modePickerRows(list, opts.mode), {
-          title: "openworkbuddy> 换成哪个模式？", verb: "换", hint: "打字就筛",
+          title: "aijentra> 换成哪个模式？", verb: "换", hint: "打字就筛",
           sel: Math.max(0, list.findIndex((m) => m.id === opts.mode)),
         });
         if (!picked || picked.id === opts.mode) { prog(dim(`还是 ${modes.modeLabel(opts.mode)}\n`)); return; }
@@ -3252,7 +3252,7 @@ function splitFiles(text) {
       if (!v.arg && pickerUsable()) {
         const ids = Object.keys(security.PERMISSION_MODES);
         const got = await slideFrom(ids.map((id) => ({ id, ...security.PERMISSION_MODES[id] })), ids.indexOf(cur), {
-          cur, title: "openworkbuddy> 这一趟放多少权？往右越放得开",
+          cur, title: "aijentra> 这一趟放多少权？往右越放得开",
         });
         if (!got || got === cur) { prog(dim(`还是「${security.PERMISSION_MODES[cur].label}」\n`)); return; }
         v = { ...v, arg: got };
@@ -3346,7 +3346,7 @@ function splitFiles(text) {
       const rows = ck.list(ws, sessionId);
       if (!v.arg && rows.length && pickerUsable()) {
         const picked = await chooseFrom(repl.checkpointPickerRows(rows, Date.now()), {
-          title: "openworkbuddy> 退回哪一步之前？那一步和它之后动过的文件一起退", verb: "退回这步之前", hint: "打字就筛文件名",
+          title: "aijentra> 退回哪一步之前？那一步和它之后动过的文件一起退", verb: "退回这步之前", hint: "打字就筛文件名",
         });
         if (!picked) { prog(dim("没退，文件一个没动\n")); return; }
         v = { ...v, arg: String(picked.n) };
@@ -3370,7 +3370,7 @@ function splitFiles(text) {
       return;
     }
     if (v.name === "resume") {
-      // 光有 `openworkbuddy resume` 不够：那条是**开新进程**才用得上的写法。人已经坐在交互模式里，
+      // 光有 `aijentra resume` 不够：那条是**开新进程**才用得上的写法。人已经坐在交互模式里，
       // 想翻回半小时前那段就得先 /exit 再重开——而一 exit，当前这段的上下文、带着还没发出去的文件、
       // 临时调过的 /mode /perm 全跟着没了。所以这儿干的是「原地换一条」，别的什么都不动。
       const rows = repl.sessionRows(listSessions(SESS_DIR, repl.RESUME_MAX, { project: opts.project || "", includeBody: true }), { now: Date.now(), currentId: sessionId });
@@ -3384,7 +3384,7 @@ function splitFiles(text) {
       if (r.kind === "list") {
         if (!pickerUsable()) { prog(repl.sessionListText(rows)); return; } // 管道里、或者这台终端画不了
         const picked = await chooseFrom(repl.sessionPickerRows(rows), {
-          title: "openworkbuddy> 接着哪一条往下聊？", verb: "接上",
+          title: "aijentra> 接着哪一条往下聊？", verb: "接上",
           hint: "打字就筛，标题 / 你说过的话 / 产出文件名都在里头",
         });
         if (!picked) { prog(dim("没接，还在原来这条\n")); return; }
@@ -3451,7 +3451,7 @@ function splitFiles(text) {
       if (r.kind === "list") {
         if (!pickerUsable()) { prog(repl.modelListText(rows)); return; }
         const picked = await chooseFrom(repl.modelPickerRows(rows), {
-          title: "openworkbuddy> 这趟活儿谁来干？", verb: "换过去",
+          title: "aijentra> 这趟活儿谁来干？", verb: "换过去",
           hint: "打字就筛，型号名和厂商都在里头",
         });
         if (!picked) { prog(dim("没换，还是刚才那个\n")); return; }
@@ -3681,7 +3681,7 @@ function splitFiles(text) {
     if (下一步 === "hint") prog(dim(repl.PLAN_NEXT_HINT));
     if (下一步 === "pick") {
       const picked = await chooseFrom(repl.planNextRows(), {
-        title: "openworkbuddy> 计划写好了，接下来？", verb: "定", hint: "Esc 先不选，直接打字说别的",
+        title: "aijentra> 计划写好了，接下来？", verb: "定", hint: "Esc 先不选，直接打字说别的",
       });
       if (picked && picked.id === "go") {
         // 切过去就留在 Craft：计划做完多半还有收尾要改，再切回 Plan 是人自己的事

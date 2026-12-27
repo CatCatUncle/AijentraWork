@@ -299,13 +299,13 @@ function forgotHintHtml() {
   // 每句话单独一行、命令单独一块：一来照着敲不容易抄错，二来切英文时整句整句地换，
   // 不会出现「半句中文半句英文」——i18n 换的是文本节点，句子被标签劈开就会劈着翻。
   return `<div>在跑着这个服务的那台电脑上开个终端，敲一句：</div>
-    <code>openworkbuddy passwd your-username</code>
+    <code>aijentra passwd your-username</code>
     <div>会显示一个新密码，登录后到「设置 → 账号」改掉。</div>
     <div>用别人的服务器？请管理员在后台「成员」里重置。</div>
     <div>忘了用户名、不知道谁是超级管理员？敲这句查：</div>
-    <code>openworkbuddy owner</code>
+    <code>aijentra owner</code>
     <div>手机也丢了、二次验证进不去？在同一台机器上再敲一句这个：</div>
-    <code>openworkbuddy 2fa your-username --off</code>`;
+    <code>aijentra 2fa your-username --off</code>`;
 }
 /**
  * 登录到了第二步没有：密码对了、还差一个 6 位码。
@@ -380,9 +380,9 @@ function showOwnerSaved(username) {
       <div>用户名：<b translate="no">${esc(username)}</b></div>
       <div>现在把用户名和密码存进密码管理器。</div>
       <div>忘了密码，在运行这个服务的电脑上开终端敲：</div>
-      <code translate="no">openworkbuddy passwd ${esc(username)}</code>
+      <code translate="no">aijentra passwd ${esc(username)}</code>
       <div>忘了用户名，敲这句查：</div>
-      <code translate="no">openworkbuddy owner</code>
+      <code translate="no">aijentra owner</code>
     </div>
     <button type="button" id="auth-owner-ok" class="btn-brand" style="width:100%;margin-top:12px">记好了，开始使用</button>`;
   document.getElementById("auth-owner-ok").onclick = () => location.reload();

@@ -4,7 +4,7 @@
 /**
  * 真终端里敲键盘：审批单子、提问提示符，在一个真的伪终端里到底怎么反应。
  *
- * cli-approve / cli-ask 钉的是纯函数；这儿把真的 openworkbuddy 放进 pty（python3 的 pty 开一个），
+ * cli-approve / cli-ask 钉的是纯函数；这儿把真的 aijentra 放进 pty（python3 的 pty 开一个），
  * 模型是本地假的，按键一块块喂进去，看屏幕、看工作区里文件还在不在、看模型收到的是哪句话。
  * 钉的几件事都是纯函数那层看不见的：
  *   1. 单子出来之前敲下的键不算点头。以前一个顺手的 a 就是「这类都允许」，后面的 rm 连卡片都不出
@@ -42,7 +42,7 @@ const atMost = (ms) => new Promise((r) => setTimeout(r, ms).unref());
 const { BRIDGE, havePty } = require("./lib/pty");
 
 /**
- * 在 pty 里起一趟 openworkbuddy。模型是本地假的：reply(messages) 说这一轮吐什么
+ * 在 pty 里起一趟 aijentra。模型是本地假的：reply(messages) 说这一轮吐什么
  * （[工具名, 参数] 的数组，或者一句收工的话），可以是 async 的——想让它「想」多久由测试说了算。
  */
 async function ptyRun({ args, reply, env: more, compact = false, prepare }, drive) {
@@ -207,7 +207,7 @@ async function run() {
         return "收工。";
       },
     }, async (t) => {
-      await t.until(/openworkbuddy> /, "提示符");
+      await t.until(/aijentra> /, "提示符");
       await t.type("帮我清理\r");
       const m1 = await t.until(MENU, "第一张单子");
       await sleep(900);
@@ -226,7 +226,7 @@ async function run() {
       assert.ok(!/\x1b\[\d*A/.test(between), "★通知之后不许再往上擦★ 不然擦掉的是通知，单子上半截留在屏上\n" + JSON.stringify(t.out().slice(deny)));
       await t.waitFor(() => !fs.existsSync(path.join(t.ws, "b.txt")), "手机批的那条真跑了");
       await t.until(/收工/, "跑完", ok);
-      await t.until(/openworkbuddy> /, "提示符回来", ok);
+      await t.until(/aijentra> /, "提示符回来", ok);
       await t.type("/exit\r");
     });
   }
@@ -246,7 +246,7 @@ async function run() {
       },
     }, async (t) => {
       t3 = t;
-      await t.until(/openworkbuddy> /, "提示符");
+      await t.until(/aijentra> /, "提示符");
       await t.type("第一件事\r");
       await t.waitFor(() => t.users.length === 1, "第一件事发给模型");
       const typing = t.out().length;
@@ -254,7 +254,7 @@ async function run() {
       await t.until(/abc/, "敲的字回显", typing);
       release();
       const done1 = await t.until(/好了/, "第一件事做完");
-      await t.until(/openworkbuddy> abc/, "没回车的字跟着提示符回来", done1);
+      await t.until(/aijentra> abc/, "没回车的字跟着提示符回来", done1);
       await t.type("d\r");
       await t.waitFor(() => t.users.length >= 2, "第二句发给模型");
       assert.strictEqual(t.users[1], "abcd", "★跑完接着打，字接在后面★ 以前光标回到行首，发出去的是 dabc");
@@ -270,7 +270,7 @@ async function run() {
       await t.until(/做完了/, "第二件事做完", picked);
       // 单子上已经有这道题：再印一行「● Ask(题目)」、答完再挂一行「└ 回答」，就是同一件事说三遍
       assert.ok(!/● (Ask|ask_user)\b/.test(t.out()), "★弹了单子就不再印「● Ask(题目)」那行★\n" + t.out().slice(menuAt - 400));
-      await t.until(/openworkbuddy> /, "提示符回来", picked);
+      await t.until(/aijentra> /, "提示符回来", picked);
       const before = t.users.length;
       await t.type("F\r");
       await t.waitFor(() => t.users.length > before, "第三句发给模型");
@@ -302,10 +302,10 @@ async function run() {
       args: [],
       reply: (msgs) => { seen.push(msgs.map((m) => (typeof m.content === "string" ? m.content : JSON.stringify(m.content || ""))).join("\n")); return "好的。"; },
     }, async (t) => {
-      await t.until(/openworkbuddy> /, "提示符");
+      await t.until(/aijentra> /, "提示符");
       await t.type("第一句\r");
       const done1 = await t.until(/好的。/, "第一轮回答");
-      await t.until(/openworkbuddy> /, "提示符回来", done1);
+      await t.until(/aijentra> /, "提示符回来", done1);
       const dir = path.join(t.home, "data", "sessions");
       const f = fs.readdirSync(dir).filter((x) => x.endsWith(".json")).map((x) => path.join(dir, x))[0];
       const disk = JSON.parse(fs.readFileSync(f, "utf8"));
@@ -319,7 +319,7 @@ async function run() {
       assert.ok(seen[n].includes("网页那句WEBMARK"), "★闲着时网页聊的那一轮，下一句开跑前没接上★ 模型压根不知道那边说过什么\n" + seen[n].slice(-600));
       await t.until(/已经接上/, "说一声接上了", mark);
       const done2 = await t.until(/好的。/, "第二轮回答", mark);
-      await t.until(/openworkbuddy> /, "提示符回来", done2);
+      await t.until(/aijentra> /, "提示符回来", done2);
       const users = JSON.parse(fs.readFileSync(f, "utf8")).transcript.filter((x) => x.type === "user").map((x) => x.text);
       assert.deepStrictEqual(users, ["第一句", "网页那句WEBMARK", "第二句"], "★网页那一轮被终端存盘盖掉了★");
       assert.ok(!fs.existsSync(path.join(dir, ".conflicts")), "轮流聊不算冲突，不该另存一份");
@@ -332,12 +332,12 @@ async function run() {
     let t6 = null;
     await ptyRun({ args: [], reply: () => "看到了。" }, async (t) => {
       t6 = t;
-      await t.until(/openworkbuddy> /, "提示符");
+      await t.until(/aijentra> /, "提示符");
       let mark = t.out().length;
       await t.type("!echo SHELL$((6*7))MARK\r");
       await t.until(/SHELL42MARK/, "命令输出当场上屏（算出来的 42，不是回显的那行字）", mark);
       await t.until(/下一句话带给它/, "头一条说一声输出会带过去", mark);
-      await t.until(/openworkbuddy> /, "提示符回来", mark);
+      await t.until(/aijentra> /, "提示符回来", mark);
       await sleep(300);
       assert.strictEqual(t.users.length, 0, "★!命令 不找模型★ 自己看一眼不该花一分钱");
 
@@ -349,7 +349,7 @@ async function run() {
       await t.until(/停了/, "Ctrl+C 停掉那条命令", mark, 6000);
       const took = Date.now() - hit;
       assert.ok(took < 2500, `★Ctrl+C 当场停★ 用了 ${took}ms`);
-      await t.until(/openworkbuddy> /, "提示符回来", mark);
+      await t.until(/aijentra> /, "提示符回来", mark);
       await sleep(500);
       assert.strictEqual(t.exited(), null, "★Ctrl+C 停的是命令，不是整个程序★");
       assert.ok(!/AFTER2MARK/.test(t.out().slice(mark)), "★整组收掉★ 分号后面那条没接着跑\n" + t.out().slice(mark));
@@ -362,7 +362,7 @@ async function run() {
       assert.ok(/sleep 30/.test(u) && /SIGINT/.test(u), "停掉的那条也带上、说明是被停的\n" + u);
       assert.ok(u.trim().endsWith("看看结果"), "人自己那句放最后\n" + u);
       const done = await t.until(/看到了。/, "回答");
-      await t.until(/openworkbuddy> /, "提示符回来", done);
+      await t.until(/aijentra> /, "提示符回来", done);
 
       const dir = path.join(t.home, "data", "sessions");
       const disk = JSON.parse(fs.readFileSync(fs.readdirSync(dir).filter((x) => x.endsWith(".json")).map((x) => path.join(dir, x))[0], "utf8"));
@@ -374,7 +374,7 @@ async function run() {
       await t.type("看看结果2\r");
       await t.waitFor(() => t.users.length === 2, "第二句发给模型");
       assert.ok(!/SHELL42MARK/.test(t.users[1]), "★带过一次就清掉★ 不是每句都拖着那段输出\n" + t.users[1]);
-      await t.until(/openworkbuddy> /, "提示符回来", t.out().lastIndexOf("看看结果2"));
+      await t.until(/aijentra> /, "提示符回来", t.out().lastIndexOf("看看结果2"));
       await t.type("/exit\r");
     });
     assert.ok(t6 && t6.exited() === 0, "正常退出");
@@ -393,7 +393,7 @@ async function run() {
       },
     }, async (t) => {
       t7 = t;
-      await t.until(/openworkbuddy> /, "提示符");
+      await t.until(/aijentra> /, "提示符");
       let mark = t.out().length;
       await t.type("规划一下\r");
       await t.until(PICK, "★Plan 跑完摆出下一步的单子★", mark);
@@ -408,7 +408,7 @@ async function run() {
       await t.waitFor(() => t.users.length === 2, "照计划开干那句发给模型");
       assert.ok(t.users[1].includes(GO), "★交出去的是「按计划做」那句★\n" + t.users[1]);
       await t.until(/照计划做完了。/, "开干那趟的回答", mark);
-      await t.until(/openworkbuddy> /, "提示符回来", t.out().lastIndexOf("照计划做完了。"));
+      await t.until(/aijentra> /, "提示符回来", t.out().lastIndexOf("照计划做完了。"));
       await sleep(300);
       assert.ok(!PICK.test(t.out().slice(t.out().lastIndexOf("照计划做完了。"))), "Craft 跑完不再问");
       mark = t.out().length;
@@ -436,7 +436,7 @@ async function run() {
       await t.until(PICK, "第三次也摆", mark);
       mark = t.out().length;
       t.send("\x1b");
-      await t.until(/openworkbuddy> /, "Esc 回提示符", mark);
+      await t.until(/aijentra> /, "Esc 回提示符", mark);
       await sleep(400);
       assert.strictEqual(t.users.length, 4, "Esc 不找模型");
       mark = t.out().length;
@@ -478,7 +478,7 @@ async function run() {
         },
       }, async (t) => {
         t8 = t;
-        await t.until(/openworkbuddy> /, "提示符");
+        await t.until(/aijentra> /, "提示符");
         let mark = t.out().length;
         await t.type("第一行\\\r");
         await t.until(/  \.\.\. /, "★行尾 \\ 回车：换到「  ... 」接着打，不发★", mark);
@@ -494,7 +494,7 @@ async function run() {
         assert.ok(t.users[0].includes("第一行\n第二行\n第三行\n第四行"), "★四行合成一条、换行都在★\n" + JSON.stringify(t.users[0]));
         assert.ok(!t.users[0].includes("\\"), "续行的那个 \\ 不带过去");
         let done = await t.until(/好的。/, "第一轮回答", mark);
-        await t.until(/openworkbuddy> /, "提示符回来", done);
+        await t.until(/aijentra> /, "提示符回来", done);
 
         // 括号粘贴：里头的回车不算发出去
         mark = t.out().length;
@@ -505,7 +505,7 @@ async function run() {
         await t.waitFor(() => t.users.length === 2, "粘的那段回车才发");
         assert.ok(t.users[1].includes("粘A\n\t粘B\n粘C尾巴"), "★粘的三行原样（Tab 缩进也在）、接着打的字接在最后一行后面★\n" + JSON.stringify(t.users[1]));
         done = await t.until(/好的。/, "第二轮回答", mark);
-        await t.until(/openworkbuddy> /, "提示符回来", done);
+        await t.until(/aijentra> /, "提示符回来", done);
 
         // Ctrl+R：搜回来的是原来那几行，不是压成一行的历史
         mark = t.out().length;
@@ -520,7 +520,7 @@ async function run() {
         await t.waitFor(() => t.users.length === 3, "放回来的那段再回车发出去");
         assert.ok(t.users[2].includes("粘A\n\t粘B\n粘C尾巴"), "★Ctrl+R 放回来的还是原来那几行★\n" + JSON.stringify(t.users[2]));
         done = await t.until(/好的。/, "第三轮回答", mark);
-        await t.until(/openworkbuddy> /, "提示符回来", done);
+        await t.until(/aijentra> /, "提示符回来", done);
 
         // Ctrl+G：编辑器里写好的整段摆回来，回车才发
         mark = t.out().length;
@@ -532,7 +532,7 @@ async function run() {
         await t.waitFor(() => t.users.length === 4, "回车发出去");
         assert.ok(t.users[3].includes("编辑器第一行\n编辑器第二行EDMARK"), "★编辑器里的两行原样发出去★\n" + JSON.stringify(t.users[3]));
         done = await t.until(/好的。/, "第四轮回答", mark);
-        await t.until(/openworkbuddy> /, "提示符回来", done);
+        await t.until(/aijentra> /, "提示符回来", done);
         // 认编辑器这一趟真打开的那个文件：扫整个临时目录的话，别的进程（上一轮跑挂的）留下的也算到这趟头上
         const opened = fs.readFileSync(ed + ".paths", "utf8").trim().split("\n").pop();
         assert.ok(/owb-edit-/.test(opened), "编辑器拿到的是我们建的临时文件：" + opened);
@@ -548,7 +548,7 @@ async function run() {
         await t.waitFor(() => t.users.length === 5, "留着的那句回车发出去");
         assert.ok(t.users[4].includes("原样留着") && !t.users[4].includes("EDMARK"), "★编辑器没正常退出就不用它的★\n" + JSON.stringify(t.users[4]));
         done = await t.until(/好的。/, "第五轮回答", mark);
-        await t.until(/openworkbuddy> /, "提示符回来", done);
+        await t.until(/aijentra> /, "提示符回来", done);
 
         // Ctrl+C：攒着的那段扔掉，不退出、不发
         mark = t.out().length;
@@ -568,7 +568,7 @@ async function run() {
         await t.until(/思考中… · \d+s · Esc 停/, "★跑着的那一行走字、写着怎么停★", mark);
         t.send("\x1b");
         await t.until(/按了 Esc/, "★Esc 停这一趟★", mark);
-        await t.until(/openworkbuddy> /, "★停完回提示符★", t.out().lastIndexOf("按了 Esc"));
+        await t.until(/aijentra> /, "★停完回提示符★", t.out().lastIndexOf("按了 Esc"));
         assert.strictEqual(t.exited(), null, "★Esc 不退出★");
         const after = t.out().slice(mark);
         assert.ok(!/好的。/.test(after), "真停了：慢的那一轮没等到回答\n" + after);
@@ -581,7 +581,7 @@ async function run() {
         await t.type("再来一句\r");
         await t.waitFor(() => t.users.length === n8 + 1, "★Esc 停完下一句照常发★");
         done = await t.until(/好的。/, "下一句的回答", mark);
-        await t.until(/openworkbuddy> /, "提示符回来", done);
+        await t.until(/aijentra> /, "提示符回来", done);
         await t.type("/exit\r");
       });
     } finally {
@@ -622,7 +622,7 @@ async function run() {
       assert.ok(!/── 第 1\/2 步/.test(plain), "面板模式不再一步一个大标题");
       assert.ok(!/MIDMARK/.test(plain) && !/STEP1MARK/.test(plain) && !/Write\(/.test(plain), "★工具调用、过场白、中间那步的原话都不上屏★\n" + plain.slice(-1500));
       assert.ok(/FINALMARK/.test(plain) && plain.lastIndexOf("FINALMARK") > plain.lastIndexOf("✔ 汇总"), "★面板定格之后交最后一步的回答★");
-      assert.ok(/这趟写过：wf\.md/.test(plain) && /openworkbuddy resume cli_/.test(plain), "写过什么、过程去哪翻");
+      assert.ok(/这趟写过：wf\.md/.test(plain) && /aijentra resume cli_/.test(plain), "写过什么、过程去哪翻");
 
       out = await ptyRun({ args: ["workflow", badFlow], reply: async (msgs) => {
         await sleep(300);
@@ -644,7 +644,7 @@ async function run() {
     let t13 = null;
     await ptyRun({ args: [], reply: async () => "不该找模型MODELMARK" }, async (t) => {
       t13 = t;
-      await t.until(/openworkbuddy> /, "提示符");
+      await t.until(/aijentra> /, "提示符");
       let mark = t.out().length;
       await t.type("/st");
       await t.until(/› \/status/, "★打 /st：/status 亮着★", mark);
@@ -709,13 +709,13 @@ async function run() {
       },
       reply: (msgs) => toolsDone(msgs) ? "页面已写好。" : { text: "内部准备过程不刷屏", tools: [["write_file", { path: "index.html", content: "<!doctype html><title>PTY_PAGE_MARK</title>" }]] },
     }, async (t) => {
-      await t.until(/openworkbuddy> /, "简洁模式提示符");
+      await t.until(/aijentra> /, "简洁模式提示符");
       const empty = t.out().length;
       t.send("\r");
-      await t.until(/openworkbuddy> /, "空闲回车后提示符回来", empty);
+      await t.until(/aijentra> /, "空闲回车后提示符回来", empty);
       await t.type("写一个网页\r");
       const end = await t.until(/成果：/, "本轮真实成果");
-      await t.until(/openworkbuddy> /, "成果后的提示符", end);
+      await t.until(/aijentra> /, "成果后的提示符", end);
       const before = t.users.length;
       assert.ok(!t.out().includes("内部准备过程不刷屏") && !t.out().includes("共消耗"));
       const mark = t.out().length;
@@ -742,7 +742,7 @@ async function run() {
     await ptyRun({ args: [], compact: true,
       reply: async (_msgs, n) => { if (!n) { await held; return "第一轮完成。"; } return "补充要求已执行。"; },
     }, async (t) => {
-      await t.until(/openworkbuddy> /, "输入提示符");
+      await t.until(/aijentra> /, "输入提示符");
       await t.type("开始任务\r");
       await t.waitFor(() => t.users.length === 1, "模型已开始处理");
       t.send("\r\r \r"); await sleep(250);

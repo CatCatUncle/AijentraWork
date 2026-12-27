@@ -57,6 +57,7 @@
     "typescript": "^5.9.3"
   },
   "bin": {
+    "aijentra": "./cli.js",
     "openworkbuddy": "./cli.js"
   },
   "license": "PolyForm-Noncommercial-1.0.0",

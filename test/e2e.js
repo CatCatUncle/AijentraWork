@@ -11856,7 +11856,7 @@ async function testOnboardingWizardApi() {
     const app06 = fs.readFileSync(path.join(__dirname, "..", "public", "js", "app-06.js"), "utf8");
     assert(/id="about-onb"/.test(app06) && /openOnboarding\(\)/.test(app06), "设置 → 关于 里缺「重新打开新手引导」");
     const readme = fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8");
-    assert(/## 命令行也能用/.test(readme) && /openworkbuddy engines use/.test(readme) && /--json/.test(readme) && /命令行用法\.md/.test(readme), "README 缺命令行一节（openworkbuddy 单发 / --json / engines use / 链到 docs）");
+    assert(/## 命令行也能用/.test(readme) && /aijentra engines use/.test(readme) && readme.includes("`openworkbuddy`") && /--json/.test(readme) && /命令行用法\.md/.test(readme), "README 缺命令行一节（aijentra 单发 / 旧入口 / --json / engines use / 链到 docs）");
     const cliHelp = fs.readFileSync(entry("cli"), "utf8");
     for (const flag of ["--json", "-q", "-c", "-C", "engines use", "sessions"]) assert(cliHelp.includes(flag), "README 里写的 " + flag + " 在 cli.js 里找不到");
 

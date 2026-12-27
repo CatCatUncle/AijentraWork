@@ -43,7 +43,7 @@ function checkCliPrompt(home) {
   const script = path.join(home, "interactive.cmd");
   fs.writeFileSync(script, [
     "@echo off",
-    'call "%~dp0OpenWorkBuddy\\bin\\openworkbuddy.cmd" --no-mcp <CON >"%~dp0interactive.log" 2>&1',
+    'call "%~dp0OpenWorkBuddy\\bin\\aijentra.cmd" --no-mcp <CON >"%~dp0interactive.log" 2>&1',
     "exit /b %errorlevel%",
     "",
   ].join("\r\n"));
@@ -84,7 +84,7 @@ function checkCliPrompt(home) {
     "  $until = [DateTime]::UtcNow.AddSeconds(30)",
     "  do {",
     "    $out = if (Test-Path interactive.log) { Get-Content interactive.log -Raw -Encoding UTF8 }",
-    "    if ($out -match 'openworkbuddy>' -and -not $p.HasExited) { exit 0 }",
+    "    if ($out -match 'aijentra>' -and -not $p.HasExited) { exit 0 }",
     "    if ($p.HasExited) { throw ('CLI exited before the interactive prompt: ' + $out) }",
     "    Start-Sleep -Milliseconds 200",
     "  } while ([DateTime]::UtcNow -lt $until)",
@@ -194,10 +194,12 @@ async function main() {
     const registered = await installCli({ appDir, home: cliHome,
       env: { ...process.env, OPENWORKBUDDY_INSTALL_CLI: "1", LOCALAPPDATA: cliHome }, runCommand: async () => {} });
     if (!registered.ok) throw new Error("CLI 注册失败：" + registered.reason);
-    const result = cp.spawnSync(process.env.ComSpec || "cmd.exe", ["/d", "/s", "/c", `call "${registered.file}" --version`], {
-      cwd: cliHome, env: { ...process.env, OPENWORKBUDDY_HOME: cliHome }, windowsHide: true, windowsVerbatimArguments: true, encoding: "utf8", timeout: 30000,
-    });
-    if (result.status !== 0 || !String(result.stdout).includes("艾景特工作 " + pkg.version)) throw new Error("安装版 CLI 启动失败：" + (result.stderr || result.error || result.stdout));
+    for (const file of [registered.file, registered.legacyFile]) {
+      const result = cp.spawnSync(process.env.ComSpec || "cmd.exe", ["/d", "/s", "/c", `call "${file}" --version`], {
+        cwd: cliHome, env: { ...process.env, OPENWORKBUDDY_HOME: cliHome }, windowsHide: true, windowsVerbatimArguments: true, encoding: "utf8", timeout: 30000,
+      });
+      if (result.status !== 0 || !String(result.stdout).includes("艾景特工作 " + pkg.version)) throw new Error("安装版 CLI 启动失败：" + (result.stderr || result.error || result.stdout));
+    }
     console.log("[冒烟] 安装版 CLI 使用内置运行时启动成功");
     const broken = path.join(cliHome, "stale.cmd");
     fs.writeFileSync(broken, launcher({ platform: "win32", executable: path.join(cliHome, "missing.exe"), cli: path.join(appDir, "cli.js") }));

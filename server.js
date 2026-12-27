@@ -2602,7 +2602,7 @@ app.post("/api/settings", (req, res) => {
         // 不在存的时候拦，人要等到真发一句话才知道，而那时候收到的是上游的 400，
         // 根本看不出是「挂错了地方」。拦住也得指路，否则就成了第二种摸不着头脑。
         if (systemOne.isDecisionModel(m.model)) {
-          throw new Error(`「${m.model}」是判断模型（Jev），它不产文字、没有 /chat/completions，挂在对话模型列表里每一趟都是 400。它走自己那条路：命令行 openworkbuddy jev、接口 /api/decide，或在渠道里加一条「TypeSafe Jev」再点那颗「测一下」`);
+          throw new Error(`「${m.model}」是判断模型（Jev），它不产文字、没有 /chat/completions，挂在对话模型列表里每一趟都是 400。它走自己那条路：命令行 aijentra jev、接口 /api/decide，或在渠道里加一条「TypeSafe Jev」再点那颗「测一下」`);
         }
         m.provider = mediaModels.normApi(m.provider);
         if (m.thinking_protocol && (typeof m.thinking_protocol !== "string" || !Object.hasOwn(thinking.PROTOCOLS, m.thinking_protocol))) {

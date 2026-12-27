@@ -2031,7 +2031,7 @@
       "终端被关掉了，没跑完": "The terminal was closed before it finished",
       "刚跑完": "Just finished",
       "正在跑": "Running",
-      "openworkbuddy 你的活儿": "openworkbuddy your task",
+      "aijentra 你的活儿": "aijentra your task",
       "这趟是在终端里跑的。打字按 Enter 能插一句给它；想让它停，回终端按 Ctrl+C": "This one runs in your terminal. Type and press Enter to chime in; to stop it, press Ctrl+C there",
       "插一句给终端里的它（Enter）": "Chime in to the terminal run (Enter)",
       "送不到终端": "Could not reach the terminal",

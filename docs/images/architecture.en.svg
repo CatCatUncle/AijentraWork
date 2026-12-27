@@ -10,7 +10,7 @@
   <rect class="bg" x="0" y="0" width="1400" height="1050" rx="20"/>
   <rect class="band" x="38" y="32" width="1324" height="145" rx="18"/><text class="section" x="64" y="65">Entry points</text>
   <rect class="node" x="80" y="87" width="350" height="66"/><rect class="node" x="525" y="87" width="350" height="66"/><rect class="node" x="970" y="87" width="350" height="66"/>
-  <text class="head" x="255" y="128" text-anchor="middle">Desktop app / browser</text><text class="head" x="700" y="128" text-anchor="middle">openworkbuddy CLI</text><text class="head" x="1145" y="128" text-anchor="middle">Feishu / WeChat / other IM</text>
+  <text class="head" x="255" y="128" text-anchor="middle">Desktop app / browser</text><text class="head" x="700" y="128" text-anchor="middle">aijentra CLI</text><text class="head" x="1145" y="128" text-anchor="middle">Feishu / WeChat / other IM</text>
   <rect class="band" x="38" y="207" width="1324" height="166" rx="18"/><text class="section" x="64" y="240">Application hosts</text>
   <rect class="node" x="55" y="263" width="290" height="82"/><rect class="node" x="385" y="263" width="290" height="82"/><rect class="node" x="715" y="263" width="290" height="82"/><rect class="node" x="1045" y="263" width="300" height="82"/>
   <text class="head" x="200" y="297" text-anchor="middle">Web service</text><text class="sub" x="200" y="326" text-anchor="middle">server.js · Express API</text>

@@ -623,7 +623,7 @@ app.whenReady().then(async () => {
   bootLog("Electron 运行时就绪");
   if (app.isPackaged && !HIDDEN && path.resolve(app.getAppPath()) === path.resolve(__dirname) && process.env.OPENWORKBUDDY_INSTALL_CLI !== "0") {
     require("./src/desktop/cli-install").installCli({ appDir: __dirname, dataHome: process.env.OPENWORKBUDDY_HOME || undefined })
-      .then(r => { if (!r.ok) bootLog("CLI 注册未完成：" + r.reason); })
+      .then(r => { if (!r.ok) bootLog("CLI 注册未完成：" + r.reason + (r.conflicts ? " " + r.conflicts.join(", ") : "")); })
       .catch(e => bootLog("CLI 注册失败：" + e.message));
   }
   // 开发态（npm run app）跑的是 node_modules 里的 Electron.app，Dock 默认挂它的图标；换成我们自己的。

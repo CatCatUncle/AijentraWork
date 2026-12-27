@@ -2,7 +2,7 @@
 // Copyright (c) 2026 开发者猫叔 (DeveloperCatUncle) · 商业使用需授权：COMMERCIAL-LICENSE.md
 "use strict";
 /**
- * `openworkbuddy doctor` —— 「打不开 / 跑不起来」时的一次性体检。
+ * `aijentra doctor` —— 「打不开 / 跑不起来」时的一次性体检。
  *
  * 为什么要有这么个东西：这个项目的报障里，绝大多数不是 bug，是环境。Node 老了、依赖没装、
  * 3800 被别的程序占着、家目录被公司策略重定向到一个连不上的网络盘、config.json 被手改坏了。
@@ -27,7 +27,7 @@ const { nodeSupported, NODE_REQUIREMENT, NODE_FIX } = require("../platform/boot-
 
 const LEVELS = { ok: 0, warn: 1, bad: 2 };
 
-/** 一条体检结果。level 决定退出码：只要有一条 bad，`openworkbuddy doctor` 就退 1（好写进 CI 和安装脚本） */
+/** 一条体检结果。level 决定退出码：只要有一条 bad，`aijentra doctor` 就退 1（好写进 CI 和安装脚本） */
 function item(name, level, detail, fix) {
   return { name, level, detail, fix: fix || "" };
 }
@@ -119,7 +119,7 @@ function verdictModels(facts) {
   const { channels, keyed, chatModels } = facts;
   if (!channels) {
     return item("模型渠道", "bad", "一个渠道都没配",
-      "打开设置页 → 模型，填一个渠道的接口地址和 Key；或者 openworkbuddy engines use claude-code 直接用本机已装的 CLI，不需要 Key。");
+      "打开设置页 → 模型，填一个渠道的接口地址和 Key；或者 aijentra engines use claude-code 直接用本机已装的 CLI，不需要 Key。");
   }
   if (!keyed) {
     return item("模型渠道", "bad", `${channels} 个渠道，没有一个填了 Key`,
@@ -170,7 +170,7 @@ function verdictWorkspace(facts) {
   const { dir, writable, errCode, exists } = facts;
   if (writable) return item("工作区", "ok", dir + (exists === false ? "（还没建，第一次交付文件时会自动建）" : ""));
   return item("工作区", "bad", `${dir} 写不进去（${errCode || "未知原因"}）`,
-    "设置页 → 常规 → 工作目录，换到一个你有写权限的文件夹；命令行里也可以 openworkbuddy -C <目录> 临时指定。");
+    "设置页 → 常规 → 工作目录，换到一个你有写权限的文件夹；命令行里也可以 aijentra -C <目录> 临时指定。");
 }
 
 /** 底层引擎：选了本机 CLI 却没装，是「设置里看着好好的、一跑任务就报错」那类最难查的坑 */
@@ -179,7 +179,7 @@ function verdictEngine(facts) {
   if (id === "builtin") return item("底层引擎", "ok", `${label}（走配置里的模型 API）`);
   if (installed) return item("底层引擎", "ok", `${label} ${version || ""}`.trim() + "，不消耗 API 额度");
   return item("底层引擎", "bad", `选的是 ${label}，但本机没装或跑不起来`,
-    (install ? `装法：${install}；` : "") + "或者 openworkbuddy engines use builtin 换回内置引擎。");
+    (install ? `装法：${install}；` : "") + "或者 aijentra engines use builtin 换回内置引擎。");
 }
 
 /**
@@ -187,8 +187,8 @@ function verdictEngine(facts) {
  * pandoc 和 soffice、PDF 取文字要 pdftotext。缺一个不影响启动，但会等任务跑到一半才炸——
  * 那时候人已经等了两分钟，还得自己反推是缺了什么。体检里提前说一句，装法一并给出。
  *
- * **一律 warn，绝不 bad。** 这几个都是可选的，报 bad 会让 `openworkbuddy doctor` 退 1，
- * 把安装脚本和 CI（`openworkbuddy doctor && npm start`）整个拦下来——为一个「你八成用不上」的工具
+ * **一律 warn，绝不 bad。** 这几个都是可选的，报 bad 会让 `aijentra doctor` 退 1，
+ * 把安装脚本和 CI（`aijentra doctor && npm start`）整个拦下来——为一个「你八成用不上」的工具
  * 挡住启动，是本末倒置。
  */
 function verdictTools(found, opts) {

@@ -40,6 +40,30 @@ function run(file, args) {
   return new Promise((resolve, reject) => execFile(file, args, { windowsHide: true, timeout: 15000 }, (err, stdout) => err ? reject(err) : resolve(stdout)));
 }
 
+// Each name is independent: a user-owned command must never be replaced or
+// prevent the other launcher from being installed.
+function registerLauncher(file, text, platform) {
+  let previous;
+  try {
+    const st = fs.lstatSync(file);
+    if (!st.isFile() || st.nlink > 1) return false;
+    previous = fs.readFileSync(file, "utf8");
+    const marker = platform === "win32" ? `@rem ${MARKER}\r\n` : `#!/bin/sh\n# ${MARKER}\n`;
+    if (!previous.startsWith(marker)) return false;
+  } catch (e) { if (e.code !== "ENOENT") throw e; }
+  if (previous === undefined) {
+    try { fs.writeFileSync(file, text, { mode: 0o755, flag: "wx" }); }
+    catch (e) { if (e.code === "EEXIST") return false; throw e; }
+  } else if (previous !== text) {
+    const temp = file + "." + process.pid + ".tmp";
+    fs.writeFileSync(temp, text, { mode: 0o755, flag: "wx" });
+    try { fs.renameSync(temp, file); }
+    finally { try { fs.unlinkSync(temp); } catch {} }
+  }
+  if (platform === "darwin") fs.chmodSync(file, 0o755);
+  return true;
+}
+
 /** Per-user registration. It never changes the task's current working directory. */
 async function installCli({ appDir, dataHome, executable = process.execPath, platform = process.platform, home = os.homedir(), env = process.env, runCommand = run }) {
   if (env.OPENWORKBUDDY_INSTALL_CLI === "0") return { ok: false, reason: "disabled" };
@@ -53,27 +77,20 @@ async function installCli({ appDir, dataHome, executable = process.execPath, pla
   const bin = platform === "win32"
     ? path.join(env.LOCALAPPDATA || path.join(home, "AppData", "Local"), "OpenWorkBuddy", "bin")
     : path.join(home, ".local", "bin");
-  const file = path.join(bin, platform === "win32" ? "openworkbuddy.cmd" : "openworkbuddy");
+  const [file, legacyFile] = ["aijentra", "openworkbuddy"].map(name =>
+    path.join(bin, platform === "win32" ? name + ".cmd" : name));
   const text = launcher({ platform, executable: runtime, cli, dataHome });
-  let previous = "";
-  try {
-    const st = fs.lstatSync(file);
-    if (!st.isFile() || !fs.readFileSync(file, "utf8").includes(MARKER)) return { ok: false, reason: "conflict", file };
-    previous = fs.readFileSync(file, "utf8");
-  } catch (e) { if (e.code !== "ENOENT") throw e; }
   fs.mkdirSync(bin, { recursive: true });
-  if (text !== previous) {
-    const temp = file + "." + process.pid + ".tmp";
-    try { fs.writeFileSync(temp, text, { mode: 0o755 }); fs.renameSync(temp, file); }
-    finally { try { fs.unlinkSync(temp); } catch {} }
-  }
+  const conflicts = [file, legacyFile].filter(target => !registerLauncher(target, text, platform));
+  const result = { ok: conflicts.length === 0, file, legacyFile, conflicts,
+    ...(conflicts.length ? { reason: "conflict" } : {}) };
+  if (conflicts.length === 2) return result;
   if (platform === "darwin") {
-    fs.chmodSync(file, 0o755);
     const profile = path.join(home, /\/bash$/.test(env.SHELL || "") ? ".bash_profile" : ".zprofile");
     let current = "";
     try { current = fs.readFileSync(profile, "utf8"); } catch (e) { if (e.code !== "ENOENT") throw e; }
     if (!current.includes("# " + MARKER)) fs.appendFileSync(profile, '\n# ' + MARKER + '\nexport PATH="$HOME/.local/bin:$PATH"\n', { mode: 0o600 });
-    return { ok: true, file, profile, restartTerminal: !(env.PATH || "").split(":").includes(bin) };
+    return { ...result, profile, restartTerminal: !(env.PATH || "").split(":").includes(bin) };
   }
   // Update only the user's PATH, then tell Explorer so new terminals inherit it.
   const ps = `$bin='${bin.replace(/'/g, "''")}';
@@ -86,7 +103,7 @@ if (-not ($parts | Where-Object { $_.TrimEnd('\\') -ieq $bin.TrimEnd('\\') })) {
   [void][OWB.EnvNotify]::SendMessageTimeout([IntPtr]0xffff,0x1a,[UIntPtr]::Zero,'Environment',2,5000,[ref]$result);
 }`;
   await runCommand("powershell.exe", ["-NoProfile", "-NonInteractive", "-EncodedCommand", Buffer.from(ps, "utf16le").toString("base64")]);
-  return { ok: true, file, restartTerminal: true };
+  return { ...result, restartTerminal: true };
 }
 
 module.exports = { installCli, launcher };

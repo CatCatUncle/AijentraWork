@@ -567,7 +567,7 @@ console.log("\n⑰之四 /resume 换完真的换过去了");
   // /new 得指向 /resume，不能再教人退出去重开——现在原地就能接回来
   const nw = (src.split('v.name === "new"')[1] || "").split('v.name === "resume"')[0];
   ok(/\/resume \$\{oldId\}/.test(nw), "★/new 把旧 id 指给 /resume★");
-  ok(!/openworkbuddy --session \$\{oldId\}/.test(nw), "★不再教人退出去重开★ 一退出，上下文、带着的文件、临时档位全没了");
+  ok(!/aijentra --session \$\{oldId\}/.test(nw), "★不再教人退出去重开★ 一退出，上下文、带着的文件、临时档位全没了");
 }
 
 // ── ⑱ 打 `/` 时冒出来的那张菜单 ──────────────────────────────────────────

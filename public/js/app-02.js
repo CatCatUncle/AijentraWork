@@ -281,7 +281,7 @@ const modeMenu = setupPicker("mode-btn", "mode-menu");
 // 模式表从 /api/modes 取，不在前端存第二份。
 // 以前这儿是 `const MODE_LABEL = { craft:…, goal:…, plan:…, ask:… }`，index.html 里还有一份四行的
 // HTML，命令行里又有一份 `["craft","plan","ask"]`——三份手抄，goal 只抄进了两份。
-// 用户在网页上用了半年的 Goal 模式，到终端里 `openworkbuddy --mode goal` 说没有这个模式。
+// 用户在网页上用了半年的 Goal 模式，到终端里 `aijentra --mode goal` 说没有这个模式。
 // 现在四个模式只写在 modes.js 里一次，这三处都是它的读者。
 let execModes = [];   // [{id,label,sub,icon}]，/api/modes 回来的原样
 // Plan 跑完那两颗按钮（开干 / 接着改）的字和发出去的那句，也是 /api/modes 带回来的（modes.js PLAN_HANDOFF）。
@@ -1412,7 +1412,7 @@ function renderHistory() {
     ? esc(I18N.t("没有名字里带「{query}」的任务，正文还在找", { query: histQuery }))
     : histScope ? esc(I18N.t(histScope === "files" ? "没有产出文件的任务" : "暂无置顶任务"))
     : (activeLane === "cli"
-      ? "还没有终端任务。在终端跑 <code>openworkbuddy 你的活儿</code> 就会出现在这里。"
+      ? "还没有终端任务。在终端跑 <code>aijentra 你的活儿</code> 就会出现在这里。"
       : (projectsLocked ? "这条线上还没有任务" : "该项目在这条线上还没有任务"));
   if (histQuery && histErr) rows.push(["s:error", `<div class="hist-note" role="status">${esc(histErr)} <button class="hist-retry" type="button">${esc(I18N.t("重试"))}</button></div>`]);
   patchHistRows(host, head.concat(rows), `<div class="hist-empty">${empty}</div>`);

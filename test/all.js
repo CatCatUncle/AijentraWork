@@ -102,7 +102,7 @@ const SUITES = [
   ["icons", "图标系统：sprite 完整性、词典同步、圆角阶梯、滚动条留位"],
   ["lanes", "任务泳道调度"],
   ["md-tty", "终端里的 Markdown 渲染"],
-  ["doctor", "openworkbuddy doctor 体检"],
+  ["doctor", "aijentra doctor 体检"],
   ["cli-args", "CLI 参数表"],
   ["cli-install", "安装版命令行注册：运行时、路径、参数、当前目录和配置根"],
   ["cli-attach", "CLI 带文件和图片"],

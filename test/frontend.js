@@ -10097,7 +10097,7 @@ const TFA_CHECKS = `
   await draw({ on: true, since: "2026-09-17T00:00:00.000Z", recovery_left: 2, required: false });
   ok("剩几条写在脸上", txt().includes("恢复码还剩 2 条"));
   ok("★剩不多了整句标红★", box.innerHTML.includes("owb-err-text"));
-  ok("并且告诉他用光了还有哪条路", txt().includes("openworkbuddy 2fa"),
+  ok("并且告诉他用光了还有哪条路", txt().includes("aijentra 2fa"),
      "手机再丢一次就只能去那台机器上敲这一句，不写的话等于没有出路");
 
   // ---- 7. 组织强制的时候，「关闭」点下去要有话说 ----
@@ -14541,7 +14541,7 @@ var __LANES_OK = { lanes: [
   { id: "office", name: "办公", short: "办公", hint: "做表、写稿、出图、发消息——鼠标流",
     detail: "本机的桌面办公 agent：专家团、技能库、记忆、生图生视频都在这条线上" },
   { id: "cli", name: "工程", short: "工程", hint: "写代码、跑脚本、查日志——键盘流",
-    detail: "本机 艾景特工作 命令行（openworkbuddy）那条线：终端里起的任务都归这儿，手机上点开就能接管、插话" },
+    detail: "本机 艾景特工作 命令行（aijentra）那条线：终端里起的任务都归这儿，手机上点开就能接管、插话" },
 ], current: "office", cliLive: [], cliRunning: 0 };
 `;
 const LANE_CHECKS = `
@@ -14577,7 +14577,7 @@ const LANE_CHECKS = `
   await refreshLanes();
   ok("名字用服务端报的那份", byLane("cli").querySelector(".lt-name").textContent === "工程", box.textContent);
   ok("鼠标停上去说得清这条线是干什么的",
-    /键盘流/.test(byLane("cli").title) && /openworkbuddy/.test(byLane("cli").title), byLane("cli").title);
+    /键盘流/.test(byLane("cli").title) && /aijentra/.test(byLane("cli").title), byLane("cli").title);
 
   // ---- ③ 看门狗：标签碰不到引擎 ----
   // 曾经这里按工作线换 agent.engine，切个标签能把别人配的模型换掉。现在就算服务端把这些字段
@@ -14743,7 +14743,7 @@ const LANE_CHECKS = `
   // ---- ⑧ 空态：告诉人「怎么让它出现」，不是干巴巴一句没有任务 ----
   sessions = []; cliLiveRows = [];
   renderHistory();
-  ok("工程线空着时说的是怎么让它出现", /openworkbuddy/.test(hist.textContent) && /终端/.test(hist.textContent), hist.textContent);
+  ok("工程线空着时说的是怎么让它出现", /aijentra/.test(hist.textContent) && /终端/.test(hist.textContent), hist.textContent);
   ok("那句命令真渲染成了代码块，不是把标签当文字显示出来",
     hist.querySelector(".hist-empty code") !== null && !/&lt;code/.test(hist.innerHTML), hist.innerHTML);
   byLane("office").click();

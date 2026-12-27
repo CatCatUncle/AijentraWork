@@ -296,32 +296,34 @@ bash deploy.sh --domain buddy.example.com # Docker + 自动 HTTPS
 
 ## 命令行也能用
 
-`openworkbuddy` 跟桌面版**共用同一份**配置、技能、记忆、连接器和会话——终端里起的活儿，手机和网页上看得见、插得上话；桌面上做到一半，终端里 `openworkbuddy resume` 接着往下走。
+主命令是 `aijentra`，原来的 `openworkbuddy` 仍然可用。两者指向同一个 CLI，不必改脚本、搬数据或重配模型。使用 v0.24.1 或更早的安装包时，请先用旧命令；从当前源码运行 `npm link` 可注册两个入口。
 
-Windows 请用 `*-win-setup.exe`。首次打开桌面应用后，新开 PowerShell 或命令提示符，运行 `openworkbuddy` 即可进入交互。安装包自带 CLI 运行时。
+`aijentra` 跟桌面版**共用同一份**配置、技能、记忆、连接器和会话——终端里起的活儿，手机和网页上看得见、插得上话；桌面上做到一半，终端里 `aijentra resume` 接着往下走。
+
+Windows 请用 `*-win-setup.exe`。首次打开桌面应用后，新开 PowerShell 或命令提示符，运行 `aijentra` 即可进入交互。安装包自带 CLI 运行时。
 
 在有源码的目录里运行，会用精简的写代码档就地改代码。默认简洁显示，只保留当前进度、最终回答和本轮实际成果。`/details` 看工具过程，`/usage` 看用量，`/verbose on` 展开详情。生成网页后说“给我打开啊”，会直接交给本机程序打开；也可用 `/open 1` 或 `/open 子目录/index.html`。
 
 ```bash
 npm link # 一次性：装成全局命令（也可以直接 node cli.js …）
 
-openworkbuddy "帮我写一份本周周报" # 单发：跑完就退
-openworkbuddy # 交互：连续对话，打一个 / 出命令菜单
-cat error.log | openworkbuddy "这是什么问题" # 管道：管道内容当材料送进去
-openworkbuddy -q "生成本周周报" > 周报.md # 文件里只有周报，没有进度条
-openworkbuddy run --no-stdin -q "生成本周周报" > 周报.md # 脚本单发，跳过标准输入
-openworkbuddy paths config # 只输出配置文件路径
-openworkbuddy models # 离线查看模型和渠道
-openworkbuddy models test "中转站 Qwen" # 向指定渠道发一次固定 ping
-openworkbuddy sessions --search "销售数据" # 在本机搜索桌面和终端会话
-openworkbuddy sessions 5 --pinned --with-files # 最近 5 条既置顶又产出过文件的会话
-openworkbuddy sessions 1 --search "project-update.pptx" --with-files --ids # 只输出最近一条匹配的会话 ID
-openworkbuddy run -m "中转站 Qwen" "生成周报" # 本次按模型名称指定渠道
+aijentra "帮我写一份本周周报" # 单发：跑完就退
+aijentra # 交互：连续对话，打一个 / 出命令菜单
+cat error.log | aijentra "这是什么问题" # 管道：管道内容当材料送进去
+aijentra -q "生成本周周报" > 周报.md # 文件里只有周报，没有进度条
+aijentra run --no-stdin -q "生成本周周报" > 周报.md # 脚本单发，跳过标准输入
+aijentra paths config # 只输出配置文件路径
+aijentra models # 离线查看模型和渠道
+aijentra models test "中转站 Qwen" # 向指定渠道发一次固定 ping
+aijentra sessions --search "销售数据" # 在本机搜索桌面和终端会话
+aijentra sessions 5 --pinned --with-files # 最近 5 条既置顶又产出过文件的会话
+aijentra sessions 1 --search "project-update.pptx" --with-files --ids # 只输出最近一条匹配的会话 ID
+aijentra run -m "中转站 Qwen" "生成周报" # 本次按模型名称指定渠道
 
-openworkbuddy engines use claude-code # 换执行引擎：跑在你已经付过钱的订阅上，不烧 API 额度
+aijentra engines use claude-code # 换执行引擎：跑在你已经付过钱的订阅上，不烧 API 额度
 ```
 
-单发和管道模式下**不会**反问你，脚本和 cron 里不会卡住。退出码说实话：`0` 成功、`1` 任务失败、`2` 参数写错、`130` Ctrl+C，所以 `openworkbuddy doctor && npm start` 拦得住没配好的机器。
+单发和管道模式下**不会**反问你，脚本和 cron 里不会卡住。退出码说实话：`0` 成功、`1` 任务失败、`2` 参数写错、`130` Ctrl+C，所以 `aijentra doctor && npm start` 拦得住没配好的机器。
 
 `sessions` / `resume` / `engines` / `doctor` / `pair`（扫码把手机连上来）/ `worktree`，以及 `--mode` `--perm` `-C` `-f` `--json` 等全部参数 → **[命令行用法](docs/命令行用法.md)**
 

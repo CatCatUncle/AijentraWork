@@ -18,7 +18,7 @@
   <rect class="node" x="525" y="87" width="350" height="66"/>
   <rect class="node" x="970" y="87" width="350" height="66"/>
   <text class="head" x="255" y="128" text-anchor="middle">桌面端 / 浏览器</text>
-  <text class="head" x="700" y="128" text-anchor="middle">openworkbuddy CLI</text>
+  <text class="head" x="700" y="128" text-anchor="middle">aijentra CLI</text>
   <text class="head" x="1145" y="128" text-anchor="middle">飞书 / 微信等 IM</text>
 
   <rect class="band" x="38" y="207" width="1324" height="166" rx="18"/>

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 开发者猫叔 (DeveloperCatUncle) · 商业使用需授权：COMMERCIAL-LICENSE.md
 "use strict";
 /**
- * `openworkbuddy` 交互模式里的那张命令表 —— 纯的：不碰 process、不碰 fs、不打印、不读 argv。
+ * `aijentra` 交互模式里的那张命令表 —— 纯的：不碰 process、不碰 fs、不打印、不读 argv。
  *
  * 单独拆一层，是因为 REPL 里每一种「没认出来」都在花钱办错事，而且在健康机器上
  * 一声不吭。改写前实测到的四样：
@@ -393,7 +393,7 @@ function modelListText(rows) {
     // 带箭头那行就会比别的行多缩进一格——一张表里唯一那行歪的，恰好是「你现在用的」
     return `${r.current ? ">" : " "} ${String(r.n).padStart(2)}  ${bits.join(" ").trimEnd()}`;
   };
-  const out = ["", "openworkbuddy> 这趟活儿谁来干："];
+  const out = ["", "aijentra> 这趟活儿谁来干："];
   if (eng.length) { out.push("", "  本机引擎（装了就能选，花的是你自己的订阅，不走 API 额度）", ...eng.map(line)); }
   if (mod.length) { out.push("", "  你配的模型（内置循环 + 你的 API Key）", ...mod.map(line)); }
   else { out.push("", "  还没配过模型：设置 → 模型 里加一条，或者直接改 config.json 的 models"); }
@@ -431,7 +431,7 @@ function selectConfiguredModel(config, arg) {
     const names = pick.rows.map((row) => `${row.label}（${row.tail || row.sub}）`);
     return { error: `「${want}」匹配多个模型：${names.join("、")}。请用不同的模型名称指定渠道。` };
   }
-  if (pick.kind !== "ok") return { error: `配置里没有叫「${want}」的模型。用 openworkbuddy models 查看。` };
+  if (pick.kind !== "ok") return { error: `配置里没有叫「${want}」的模型。用 aijentra models 查看。` };
   if (rows.filter((row) => row.key === pick.row.key).length > 1) {
     return { error: `模型名称「${pick.row.key}」重复，请先在设置 → 模型中改成不同名称。` };
   }
@@ -439,7 +439,7 @@ function selectConfiguredModel(config, arg) {
 }
 
 // ── `/resume`：接着之前那段往下聊 ─────────────────────────────────────────
-// 命令行本来就有 `openworkbuddy resume`，但那是**开一个新进程**才用得上的写法。
+// 命令行本来就有 `aijentra resume`，但那是**开一个新进程**才用得上的写法。
 // 人已经坐在交互模式里了，想翻回半小时前那段，只能先 /exit 再重开——而一 exit，
 // 当前这段的上下文、带着没发的文件、临时调过的 /mode /perm 全没了。
 // Claude Code 和 Codex 在 REPL 里都有 /resume，缺的就是这一条。
@@ -473,7 +473,7 @@ function ago(ms, now) {
  * 把 cli.js 读出来的会话列表编上号。
  *
  * 桌面开的那些一起列——两边写的本来就是同一批文件，只列 cli_ 开头那半边，
- * 等于把「早上在桌面开了个头，下午想在终端接着做」这条路堵死（跟 `openworkbuddy resume` 一个口径）。
+ * 等于把「早上在桌面开了个头，下午想在终端接着做」这条路堵死（跟 `aijentra resume` 一个口径）。
  * 所以每行都标了来源：接过去之前你得看得见这条是不是桌面那边正开着的。
  */
 function sessionRows(list, o = {}) {
@@ -495,7 +495,7 @@ function sessionRows(list, o = {}) {
 function sessionListText(rows) {
   const list = Array.isArray(rows) ? rows : [];
   if (!list.length) {
-    return ["", "openworkbuddy> 还没有可以接的会话——先说一句话，或者在桌面端聊一句。", ""].join("\n");
+    return ["", "aijentra> 还没有可以接的会话——先说一句话，或者在桌面端聊一句。", ""].join("\n");
   }
   const title = (r) => r.title || "无标题";
   const w = list.reduce((n, r) => Math.max(n, cols(title(r))), 0);
@@ -511,7 +511,7 @@ function sessionListText(rows) {
   const here = list.some((r) => r.current)
     ? "  带 > 的是你现在这条。接过去之后，现在这段不会丢，/resume 回来就是。"
     : "  你现在这条还没说过话，所以不在表里；接过去之后它就自然没了。";
-  return ["", "openworkbuddy> 最近这些会话，接哪一条：", "", ...list.map(line), "",
+  return ["", "aijentra> 最近这些会话，接哪一条：", "", ...list.map(line), "",
     "  接一条：/resume 2　或　/resume 标题或对话里的几个字　或　/resume <会话id>",
     here, ""].join("\n");
 }
@@ -824,7 +824,7 @@ function helpText(opt) {
   const fmt = (r) => `  ${padCols(r.left, w + GAP)}${r.desc}`;
   return [
     "",
-    "openworkbuddy> 这儿能敲的命令：",
+    "aijentra> 这儿能敲的命令：",
     "",
     ...rows.map(fmt),
     "",

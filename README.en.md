@@ -291,30 +291,32 @@ Assistant mode can also select local Codex, Claude Code, or a configured API mod
 
 ## Command line
 
-`openworkbuddy` shares **one** set of config, skills, memory, connectors and sessions with the desktop app — start something in the terminal and you can watch it and chime in from your phone; stop halfway on the desktop and `openworkbuddy resume` picks it up.
+Use `aijentra` as the primary command. The existing `openworkbuddy` command still runs the same CLI, so scripts and data need no migration. For installers up to v0.24.1, use the old name. Run `npm link` from the current source to register both commands.
 
-On Windows, use `*-win-setup.exe` and open the desktop app once. Then open a new PowerShell or Command Prompt window and run `openworkbuddy`. The installer bundles the CLI runtime.
+`aijentra` shares **one** set of config, skills, memory, connectors and sessions with the desktop app — start something in the terminal and you can watch it and chime in from your phone; stop halfway on the desktop and `aijentra resume` picks it up.
+
+On Windows, use `*-win-setup.exe` and open the desktop app once. Then open a new PowerShell or Command Prompt window and run `aijentra`. The installer bundles the CLI runtime.
 
 Inside a source folder it uses a lean coding profile and edits in place. The default display keeps one progress line, the final answer and files actually changed in the current turn. Use `/details` for tool output, `/usage` for token usage, and `/verbose on` for detailed activity. Say “open it” after creating a page to open the session's result with a local application, or use `/open 1` and `/open subdirectory/index.html`.
 
 ```bash
 npm link # once: install the global command (or just run `node cli.js …`)
 
-openworkbuddy "write my weekly report" # one-shot: runs and exits
-openworkbuddy # interactive: type / for the command menu
-cat error.log | openworkbuddy "what is this" # pipe: stdin becomes material
-openworkbuddy -q "write my weekly report" > report.md # just the report, no progress bars
-openworkbuddy run --no-stdin -q "write my weekly report" > report.md # skip stdin in scripts
-openworkbuddy paths config # print only the config path
-openworkbuddy models # list configured models and channels offline
-openworkbuddy models test "My Qwen gateway" # send one fixed ping to the selected channel
-openworkbuddy sessions --search "sales data" # search desktop and terminal sessions locally
-openworkbuddy sessions 5 --pinned --with-files # five most recent pinned sessions with files
-openworkbuddy sessions 1 --search "project-update.pptx" --with-files --ids # only the most recent matching session ID
-openworkbuddy run -m "My Qwen gateway" "write my weekly report" # select a named model for this run
+aijentra "write my weekly report" # one-shot: runs and exits
+aijentra # interactive: type / for the command menu
+cat error.log | aijentra "what is this" # pipe: stdin becomes material
+aijentra -q "write my weekly report" > report.md # just the report, no progress bars
+aijentra run --no-stdin -q "write my weekly report" > report.md # skip stdin in scripts
+aijentra paths config # print only the config path
+aijentra models # list configured models and channels offline
+aijentra models test "My Qwen gateway" # send one fixed ping to the selected channel
+aijentra sessions --search "sales data" # search desktop and terminal sessions locally
+aijentra sessions 5 --pinned --with-files # five most recent pinned sessions with files
+aijentra sessions 1 --search "project-update.pptx" --with-files --ids # only the most recent matching session ID
+aijentra run -m "My Qwen gateway" "write my weekly report" # select a named model for this run
 ```
 
-One-shot and pipe mode **never** ask you questions, so scripts and cron don't hang. Exit codes mean something: `0` success, `1` task failed, `2` bad arguments, `130` Ctrl+C — so `openworkbuddy doctor && npm start` stops a misconfigured machine before it starts.
+One-shot and pipe mode **never** ask you questions, so scripts and cron don't hang. Exit codes mean something: `0` success, `1` task failed, `2` bad arguments, `130` Ctrl+C — so `aijentra doctor && npm start` stops a misconfigured machine before it starts.
 
 `sessions` / `resume` / `engines` / `doctor` / `pair` (QR-pair your phone) / `worktree`, plus `--mode` `--perm` `-C` `-f` `--json` and the rest → **[命令行用法](docs/命令行用法.md)** (Chinese)
 

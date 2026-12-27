@@ -241,7 +241,7 @@ console.log("\n⑩ 接线");
   const cli = fs.readFileSync(entry("cli"), "utf8");
   ok(/withWorkspace\(opened\.dir, \(\) => runOnceIn\(/.test(cli),
     "★命令行用 withWorkspace 包住这一趟★ 交互模式下 enterWith 会把工作目录留给 REPL，之后 /cwd 显示的就是分身目录");
-  ok(/sub === "worktree"/.test(cli), "openworkbuddy worktree 这条子命令在");
+  ok(/sub === "worktree"/.test(cli), "aijentra worktree 这条子命令在");
   ok(/STORE = wt\.defaultStore\(dataPath\("data", "worktrees"\)\)/.test(cli) && /wt\.defaultStore\(LEGACY\)/.test(cli)
     && !/const STORE = dataPath\("data", "worktrees"\)/.test(cli),
     "★命令行开分身、列分身也走挪过的默认位置★ 终端里撞车跟网页上是同一个坑");
@@ -250,7 +250,7 @@ console.log("\n⑩ 接线");
   ok(/worktreeLine\(\)/.test(ag) && /不要自己 merge\/rebase 回主分支/.test(ag),
     "★提示词里明说不许自己 merge★ 不说这句它会很热心地帮你合掉，而冲突怎么取舍是它最没资格拍板的事");
   const doc = fs.readFileSync(path.join(__dirname, "..", "docs", "命令行用法.md"), "utf8");
-  ok(doc.includes("openworkbuddy worktree"), "命令行文档里有这条（少一行这条命令对外就等于不存在）");
+  ok(doc.includes("aijentra worktree"), "命令行文档里有这条（少一行这条命令对外就等于不存在）");
 }
 
 // ── ⑪ 换工作目录这件事本身：只染当前这条异步链 ─────────────────────────
@@ -399,7 +399,7 @@ console.log("\n⑪ 换工作目录只染自己这条链");
     const o = wt.open(S, { repo: hit.repo, session: "s2" });
     ok(o && o.dir && fs.existsSync(path.join(o.dir, "a.txt")), "★挪过之后分身真开得出来★", JSON.stringify(o));
     ok(o && o.dir && !fs.realpathSync(o.dir).startsWith(fs.realpathSync(app) + path.sep), "开出来的分身不在应用仓库里");
-    eq(wt.list(S).length, 1, "列得出来（命令行 openworkbuddy worktree 靠它）");
+    eq(wt.list(S).length, 1, "列得出来（命令行 aijentra worktree 靠它）");
     if (o && o.dir) wt.close(S, o.dir, { force: true });
 
     const plainData = path.join(TMP, "装机态数据根", "data", "worktrees");

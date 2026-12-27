@@ -582,7 +582,7 @@ async function renderTwoFactorBox(box, opts) {
         <a href="#" class="link" id="tfa-regen">重新生成恢复码</a>
         <a href="#" class="link ${s.required ? "" : "danger"}" id="tfa-off">关闭</a>
       </div>
-      ${low ? `<div style="color:var(--owb-text-3);margin-top:6px">恢复码快用完了。用光之后手机再丢一次，就只能到跑着这个服务的机器上敲 <code>openworkbuddy 2fa 你的用户名 --off</code> 才能解开了。</div>` : ""}
+      ${low ? `<div style="color:var(--owb-text-3);margin-top:6px">恢复码快用完了。用光之后手机再丢一次，就只能到跑着这个服务的机器上敲 <code>aijentra 2fa 你的用户名 --off</code> 才能解开了。</div>` : ""}
       <div id="tfa-sub" style="margin-top:8px"></div>`;
     const sub = box.querySelector("#tfa-sub");
     box.querySelector("#tfa-regen").onclick = (e) => {

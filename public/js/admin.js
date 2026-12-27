@@ -625,7 +625,7 @@ PAGES.security = {
         <div style="margin-top:14px">
           ${field("密码最短位数", "6 - 64，对注册、改密码、重置密码都生效。", inp("password_min", s.password_min == null ? 6 : s.password_min, 'type="number" min="6" max="64" style="width:120px"'))}
           ${field("要求密码有复杂度", "须含大写、小写、数字、符号中至少三类。常见弱密码始终拦截。", sw("password_strong", !!s.password_strong))}
-          ${field("强制二次验证", "未绑定的成员登录后只能去绑定。<b>先绑好自己再开</b>，锁住了可在服务器跑 <code>openworkbuddy 2fa --off 用户名</code>。", sw("require_2fa", !!s.require_2fa))}
+          ${field("强制二次验证", "未绑定的成员登录后只能去绑定。<b>先绑好自己再开</b>，锁住了可在服务器跑 <code>aijentra 2fa 用户名 --off</code>。", sw("require_2fa", !!s.require_2fa))}
         </div>`)}
       ${card(`${secT("远程访问与远程操控", "默认都关，只能在本机使用。")}
         <div style="margin-top:14px">
