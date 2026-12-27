@@ -43,7 +43,7 @@ function main(tagArg, { cwd, previousTag } = {}) {
   const added = diff.split("\n").map((l) => RE.exec(l)).filter(Boolean).map((m) => m[1]).filter(line => !previous.has(line.trim()));
   if (!added.length) return "";
   return "## 这一版改了什么\n\n" + added.join("\n")
-    + "\n\n每条对应的代码和判据在 [CHANGELOG](https://github.com/CatCatUncle/openworkbuddy/blob/main/CHANGELOG.md)。\n";
+    + "\n\n每条对应的代码和判据在 [CHANGELOG](https://github.com/CatCatUncle/AijentraWork/blob/main/CHANGELOG.md)。\n";
 }
 
 if (require.main === module) process.stdout.write(main(process.argv[2], { previousTag: process.argv[3] }));

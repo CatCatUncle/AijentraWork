@@ -215,7 +215,7 @@ const run = (owner, name, input, extra) => chromeTools.run(name, input, ctxFor(o
     { id: 1, title: "GitHub", url: "https://github.com/", active: true },
     { id: 2, title: "设置", url: "chrome://settings/" },
     { id: 3, title: "购物车", url: "https://shop.example/cart" },
-    { id: 4, title: "OpenWorkBuddy", url: `http://127.0.0.1:${port}/` },
+    { id: 4, title: "艾景特工作", url: `http://127.0.0.1:${port}/` },
   ];
   const BOB_TABS = [{ id: 7, title: "Bob 的 GitHub", url: "https://github.com/bob", active: true }];
 
@@ -433,8 +433,8 @@ const run = (owner, name, input, extra) => chromeTools.run(name, input, ctxFor(o
     const urls = [
       ["chrome://settings", "只接受 http/https"], ["file:///etc/hosts", "只接受 http/https"],
       ["https://chromewebstore.google.com/detail/x", "扩展商店"], ["https://chrome.google.com/webstore/detail/x", "扩展商店"],
-      [`http://127.0.0.1:${port}/#/settings`, "OpenWorkBuddy 自己的页面"], [`http://localhost:${port}/`, "OpenWorkBuddy 自己的页面"],
-      [`http://[::1]:${port}/`, "OpenWorkBuddy 自己的页面"], ["https://blocked.example/x", "安全中心"],
+      [`http://127.0.0.1:${port}/#/settings`, "艾景特工作 自己的页面"], [`http://localhost:${port}/`, "艾景特工作 自己的页面"],
+      [`http://[::1]:${port}/`, "艾景特工作 自己的页面"], ["https://blocked.example/x", "安全中心"],
     ];
     const bad = [];
     for (const [u, why] of urls) {
@@ -446,7 +446,7 @@ const run = (owner, name, input, extra) => chromeTools.run(name, input, ctxFor(o
       "认 OWB 自己：本机几种写法同一个端口算，换个端口不算");
     const r2 = await run("alice", "chrome_read", { tab: 2 });
     const r4 = await run("alice", "chrome_read", { tab: 4 });
-    ok(r2.isError && r2.content.startsWith("这个标签页不能动") && r4.isError && r4.content.includes("OpenWorkBuddy 自己的页面") && cards.length === n0 &&
+    ok(r2.isError && r2.content.startsWith("这个标签页不能动") && r4.isError && r4.content.includes("艾景特工作 自己的页面") && cards.length === n0 &&
       fakeA.ops(a0).every((op) => op === "peek"), "chrome:// 的标签页、OWB 自己的标签页：只看了一眼在哪，不摆卡、不读", [r2.content, r4.content]);
   }
 

@@ -250,6 +250,13 @@ function modelCfg(config) {
   };
 }
 
+// 旧版本会把默认名也存进配置。只识别完整的旧默认名，保留用户自定义的称呼。
+/** @param {unknown} value */
+function assistantName(value) {
+  const name = String(value || "").trim();
+  return !name || /^(?:OpenWorkBuddy|Aijentra\s*Work|艾景特办公)$/i.test(name) ? "艾景特工作" : name;
+}
+
 /**
  * 这个人自己的助理：名字、头像、偏好（多人服务器上成员在「个性化」里填的那份，存在 prefs.assistant）。
  * 名字和头像没填就跟全局那份走；偏好是**加在**全局偏好后面的，组织统一的要求照样在。
@@ -264,7 +271,7 @@ function assistantFor(user, config) {
   if (user) { try { mine = read(user).assistant || {}; } catch {} }
   const name = String(mine.name || "").trim();
   return {
-    name: name || String(g.name || "").trim() || "OpenWorkBuddy",
+    name: assistantName(name || g.name),
     avatar: mine.avatar || g.avatar || "",
     persona: String(mine.persona || "").trim(),
     own: !!(name || mine.avatar || String(mine.persona || "").trim()),
@@ -273,6 +280,6 @@ function assistantFor(user, config) {
 
 module.exports = {
   withPrefs, current, keyOf, fileOf, read, write, isPersonalPatch, split,
-  agentCfg, agentView, petCfg, shortcutsCfg, modelCfg, assistantFor, PERSONAL_ENGINE_OPTS,
+  agentCfg, agentView, petCfg, shortcutsCfg, modelCfg, assistantName, assistantFor, PERSONAL_ENGINE_OPTS,
   _internals: { merge, cache },
 };

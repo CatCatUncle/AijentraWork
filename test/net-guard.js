@@ -224,7 +224,7 @@ const run = (name, input, s, extra = {}) => tools.withWorkspace(WS, () => tools.
     ok(v.allowed && v.addrs[0].address === "192.168.1.9", "按名字加白内网机器", v);
 
     v = await G.checkUrl({ ...S, url_allow_local: ["127.0.0.1:*", "localhost:3800"] }, "http://localhost:3800/api/settings");
-    ok(!v.allowed && v.own && /OpenWorkBuddy 自己的服务端口/.test(v.reason), "★默认端口 3800：加白也不放★", v.reason);
+    ok(!v.allowed && v.own && /艾景特工作 自己的服务端口/.test(v.reason), "★默认端口 3800：加白也不放★", v.reason);
     ok(!v.reason.includes(G.WHERE), "  └ 这条不指人去加白（加了也没用）", v.reason);
     G.registerOwnPort(41234, "测试");
     v = await G.checkUrl({ ...S, gateway: false, url_allow_local: ["127.0.0.1:*"] }, "http://[::ffff:127.0.0.1]:41234/");
@@ -428,7 +428,7 @@ const run = (name, input, s, extra = {}) => tools.withWorkspace(WS, () => tools.
     ok(card.length > 0 && card.length < 1200, "  └ 就在那张卡里", card.length);
     ok(G.WHERE === "设置 → 安全 → 沙箱安全 · 网络" && /\["security", "安全"/.test(read(path.join(ROOT, "public", "js", "app-05.js"))), "报错里指的路径跟界面上的名字对得上");
     const i18n = read(path.join(ROOT, "public", "js", "i18n.js"));
-    const zh = ["AI 默认不能访问本机和内网地址。要放行，每行写一个 host:端口，可用 *，比如 192.168.1.*:*、*.local:8080。", "OpenWorkBuddy 自己的端口写了也不放。", "本机/内网放行"];
+    const zh = ["AI 默认不能访问本机和内网地址。要放行，每行写一个 host:端口，可用 *，比如 192.168.1.*:*、*.local:8080。", "艾景特工作 自己的端口写了也不放。", "本机/内网放行"];
     ok(zh.every((s) => ui.includes(s)), "界面文案都在卡片上", zh.filter((s) => !ui.includes(s)));
     ok(zh.every((s) => i18n.includes(JSON.stringify(s) + ":")), "每句都有英文", zh.filter((s) => !i18n.includes(JSON.stringify(s) + ":")));
     ok(/if \(!po\) \{|\$\{!po \? `/.test(ui) && ui.indexOf("sec-ulocal") > ui.indexOf("${!po ? `"), "整块在属主才看得到的那一半里");

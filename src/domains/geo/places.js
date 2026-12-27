@@ -36,7 +36,7 @@ const log = require("../../platform/log");
 const { dataPath } = require("../../platform/paths");
 const geo = require("../../util/geo-coords");
 
-const UA = "OpenWorkBuddy (+https://github.com/CatCatUncle/openworkbuddy)";
+const UA = "AijentraWork (+https://github.com/CatCatUncle/AijentraWork)";
 const BASES = { amap: "https://restapi.amap.com", nominatim: "https://nominatim.openstreetmap.org", wikidata: "https://www.wikidata.org" };
 const GAPS = { amap: 350, nominatim: 1100, wikidata: 250 };
 /** 每月默认上限：比高德给个人认证开发者的免费额度（搜索 5000、路线 15 万）各留一点，给「测一下」和别处用同一把 Key 的 */

@@ -43,7 +43,7 @@ function renderBrowserPane(pane) {
     </div>
     <div class="card-item">
       <div class="t">第二步：配对</div>
-      <div class="d">生成配对码，点 Chrome 右上角拼图里的 OpenWorkBuddy，把配对信息粘进去。</div>
+      <div class="d">生成配对码，点 Chrome 右上角拼图里的 艾景特工作，把配对信息粘进去。</div>
       <div style="margin-top:8px">
         <button class="btn-brand" id="br-code">生成配对码</button>
       </div>

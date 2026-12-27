@@ -242,7 +242,7 @@ function judge(dest, rule) {
   if (nameCls) classes.push(nameCls);
   const selfIps = (rule.selfIps || []).map((s) => s.toLowerCase());
   const toSelf = classes.some((c) => !!c && SELF_KINDS.has(c.kind)) || dest.ips.some((ip) => selfIps.includes(ip.toLowerCase().replace(/%.*$/, "")));
-  if (toSelf && (rule.own || []).includes(dest.port)) return { kind: "own", label: "OpenWorkBuddy 自己的服务", own: true };
+  if (toSelf && (rule.own || []).includes(dest.port)) return { kind: "own", label: "艾景特工作 自己的服务", own: true };
   if (!rule.local) return null;
   const bad = classes.find((c) => !!c);
   if (!bad) return null;

@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "OpenWorkBuddy",
+  "name": "艾景特工作",
   "version": "1.1.0",
-  "description": "让 OpenWorkBuddy 在你批准后操作这个 Chrome。Lets OpenWorkBuddy work in this Chrome, one approved step at a time.",
+  "description": "让 艾景特工作 在你批准后操作这个 Chrome。Lets 艾景特工作 work in this Chrome, one approved step at a time.",
   "minimum_chrome_version": "116",
   "permissions": ["tabs", "scripting", "storage", "alarms"],
   "host_permissions": ["<all_urls>"],
   "background": { "service_worker": "background.js" },
-  "action": { "default_title": "OpenWorkBuddy", "default_popup": "popup.html" }
+  "action": { "default_title": "艾景特工作", "default_popup": "popup.html" }
 }

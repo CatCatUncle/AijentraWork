@@ -136,7 +136,7 @@ function enforce(opt) {
     packaged: packaged,
   });
   if (!problem) return null;
-  var text = "\nOpenWorkBuddy 起不来：" + problem.title + "\n怎么修：" + problem.fix + "\n\n";
+  var text = "\n艾景特工作 起不来：" + problem.title + "\n怎么修：" + problem.fix + "\n\n";
   try { process.stderr.write(text); } catch (e) { console.error(text); }
   if (opt.throwInstead) {
     // 判据原样挂在错误上。壳那边接住之后不必再拿正则去猜这句话是什么意思——

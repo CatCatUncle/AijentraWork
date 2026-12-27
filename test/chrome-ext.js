@@ -153,7 +153,7 @@ function nav(t, url, title, loads = 1) {
     ok(blockedOnes.length === 11 && !P.blockedUrl("https://chrome.google.com/search", "") && !P.blockedUrl("https://github.com/", ""),
       "浏览器内部页、本机文件、扩展页、data:/javascript:、扩展商店都不碰；普通网站照常", blockedOnes);
     const LOCAL = "http://127.0.0.1:3800";
-    ok(P.blockedUrl("http://localhost:3800/#/settings", LOCAL).includes("OpenWorkBuddy 自己的页面") && P.blockedUrl("http://[::1]:3800/", LOCAL) &&
+    ok(P.blockedUrl("http://localhost:3800/#/settings", LOCAL).includes("艾景特工作 自己的页面") && P.blockedUrl("http://[::1]:3800/", LOCAL) &&
       !P.blockedUrl("http://127.0.0.1:3801/", LOCAL) && P.blockedUrl("https://owb.example.com/x", "https://owb.example.com") && !P.blockedUrl("https://github.com/", "https://owb.example.com"),
       "OWB 自己的页面不碰：本机几种写法同端口算一个，反代后面按域名认");
     const S = [
@@ -311,7 +311,7 @@ function nav(t, url, title, loads = 1) {
 
   addTab({ id: 1, url: "https://github.com/", title: "GitHub", active: true });
   addTab({ id: 2, url: "chrome://settings/", title: "设置" });
-  addTab({ id: 3, url: `${ADDR}/`, title: "OpenWorkBuddy" });
+  addTab({ id: 3, url: `${ADDR}/`, title: "艾景特工作" });
   addTab({ id: 4, url: "https://shop.example/cart", title: "购物车" }, { silent: true });
   addTab({ id: 5, url: "https://bank.example/", title: "网银", windowId: 2, active: true }, { noScript: true });
 
@@ -349,7 +349,7 @@ function nav(t, url, title, loads = 1) {
     ok(bad1.error === "地址看不懂：要像 http://127.0.0.1:3800 这样" && bad2.error === "配对码是 8 位，像 ABCD-EFGH" && made.length === 0,
       "地址、配对码写得不对：先说清楚，不去连", [bad1, bad2]);
     const nobody = await popup({ type: "pair", addr: "127.0.0.1:1", code: "ABCD-EFGH" });
-    ok(nobody.ok === false && nobody.error === "连不上 OpenWorkBuddy：看看地址对不对、它开着没有", "那个地址上没人：说连不上，看看地址", nobody);
+    ok(nobody.ok === false && nobody.error === "连不上 艾景特工作：看看地址对不对、它开着没有", "那个地址上没人：说连不上，看看地址", nobody);
     const wrong = await popup({ type: "pair", addr: ADDR, code: "ZZZZ-ZZZZ" });
     ok(wrong.ok === false && wrong.error === "配对码不对或者过期了，回设置页重新生成一个" && (await status()).state === "error" && badges[badges.length - 1] === "!",
       "配对码不对：把服务端的话原样告诉用户，图标上挂个感叹号", wrong);
@@ -460,7 +460,7 @@ function nav(t, url, title, loads = 1) {
 
     chromeLink.detach();
     const s4 = await untilStatus((s) => s.state === "connecting");
-    ok(s4 && s4.error === "连不上 OpenWorkBuddy，过一会儿自动再试" && s4.paired, "OpenWorkBuddy 关了：说过一会儿自动再试，令牌留着", s4);
+    ok(s4 && s4.error === "连不上 艾景特工作，过一会儿自动再试" && s4.paired, "艾景特工作 关了：说过一会儿自动再试，令牌留着", s4);
     const m1 = made.length;
     await until(() => made.length > m1, 2500);
     await delay(200);

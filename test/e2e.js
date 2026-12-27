@@ -3390,12 +3390,12 @@ function testDesktopAppIdentity() {
   // ---- 开发态（npm run app）：electron-main.js 的三件事 ----
   const main = fs.readFileSync(entry("electron-main"), "utf8");
   const iSetPath = main.indexOf('app.setPath("userData"');
-  const iSetName = main.indexOf('app.setName("OpenWorkBuddy")');
+  const iSetName = main.indexOf('app.setName("艾景特工作")');
   assert.ok(iSetPath > 0 && iSetName > 0, "electron-main.js 少了 setPath(userData) / setName");
-  assert.ok(iSetPath < iSetName, "userData 必须在 setName 之前钉死：setName 会把 userData 改成 appData/OpenWorkBuddy，用户又被登出一次");
+  assert.ok(iSetPath < iSetName, "userData 必须在 setName 之前钉死：setName 会把 userData 改成 appData/艾景特工作，用户又被登出一次");
   assert.ok(/setPath\("userData",\s*path\.join\(app\.getPath\("appData"\),\s*"openworkbuddy"\)\)/.test(main), "userData 目录名必须还是 openworkbuddy（登录态/localStorage 都在里面）");
   assert.ok(/app\.dock\.setIcon\(path\.join\(__dirname, "build", "icon\.png"\)\)/.test(main), "开发态 Dock 图标没换成 build/icon.png");
-  assert.ok(/setAboutPanelOptions\(\{ applicationName: "OpenWorkBuddy"/.test(main), "「关于」面板没署名 OpenWorkBuddy");
+  assert.ok(/setAboutPanelOptions\(\{ applicationName: "艾景特工作"/.test(main), "「关于」面板没署名 艾景特工作");
   assert.ok(fs.existsSync(path.join(__dirname, "..", "build", "icon.png")) && fs.existsSync(path.join(__dirname, "..", "build", "icon.icns")), "build/icon.png|icns 缺失");
 
   // #101 最小化之后点 Dock 图标要能回到主界面。macOS 上关窗/最小化都不退进程，点 Dock 只发一个
@@ -3433,19 +3433,19 @@ function testDesktopAppIdentity() {
     fs.writeFileSync(path.join(src, "Contents", "Resources", "default_app.asar"), "asar");
     const plist = (kv) => `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict>${Object.entries(kv).map(([k, v]) => `<key>${k}</key><string>${v}</string>`).join("")}</dict></plist>\n`;
     fs.writeFileSync(path.join(src, "Contents", "Info.plist"), plist({ CFBundleName: "Electron", CFBundleDisplayName: "Electron", CFBundleExecutable: "Electron", CFBundleIdentifier: "com.github.Electron", CFBundleIconFile: "electron.icns", CFBundleShortVersionString: "43.2.0", CFBundleVersion: "43.2.0", CFBundlePackageType: "APPL" }));
-    const out = path.join(tmp, "Applications", "OpenWorkBuddy.app");
+    const out = path.join(tmp, "Applications", "艾景特工作.app");
     const env = { ...process.env, OWB_ELECTRON_APP: src, OWB_APP_OUT: out, OWB_SKIP_CODESIGN: "1" };
     const log = execFileSync("bash", [path.join(__dirname, "..", "scripts", "make-mac-app.sh")], { env, encoding: "utf8" });
     assert.ok(/✅ 已生成/.test(log), "脚本没报成功：\n" + log);
     assert.ok(!/✗/.test(log), "脚本自检有叉：\n" + log);
     const pb = (k) => execFileSync("/usr/libexec/PlistBuddy", ["-c", `Print :${k}`, path.join(out, "Contents", "Info.plist")], { encoding: "utf8" }).trim();
-    assert.strictEqual(pb("CFBundleName"), "OpenWorkBuddy", "菜单栏名字还是 Electron");
-    assert.strictEqual(pb("CFBundleDisplayName"), "OpenWorkBuddy");
-    assert.strictEqual(pb("CFBundleExecutable"), "OpenWorkBuddy");
+    assert.strictEqual(pb("CFBundleName"), "艾景特工作", "菜单栏名字还是 Electron");
+    assert.strictEqual(pb("CFBundleDisplayName"), "艾景特工作");
+    assert.strictEqual(pb("CFBundleExecutable"), "艾景特工作");
     assert.strictEqual(pb("CFBundleIconFile"), "icon.icns");
     assert.strictEqual(pb("CFBundleIdentifier"), "com.openworkbuddy.app", "bundle id 还是 com.github.Electron 的话通知/权限都记在 Electron 名下");
     assert.strictEqual(pb("CFBundleShortVersionString"), require("../package.json").version, "版本号没跟 package.json");
-    assert.ok(fs.existsSync(path.join(out, "Contents", "MacOS", "OpenWorkBuddy")), "可执行文件没改名");
+    assert.ok(fs.existsSync(path.join(out, "Contents", "MacOS", "艾景特工作")), "可执行文件没改名");
     assert.ok(!fs.existsSync(path.join(out, "Contents", "MacOS", "Electron")), "旧的 Electron 二进制还在");
     assert.ok(!fs.existsSync(path.join(out, "Contents", "Resources", "electron.icns")), "Electron 图标没删");
     // 两个 Buffer 不能用 strictEqual（=== 比的是对象引用，永远不等，报错还要吐几万行字节）
@@ -3472,7 +3472,7 @@ function testDesktopAppIdentity() {
     // install-mac.sh 在 /Applications 写不了时退到 ~/Applications，而开发壳固定就写那儿。
     // 闷头覆盖的后果不是「少个图标」：开发壳把数据目录指向源码仓库，
     // 用户的东西还在 ~/OpenWorkBuddy 躺着，界面上却一条任务都没有，看着就是数据没了
-    const installed = path.join(tmp, "Applications2", "OpenWorkBuddy.app");
+    const installed = path.join(tmp, "Applications2", "艾景特工作.app");
     fs.mkdirSync(path.join(installed, "Contents", "Resources", "app"), { recursive: true });
     fs.writeFileSync(path.join(installed, "Contents", "Resources", "app", "main.js"), "// 正式包的入口，跟开发壳没关系\n");
     let refused = false;
@@ -7166,7 +7166,7 @@ async function testPromptQuestionVsWork() {
     ["CLI 提示词删掉判定", cur.builtin, dropLine(cur.engineSide, DISC)],
     ["CLI 提示词把判定挪到工作目录后面", cur.builtin, moveAfter(cur.engineSide, DISC, /工作目录是/)],
     ["CLI 提示词的汇报要求变回无条件", cur.builtin, cur.engineSide.replace(/是活的时候：/g, "")],
-    ["CLI 提示词开场又断言「你正在执行一个办公任务」", cur.builtin, "你正在为 OpenWorkBuddy 执行一个办公任务。\n" + cur.engineSide],
+    ["CLI 提示词开场又断言「你正在执行一个办公任务」", cur.builtin, "你正在为 艾景特工作 执行一个办公任务。\n" + cur.engineSide],
   ];
   const missed = mutants.filter(([, bi, en]) => questionVsWorkProblems(bi, en).length === 0).map(([n]) => n);
   assert(!missed.length, "这道闸门放过了改坏的提示词，说明对应断言已经失效：\n  - " + missed.join("\n  - "));
@@ -8391,7 +8391,7 @@ async function testChatShownLive() {
   const http = require("http");
   const crypto = require("crypto");
   const home = fs.mkdtempSync(path.join(os.tmpdir(), "owb-shown-"));
-  const 说明 = "你正在控制当前 OpenWorkBuddy 项目的 AI 短剧无限画布。先用 canvas_manage 的 get 读取现有画布。\n用户指令：";
+  const 说明 = "你正在控制当前 艾景特工作 项目的 AI 短剧无限画布。先用 canvas_manage 的 get 读取现有画布。\n用户指令：";
   const 原话 = "现在重新生成下啊";
   // 起标题那一趟把它拿到的素材原样回过来：标题是拿哪段话起的，一眼看得出
   const llm = http.createServer((req, res) => {
@@ -9049,7 +9049,7 @@ async function testPortCollision() {
       assert(bound !== port, `服务端居然报自己绑在 ${bound} —— 那个口上坐着的是别人`);
       assert(/被别的程序占着/.test(booted.log), "换口这件事没在日志里留一句话，用户只会觉得端口莫名其妙变了");
       const j = await getJson(bound, "/api/ping");
-      assert(j && j.app === "openworkbuddy", "换过去的那个口上应答的不是 OpenWorkBuddy：" + JSON.stringify(j));
+      assert(j && j.app === "openworkbuddy", "换过去的那个口上应答的不是 艾景特工作：" + JSON.stringify(j));
       assert(j.version, "/api/ping 没带版本号，报 issue 的人说不清自己装的是哪一版");
       // ★这条是握手能成立的前提★：对面很可能一个人都没登录过，签名必须在登录闸外面拿得到。
       // 它要是回 401，壳就会把另一台 OpenWorkBuddy 当成陌生程序，转头又起一台。
@@ -9071,8 +9071,8 @@ async function testPortCollision() {
     const booted = bootRealServer({ OPENWORKBUDDY_HOME: home }, { port, timeoutMs: 30000 });
     try {
       const { up } = await booted.wait();
-      assert(!up, "口上已经有一台 OpenWorkBuddy 了，这个进程还是自己又起了一台（两台共用一份数据目录，迟早互相写坏）");
-      assert(/已经有一台 OpenWorkBuddy 在跑/.test(booted.log), "没告诉用户这口上是谁：" + JSON.stringify(booted.log.slice(-300)));
+      assert(!up, "口上已经有一台 艾景特工作 了，这个进程还是自己又起了一台（两台共用一份数据目录，迟早互相写坏）");
+      assert(/已经有一台 艾景特工作 在跑/.test(booted.log), "没告诉用户这口上是谁：" + JSON.stringify(booted.log.slice(-300)));
       assert(new RegExp("http://localhost:" + port).test(booted.log), "没把「直接用它」的地址给出来，用户只知道自己失败了");
       const code = await new Promise((r) => booted.child.exitCode !== null ? r(booted.child.exitCode) : booted.child.once("exit", (c) => r(c)));
       assert(code === 1, `命令行下该退出码 1，实际 ${code}（老写法是进程活着、什么都不干，一直挂在那儿）`);
@@ -9547,6 +9547,8 @@ async function testModelPickFollows() {
   fs.writeFileSync(path.join(home, "config.json"), JSON.stringify({
     models: [row("模型A"), row("模型B"), row("模型C")],
     active_model: "模型C", model_follow_last: true, last_picked_model: "模型B",
+    providers: [{ id: "speech", name: "配音渠道", kind: "custom", base_url: "http://127.0.0.1:9234/v1", api_key: "sk-speech" }],
+    media_models: [{ id: "voice_a", name: "配音甲", model: "tts-1", voice: "alloy", cap: "tts", provider: "speech", default: true }],
   }));
   const sid = "s_1790000000000_1";
   fs.writeFileSync(path.join(home, "data", "sessions", sid + ".json"),
@@ -9581,9 +9583,20 @@ async function testModelPickFollows() {
 
     // 输入框里给这个对话换成 C → 记成上次选的；再点「跟随全局默认」→ 清空，不许留着 C
     assert((await call("POST", `/api/session/${sid}/model`, { model: "模型C" })).code === 200, "给对话换模型失败");
+    const speechChoices = (await call("GET", "/api/settings")).json.speech_choices;
+    assert(speechChoices.some(m => m.id === "voice_a" && m.voice === "alloy" && !m.api_key), "没有可选的语音模型");
+    const chooseSpeech = id => call("POST", "/api/my-speech", { tts_model: id });
+    assert((await chooseSpeech("voice_a")).code === 200, "保存个人语音模型失败");
+    assert((await chooseSpeech("bad")).code === 400, "无效语音模型没有被拒绝");
+    const read = (await call("GET", `/api/session/${sid}`)).json;
+    assert(read.model === "模型C" && !("tts_model" in read), "语音偏好不应写入对话");
     assert(await picked() === "模型C", "输入框里换的模型没记成「上次选的」");
     assert((await call("POST", `/api/session/${sid}/model`, { model: null })).code === 200, "「跟随全局默认」失败");
     assert(await picked() === "", "★点了「跟随全局默认」，「上次选的」还留着模型C★ 下个新对话又被拽回去：" + await picked());
+
+    const speechPref = async () => (await call("GET", "/api/settings")).json.preferred_tts_model;
+    assert(await speechPref() === "voice_a", "切换对话模型误清个人语音");
+    assert((await chooseSpeech("")).code === 200 && await speechPref() === "", "语音不能恢复默认");
 
     // 空白新对话点「跟随全局默认」走的是 /api/settings 这条：清空要收，乱填的名字要拒
     await call("POST", "/api/settings", { last_picked_model: "模型B" });
@@ -10236,7 +10249,7 @@ async function testThumbPool() {
 }
 
 async function main() {
-  console.log("=== OpenWorkBuddy e2e 测试 ===");
+  console.log("=== 艾景特工作 e2e 测试 ===");
   // 只跑其中几个：E2E_ONLY=testDramaCompose,testI18n node test/e2e.js
   // 一条走真 ffmpeg 的测试要跑一分多钟，改配乐那一段时不该连带跑另外五十个。
   // 用 eval 是因为这些测试是模块作用域里的顶层函数声明，不在 globalThis 上，拿不到。
@@ -14441,7 +14454,7 @@ async function testPortableTempSweep() {
   try {
     const app = (dir, name = "openworkbuddy") => {
       fs.mkdirSync(path.join(dir, "resources", "app"), { recursive: true });
-      fs.writeFileSync(path.join(dir, "OpenWorkBuddy.exe"), "MZ");
+      fs.writeFileSync(path.join(dir, "艾景特工作.exe"), "MZ");
       fs.writeFileSync(path.join(dir, "resources", "app", "package.json"), JSON.stringify({ name }));
     };
     const age = (dir, t) => fs.utimesSync(dir, t / 1000, t / 1000);
@@ -14453,7 +14466,7 @@ async function testPortableTempSweep() {
     fs.mkdirSync(path.join(tmp, "nsI9J0.tmp"));                      // 别的安装器留的空 ns 目录：不能删
     app(path.join(tmp, "random-folder"));                            // 名字不是那两种形状：不能删
     app(path.join(tmp, "nsK1L2.tmp", "app"));                       // 刚建的（可能另一份正解压到一半）：不能删
-    const running = path.join(tmp, "nsC3D4.tmp", "app", "OpenWorkBuddy.exe");
+    const running = path.join(tmp, "nsC3D4.tmp", "app", "艾景特工作.exe");
     const opts = { tmp, self: path.join(tmp, "nsE5F6.tmp", "app"), inUse: (exe) => exe === running };
     // 建立时间改不了，只能挪 now：拿「刚建的」那份的建立时间当 now，其余的修改时间拨回两个门槛前（判年龄取两者里早的那个）
     const st = fs.statSync(path.join(tmp, "nsK1L2.tmp"));
@@ -14631,13 +14644,13 @@ async function testWindowsChildProcess() {
   const deps = (over) => ({
     win: true,
     shimScript: () => "C:\\npm\\node_modules\\x\\cli.js",
-    pickNode: () => ({ bin: "C:\\app\\OpenWorkBuddy.exe", asNode: true }),
+    pickNode: () => ({ bin: "C:\\app\\艾景特工作.exe", asNode: true }),
     execFile: (b, a, o, cb) => { rec.push({ b, a, o }); setImmediate(() => cb(null, "1.0.0", "")); return { pid: 1 }; },
     ...over,
   });
   const r1 = await new Promise((res) => win.execFile("C:\\npm\\x.cmd", ["--version"], { timeout: 5, env: { A: "1" } }, (e, out) => res({ e, out }), deps()));
   assert(!r1.e && r1.out === "1.0.0", "win.execFile 回调没拿到输出：" + JSON.stringify(r1));
-  assert.strictEqual(rec[0].b, "C:\\app\\OpenWorkBuddy.exe", ".cmd 没拆成 node 起（新版 Node 直接起 .cmd 报 EINVAL）");
+  assert.strictEqual(rec[0].b, "C:\\app\\艾景特工作.exe", ".cmd 没拆成 node 起（新版 Node 直接起 .cmd 报 EINVAL）");
   assert.deepStrictEqual(rec[0].a, ["C:\\npm\\node_modules\\x\\cli.js", "--version"], "拆垫片后参数不对：" + JSON.stringify(rec[0].a));
   assert(rec[0].o.windowsHide === true && !("detached" in rec[0].o) && rec[0].o.timeout === 5, "opts 不对（要 windowsHide、不要 detached、调用方的保留）：" + JSON.stringify(rec[0].o));
   assert(rec[0].o.env.A === "1" && rec[0].o.env.ELECTRON_RUN_AS_NODE === "1", "env 没合上：调用方的丢了，或没让 Electron 当 node 用");
@@ -15156,7 +15169,7 @@ function testConnectorsAndExperts() {
   // 5) 录屏遮罩：临时目录 / home / 用户名 / 主机名 / IM 的 id 都在清单里，录前自检，不拷 persona
   const pairs = demoMask.defaultPairs("/tmp/owb-demo-1", ["cli_a1b2c3d4e5", "短", 12]);
   assert(pairs[0][0].length >= pairs[pairs.length - 1][0].length, "遮罩清单没按长度降序（home 先换掉临时目录就对不上了）");
-  assert(pairs.some(([a, b]) => a === "/tmp/owb-demo-1" && b === "~/OpenWorkBuddy-demo"), "临时目录不在遮罩清单里");
+  assert(pairs.some(([a, b]) => a === "/tmp/owb-demo-1" && b === "~/艾景特工作-demo"), "临时目录不在遮罩清单里");
   assert(pairs.some(([a]) => a === os.homedir()), "home 目录不在遮罩清单里");
   assert(pairs.some(([a, b]) => a === "cli_a1b2c3d4e5" && b === "●●●●●●") && !pairs.some(([a]) => a === "短"), "额外遮罩项（bot id）没进清单或太短的没过滤");
   const script = demoMask.maskScript(pairs);
@@ -15601,7 +15614,7 @@ async function testEngineContextParity() {
     assert.strictEqual(memCalls[0].user, "e2e-u", "记忆没按当前用户取");
     assert.strictEqual(memCalls[0].hint, longMsg.slice(0, 500), "记忆召回线索不是最后一条用户消息的前 500 字");
     // 原来那三句不能丢
-    at("你在为 OpenWorkBuddy 干活"); at("全程用中文回复");
+    at("你在为 艾景特工作 干活"); at("全程用中文回复");
     // 技能索引：装了技能就得点名 + 说清怎么读正文；工作区根目录要告诉它可以读
     let n = 0; try { n = loadSkills().length; } catch {}
     if (n > 0) {
@@ -15615,7 +15628,7 @@ async function testEngineContextParity() {
     else assert(!sp.includes("## 你会的技能"), "没装技能却出现了技能标题");
     // 带 baseDir 时 cwd 是子目录，根目录只会出现在"可读范围"那句里——工作目录那句不算数
     const root = getWorkspaceDir();
-    assert(sp.includes(root + " 下是用户在 OpenWorkBuddy 里所有对话的产出和资料"), "没告诉引擎工作区根目录可读：" + root);
+    assert(sp.includes(root + " 下是用户在 艾景特工作 里所有对话的产出和资料"), "没告诉引擎工作区根目录可读：" + root);
     assert(sp.includes("新文件只写在本次工作目录里"), "没说清写只写本次工作目录");
     // claude 的 --add-dir 名单：工作区根 + 技能库 + 插件目录（插件带的技能正文在那儿）
     assert(Array.isArray(seen.addDirs) && seen.addDirs.includes(root) && seen.addDirs.includes(SKILLS_DIR) && seen.addDirs.includes(PLUGINS_DIR),
@@ -15629,14 +15642,14 @@ async function testEngineContextParity() {
     for (const h of ["## 用户的个性化偏好", "## 从过往任务里学到的", "## 长期记忆", "## 当前项目的背景与规范"])
       assert(!sp2.includes(h), "没配却出现了：" + h);
     assert.strictEqual(memCalls[0].hint, "你是？", "短消息的召回线索应该就是原文");
-    at.call(null, "你在为 OpenWorkBuddy 干活"); // 基础三句仍在
+    at.call(null, "你在为 艾景特工作 干活"); // 基础三句仍在
 
     // ③ 记忆/规则模块炸了不许把任务拖死（跟内置分支同样的容错）
     seen = null;
     memory.promptBlock = async () => { throw new Error("磁盘炸了"); };
     evolve.promptBlock = () => { throw new Error("规则目录读不了"); };
     await mk("").runTask({ history: [{ role: "user", content: "hi" }], emit: () => {}, user: "e2e-u" });
-    assert(seen && seen.systemPrompt.includes("你在为 OpenWorkBuddy 干活"), "记忆模块抛错把整趟任务拖死了");
+    assert(seen && seen.systemPrompt.includes("你在为 艾景特工作 干活"), "记忆模块抛错把整趟任务拖死了");
   } finally {
     memory.promptBlock = origMem; evolve.promptBlock = origEv;
     engines.BACKENDS.splice(engines.BACKENDS.indexOf(probe), 1);
@@ -16265,7 +16278,7 @@ async function testUpdaterVersions() {
   assert(/dmg/.test(U.howToUpdate("app", "darwin")), "macOS 装包版没说下 dmg");
   assert(/setup\.exe/.test(U.howToUpdate("app", "win32")), "Windows 装包版没说下 setup.exe");
   for (const p of ["darwin", "win32"]) {
-    assert(/覆盖(装|安装)/.test(U.howToUpdate("app", p)) && /~\/OpenWorkBuddy/.test(U.howToUpdate("app", p)),
+    assert(/覆盖(装|安装)/.test(U.howToUpdate("app", p)) && /原数据目录/.test(U.howToUpdate("app", p)),
       `${p} 没说清覆盖安装不会动配置/会话/工作区，用户不敢升级：` + U.howToUpdate("app", p));
   }
   // macOS 升级是个回头坑：这个人手上那份是**能用的**，他照着提示去浏览器下一个新 dmg，
@@ -16349,18 +16362,18 @@ async function testUpdaterVersions() {
   assert.strictEqual(U.installKind(), "source", "测试是从源码跑的，却判成了安装包");
   // 装机版：mac（asar 关着，代码在 Resources/app 下）
   assert.strictEqual(
-    U.installKind("/Applications/OpenWorkBuddy.app/Contents/Resources/app",
-                  "/Applications/OpenWorkBuddy.app/Contents/Resources"),
+    U.installKind("/Applications/艾景特工作.app/Contents/Resources/app",
+                  "/Applications/艾景特工作.app/Contents/Resources"),
     "app", "装了 dmg 的用户被判成源码版，会被告知去 git pull（他机器上没有这个仓库）");
   // 装机版：Windows（反斜杠；断言要能在 mac 上跑，所以判据必须跟路径分隔符无关）
   assert.strictEqual(
-    U.installKind("C:\\Program Files\\OpenWorkBuddy\\resources\\app",
-                  "C:\\Program Files\\OpenWorkBuddy\\resources"),
+    U.installKind("C:\\Program Files\\艾景特工作\\resources\\app",
+                  "C:\\Program Files\\艾景特工作\\resources"),
     "app", "Windows 装机版判成了源码版");
   // 哪天把 asar 打开，这条路还得通
   assert.strictEqual(
-    U.installKind("/Applications/OpenWorkBuddy.app/Contents/Resources/app.asar",
-                  "/Applications/OpenWorkBuddy.app/Contents/Resources"),
+    U.installKind("/Applications/艾景特工作.app/Contents/Resources/app.asar",
+                  "/Applications/艾景特工作.app/Contents/Resources"),
     "app", "asar 开着的装机版判不出来");
   // 反向对照一：从仓库跑 electron 时 resourcesPath 也有值（指向 electron 自带的 Resources），
   // 但它不含本目录 —— 「有 resourcesPath 就算装机版」是错的
@@ -16379,11 +16392,11 @@ async function testUpdaterVersions() {
   {
     const tmpApp = "C:\\Users\\me\\AppData\\Local\\Temp\\nsA1B2.tmp\\app\\resources\\app";
     const tmpRes = "C:\\Users\\me\\AppData\\Local\\Temp\\nsA1B2.tmp\\app\\resources";
-    assert.strictEqual(U.installKind(tmpApp, tmpRes, { PORTABLE_EXECUTABLE_FILE: "D:\\下载\\OpenWorkBuddy-0.10.7-win-x64-portable.exe" }),
+    assert.strictEqual(U.installKind(tmpApp, tmpRes, { PORTABLE_EXECUTABLE_FILE: "D:\\下载\\艾景特工作-0.10.7-win-x64-portable.exe" }),
       "portable", "免安装版被判成了安装包，升级提示会叫人去覆盖装");
     assert.strictEqual(U.installKind(tmpApp, tmpRes, {}), "app", "★反向对照★ 没有外壳设的那个变量就不该判成免安装版");
     const how = U.howToUpdate("portable", "win32");
-    assert(/免安装版/.test(how) && /portable\.exe/.test(how) && /换掉/.test(how) && /~\/OpenWorkBuddy/.test(how),
+    assert(/免安装版/.test(how) && /portable\.exe/.test(how) && /换掉/.test(how) && /原数据目录/.test(how),
       "免安装版的升级提示没说「下新的换掉旧的、数据不动」：" + how);
     assert(!/覆盖(装|安装)一次/.test(how), "免安装版还在被叫去覆盖安装：" + how);
     assert.strictEqual(U.updateCmd("portable", "win32"), "", "免安装版被塞了一条命令");

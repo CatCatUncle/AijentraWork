@@ -1204,7 +1204,10 @@ async function runShellLifecycle() {
     const zs = typeof zh === "function" ? zh(3) : zh, es = typeof en === "function" ? en(3) : en;
     ok(typeof zs === "string" && zs.trim() && typeof es === "string" && es.trim(),
        `SHELL_TEXT.${k} 中英两本都有`, { zs, es });
-    ok(typeof es === "string" && !/[㐀-鿿]/.test(es) && es !== zs, `  └ ${k} 的英文那本真是英文`, es);
+    // 托盘提示两种语言都保留产品名，只翻译名称后的描述。
+    if (k === "trayTip") eq(es, "艾景特工作 desktop", "英文托盘保留统一的应用名称");
+    const translated = k === "trayTip" ? String(es).replace(/^艾景特工作 /, "") : es;
+    ok(typeof es === "string" && !/[㐀-鿿]/.test(translated) && es !== zs, `  └ ${k} 的英文那本真是英文`, es);
   }
   eq(SHELL_TEXT.zh.quitBusy(2), "还有 2 个任务在跑，退出会中断它们", "确认框就一句：几个任务在跑、退了会怎样");
   eq(SHELL_TEXT.en.quitBusy(1), "1 task is still running. Quitting will stop it.", "  └ 英文单数");

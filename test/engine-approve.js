@@ -190,7 +190,7 @@ async function waitFor(fn, ms = 5000) {
     const out = await ask("Write", { file_path: path.join(HOME, "外面.txt"), content: "x" });
     ok(denied(out, /越界/), "★工作区外写文件拒★（白名单外）", out);
     const cfg = await ask("Edit", { file_path: path.join(HOME, "config.json"), old_string: "a", new_string: "b" });
-    ok(denied(cfg, /文件黑名单/), "★改 OpenWorkBuddy 自己的设置文件拒★（黑名单）：不然改一下档位就把自己放出去了", cfg);
+    ok(denied(cfg, /文件黑名单/), "★改 艾景特工作 自己的设置文件拒★（黑名单）：不然改一下档位就把自己放出去了", cfg);
     ok(denied(await ask("Write", { file_path: path.join(os.homedir(), ".ssh", "authorized_keys"), content: "x" }), /文件黑名单/), "写 ~/.ssh 拒");
     ok(denied(await ask("NotebookEdit", { notebook_path: "../../../x.ipynb", new_source: "" }), /越界/), "相对路径按这一趟的工作目录解析，走出工作区照拒");
     ok(denied(await ask("Write", { content: "x" }), /没说要写哪个文件/), "没给文件名：拒");
@@ -216,7 +216,7 @@ async function waitFor(fn, ms = 5000) {
     for (const n of ["TodoWrite", "BashOutput", "KillShell", "TaskOutput", "TaskStop"]) ok(allowed(await ask(n, {})), `${n} 放行`);
     // 不认得的
     const unk = await ask("SomeNewTool", { x: 1 });
-    ok(denied(unk, /不在 OpenWorkBuddy 认得的范围里/), "★不认得的工具一律拒★ 规则一写宽就等于把审批整个放开", unk);
+    ok(denied(unk, /不在 艾景特工作 认得的范围里/), "★不认得的工具一律拒★ 规则一写宽就等于把审批整个放开", unk);
     ok(denied(await approve.decide(null, { sec: sec(), root: ROOT, base: BASE }), /这个工具/), "请求是空的：拒");
     ok(denied(await approve.decide({ tool_name: "Bash", input: "ls" }, { sec: sec(), root: ROOT, base: BASE }), /command 是空的/), "input 不是对象：当空的看，拒");
     // 只读那一趟

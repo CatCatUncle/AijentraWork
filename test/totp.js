@@ -110,11 +110,11 @@ console.log("\n⑧ otpauth:// 链接");
 const url = totp.otpauthURL("张三", s1);
 ok(url.startsWith("otpauth://totp/"), "协议头对");
 ok(url.includes("secret=" + s1), "带着密钥");
-ok(/issuer=OpenWorkBuddy/.test(url), "带着 issuer（手机上那一行显示的就是它）");
+ok(new URL(url).searchParams.get("issuer") === "艾景特工作", "带着 issuer（手机上那一行显示的就是它）");
 ok(/algorithm=SHA1/.test(url) && /digits=6/.test(url) && /period=30/.test(url), "三个参数都写明，不靠对方猜默认值");
 // 用户名里带冒号会把 issuer:account 这个格式劈坏，扫出来变成另一个账号名
 const tricky = totp.otpauthURL("a:b", s1);
-ok(!/\/OpenWorkBuddy:a:b\?/.test(tricky) && /%3A/.test(tricky), "用户名里的冒号被转义掉（不然 label 格式会被劈坏）");
+ok(new URL(tricky).pathname === "/" + encodeURIComponent("艾景特工作") + ":a%3Ab", "用户名里的冒号被转义掉（不然 label 格式会被劈坏）");
 
 console.log(`\n${fail === 0 ? "全部通过" : "有失败"}：${pass} 过 / ${fail} 挂`);
 process.exit(fail === 0 ? 0 : 1);

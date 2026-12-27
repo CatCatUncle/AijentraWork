@@ -41,7 +41,7 @@ const own = new Map();
 /** 本进程起的服务登记进来（server.js 绑上端口以后） @param {number} port @param {string} [what] */
 function registerOwnPort(port, what = "") {
   const p = Number(port);
-  if (p >= 1 && p <= 65535) own.set(p, what || "OpenWorkBuddy");
+  if (p >= 1 && p <= 65535) own.set(p, what || "艾景特工作");
 }
 /** 环境变量 PORT 也算：命令行版和服务端常从同一个 shell 起，端口是同一个 */
 function ownPorts() {
@@ -123,7 +123,7 @@ async function checkUrl(sec, url, { bgPorts } = {}) {
     if (ports && ports.size) bad = A.judge(dest, { ...rule, bgPorts: ports });
   }
   if (!bad) return { allowed: true, host, port, addrs };
-  if (bad.own) return { allowed: false, own: true, reason: `${hp} 是 OpenWorkBuddy 自己的服务端口，AI 工具一律不能访问`, host, port };
+  if (bad.own) return { allowed: false, own: true, reason: `${hp} 是 艾景特工作 自己的服务端口，AI 工具一律不能访问`, host, port };
   // 多人共用时这张卡只有平台属主看得见：成员照着去找是找不到的，得让他知道该找谁
   const who = security.isMultiUser() ? "请平台属主" : "";
   return { allowed: false, reason: `${hp} 是${bad.label}地址，AI 默认不能访问。要放行，${who}在 ${WHERE} 的「本机/内网放行」加一行 ${hp}`, host, port };

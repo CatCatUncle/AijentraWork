@@ -123,7 +123,7 @@ function verify(secret, token, { at = Date.now(), window = 1 } = {}) {
  * label 里那个冒号是 Google 定的格式（issuer:account），所以用户名和 issuer 里
  * 但凡自己带了冒号就会把它劈坏 —— encodeURIComponent 会把 : 编成 %3A，正好躲开。
  */
-function otpauthURL(username, secret, issuer = "OpenWorkBuddy") {
+function otpauthURL(username, secret, issuer = "艾景特工作") {
   const label = `${encodeURIComponent(issuer)}:${encodeURIComponent(username)}`;
   const q = new URLSearchParams({ secret, issuer, algorithm: "SHA1", digits: String(DIGITS), period: String(STEP_SEC) });
   return `otpauth://totp/${label}?${q}`;

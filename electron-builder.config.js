@@ -119,7 +119,7 @@ async function adhocSign(ctx) {
 module.exports = {
   afterPack,
   appId: "com.catcatuncle.openworkbuddy",
-  productName: "OpenWorkBuddy",
+  productName: "艾景特工作",
   copyright: "Copyright © 2026 CatCatUncle",
   asar: false, // 见文件头 (1)
   directories: { output: "dist", buildResources: "build" },
@@ -180,7 +180,7 @@ module.exports = {
   ],
 
   mac: {
-    fileAssociations: [{ ext: require("./src/desktop/open-files").EXTENSIONS, name: "OpenWorkBuddy Document", role: "Editor", rank: "Alternate" }],
+    fileAssociations: [{ ext: require("./src/desktop/open-files").EXTENSIONS, name: "艾景特工作 Document", role: "Editor", rank: "Alternate" }],
     category: "public.app-category.productivity",
     icon: "build/icon.icns",
     identity: null, // 见文件头 (3)
@@ -188,20 +188,20 @@ module.exports = {
       { target: "dmg", arch: ["arm64", "x64"] },
       { target: "zip", arch: ["arm64", "x64"] },
     ],
-    artifactName: "${productName}-${version}-mac-${arch}.${ext}",
+    artifactName: "AijentraWork-${version}-mac-${arch}.${ext}",
     extendInfo: {
       // 这些是 macOS 的权限说明弹窗文案。截图/录屏能力和「打开所在位置」会摸到这些
-      NSDesktopFolderUsageDescription: "OpenWorkBuddy 需要访问桌面来读写你交给它的文件",
-      NSDocumentsFolderUsageDescription: "OpenWorkBuddy 需要访问文稿来读写你交给它的文件",
-      NSDownloadsFolderUsageDescription: "OpenWorkBuddy 需要访问下载文件夹来读写你交给它的文件",
+      NSDesktopFolderUsageDescription: "艾景特工作 需要访问桌面来读写你交给它的文件",
+      NSDocumentsFolderUsageDescription: "艾景特工作 需要访问文稿来读写你交给它的文件",
+      NSDownloadsFolderUsageDescription: "艾景特工作 需要访问下载文件夹来读写你交给它的文件",
       // 任务里会用 osascript 操作别的应用（安全模块也靠 System Events 数进程）。没有这条说明，
       // macOS 要么不弹授权框直接拒，要么弹一个空白理由的框，用户不知道该不该点允许
-      NSAppleEventsUsageDescription: "OpenWorkBuddy 执行你交代的任务时，需要操作访达等其他应用",
+      NSAppleEventsUsageDescription: "艾景特工作 执行你交代的任务时，需要操作访达等其他应用",
       // 下面两条 Electron 自带英文默认值（This app needs access to …），中文用户看到的是一句没头没尾的英文。
       // 现在界面上没有用到麦克风/摄像头的地方，只有 agent 做出来的网页之类真要用时才会问；说清楚拒了也不碍事。
       // 开发壳（scripts/make-mac-app.sh）直接读这三条写进 Info.plist，改这里一处就够
-      NSMicrophoneUsageDescription: "OpenWorkBuddy 只在你用到录音功能时才用麦克风，不同意也不影响其他功能",
-      NSCameraUsageDescription: "OpenWorkBuddy 只在你用到拍照或录像功能时才用摄像头，不同意也不影响其他功能",
+      NSMicrophoneUsageDescription: "艾景特工作 只在你用到录音功能时才用麦克风，不同意也不影响其他功能",
+      NSCameraUsageDescription: "艾景特工作 只在你用到拍照或录像功能时才用摄像头，不同意也不影响其他功能",
     },
   },
   dmg: {
@@ -230,10 +230,10 @@ module.exports = {
     ],
     // 多架构 nsis 会合成一个安装包（${arch} 为空），装的时候自动选架构；
     // 名字必须和 portable 分开，不然 v0.1.0 那次两种 .exe 撞名，文档指的「安装包」其实是免安装版
-    artifactName: "${productName}-${version}-win-${arch}.${ext}",
+    artifactName: "AijentraWork-${version}-win-${arch}.${ext}",
   },
   portable: {
-    artifactName: "${productName}-${version}-win-${arch}-portable.${ext}",
+    artifactName: "AijentraWork-${version}-win-${arch}-portable.${ext}",
     // NSIS 系的目标在多架构下默认还会额外产一个「双架构合体包」：v0.1.6 的 Release 里
     // 那个 248 MB 的 OpenWorkBuddy-0.1.6-win-portable.exe 就是它（= x64 120MB + arm64 127MB 摞一起）。
     // 免安装版本来就要每次启动解压整包，合体版等于让用户白等一倍时间解压另一个架构用不上的文件，
@@ -249,7 +249,7 @@ module.exports = {
     splashImage: "build/portable-splash.bmp",
   },
   nsis: {
-    artifactName: "${productName}-${version}-win-setup.${ext}",
+    artifactName: "AijentraWork-${version}-win-setup.${ext}",
     // 向导式：先问「只给我装 / 给这台电脑所有人装」，再让选装在哪个盘哪个文件夹，装的时候有进度条，
     // 最后一页勾着「运行 OpenWorkBuddy」。以前是一键装：双击后一声不吭装进 %LOCALAPPDATA%\Programs、
     // 装完自己启动，用户既选不了位置，也看不出装没装上——报上来就是「双击了没反应」。
@@ -264,7 +264,7 @@ module.exports = {
     runAfterFinish: true,
     createDesktopShortcut: true,
     createStartMenuShortcut: true,
-    shortcutName: "OpenWorkBuddy",
+    shortcutName: "艾景特工作",
     // 卸载时不碰 ~/OpenWorkBuddy：那里面是用户的工作区和成果文件，卸个应用不该把人家的
     // PPT 一起删了。要彻底清干净得手动删那个目录，README 里写了
     deleteAppDataOnUninstall: false,

@@ -1,15 +1,15 @@
-<p align="center"><img src="build/icon.png" width="64" alt="Aijentra Work"></p>
-<h1 align="center">Aijentra Work</h1>
-<p align="center">Aijentra Work (艾景特工作, also known as 艾景特办公) was formerly <b>OpenWorkBuddy</b>. Existing installers and the <code>openworkbuddy</code> command keep the previous name. Aijentra Work is an independent project and is not affiliated with Tencent WorkBuddy.</p>
+<p align="center"><img src="build/icon.png" width="64" alt="艾景特工作"></p>
+<h1 align="center">艾景特工作</h1>
+<p align="center">艾景特工作 is not affiliated with Tencent WorkBuddy. The command-line tool remains <code>openworkbuddy</code>.</p>
 <p align="center"><b>A local-first desktop AI agent for Mac and Windows, with self-hosting for teams.</b><br>
 Turn project notes and spreadsheets into editable presentations, documents and reports.<br>
 Use a local model, a cloud API or an existing Codex or Claude Code installation. Remote services receive the task data they need.</p>
-<p align="center"><a href="#quick-start"><b>▶ Make a project update deck</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">Download</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.23.1">v0.23.1 release notes</a> · <a href="https://aijentra.com/en/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=license#licensing"><b>Get a license quote</b></a> · <a href="https://openworkbuddy.work/en/">Product guide</a> · <a href="#docs">Docs</a> · <a href="README.md">中文</a></p>
+<p align="center"><a href="#quick-start"><b>▶ Make a project update deck</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">Download</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.24.0">v0.24.0 release notes</a> · <a href="https://aijentra.com/en/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=license#licensing"><b>Get a license quote</b></a> · <a href="https://openworkbuddy.work/en/">Product guide</a> · <a href="#docs">Docs</a> · <a href="README.md">中文</a></p>
 <p align="center"><a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><img src="https://img.shields.io/github/v/release/CatCatUncle/AijentraWork?style=flat-square" alt="Published release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20NC-5b5ff7?style=flat-square" alt="PolyForm Noncommercial license"></a> <a href="https://github.com/CatCatUncle/AijentraWork/stargazers"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=flat-square&label=Star&color=5b5ff7" alt="Bookmark the project"></a></p>
 <p align="center"><a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28"></a></p>
 <p align="center"><sub>Source available · Free for personal noncommercial use · Companies may evaluate for up to 30 days before business use. <a href="COMMERCIAL-LICENSE.md">License terms</a> · <a href="https://openworkbuddy.work/en/about/#directory">Product names and downloads</a> · <a href="https://aijentra.com/ai-office/#buy-license">Request a software license quote (Chinese)</a> · <a href="https://openworkbuddy.work/assets/license-procurement.xlsx">Procurement worksheet (XLSX, Chinese)</a></sub></p>
 <p align="center"><sub><a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">Product overview (Chinese)</a> · Licensing: <a href="mailto:contact@aijentra.com">contact@aijentra.com</a> · WeChat: <code>agi_smith</code></sub></p>
-<p align="center"><img src="docs/images/demo.gif" width="720" alt="Aijentra Work workflow: submit a task, inspect execution and open delivered files"><br><sub>Workflow demonstration. Measure first success with the task below.</sub></p>
+<p align="center"><img src="docs/images/demo.gif" width="720" alt="艾景特工作 workflow: submit a task, inspect execution and open delivered files"><br><sub>Workflow demonstration. Measure first success with the task below.</sub></p>
 
 ---
 
@@ -44,7 +44,7 @@ and provide an openable file in the results panel.
 <summary><b>Upgrading from an older version or using Windows portable</b></summary>
 
 - **Before updating**, let tasks finish, quit the app and back up your data folder: `~/OpenWorkBuddy` on macOS, `%USERPROFILE%\OpenWorkBuddy` on Windows, or your custom `OPENWORKBUDDY_HOME`.
-- **Installed app**: install the new build for your platform over the existing one. Installers still use the name `OpenWorkBuddy`. Keep your data folder name unchanged.
+- **Installed app**: install the new build for your platform over the existing one. The new app is named 艾景特工作. Keep your data folder name unchanged.
 - **Windows portable**: replace the executable with `*-win-x64-portable.exe` or `*-win-arm64-portable.exe` for your system. It extracts on each launch, so give it time to open.
 - **Verify your download** against `SHA256SUMS.txt` from the same release. Files ending in `.blockmap` or `.yml` are not installers.
 
@@ -113,7 +113,7 @@ The current macOS packages use ad-hoc signing and are not Apple-notarized. Use i
 | "Make a 30-second product promo, vertical and horizontal" | a form for length, aspect and sound → voice-over, motion, compositing → `.mp4` |
 
 <p align="center">
- <img src="docs/images/how-it-works.en.svg" width="1190" alt="Ask once; Aijentra Work plans, executes and verifies, and hands back PPTX / DOCX / XLSX / HTML files">
+ <img src="docs/images/how-it-works.en.svg" width="1190" alt="Ask once; 艾景特工作 plans, executes and verifies, and hands back PPTX / DOCX / XLSX / HTML files">
 </p>
 
 > [!NOTE]
@@ -160,7 +160,7 @@ Model routing, tool calls, file acceptance, memory, permissions and local traces
 <summary><b>📣 Want to tell someone about it? Copy this</b></summary>
 
 ```text
-Aijentra Work: a source-available AI office workbench that runs on your own machine under PolyForm Noncommercial 1.0.0.
+艾景特工作: a source-available AI office workbench that runs on your own machine under PolyForm Noncommercial 1.0.0.
 Ask once; it plans, does the work, checks it, and hands you a PPT / Word / Excel / web page you can open, not a chat log.
 · Any model: DeepSeek, Qwen, Kimi, GLM, Ollama, or the Claude Code / Codex already on your machine
 · Your data stays local and it listens on 127.0.0.1 by default; or run it on a server for your team, each person binding their own WeChat or Feishu
@@ -208,7 +208,7 @@ The itinerary in the answer becomes a trip card: switch between days, every stop
 **"Every morning at seven, send me today's weather and what I should watch out for, on Feishu."**
 
 <p align="center">
- <img src="docs/images/case-schedule-feishu.jpg" width="820" alt="A scheduled Aijentra Work task pushing a morning briefing to Feishu: today's weather and UV, tomorrow's rain, plus two things worth doing today">
+ <img src="docs/images/case-schedule-feishu.jpg" width="820" alt="A scheduled 艾景特工作 task pushing a morning briefing to Feishu: today's weather and UV, tomorrow's rain, plus two things worth doing today">
 </p>
 
 Scheduled tasks run while the application is running. Automation → Run history shows execution and notification delivery separately. Feishu notifications require bot credentials and an explicit recipient ID in Assistant settings; see [IM and scheduled tasks](docs/IM与定时任务.md).
@@ -224,7 +224,7 @@ Edit character and location descriptions and choose an image model directly on t
 Ark portrait errors stay on the card. Use approved asset IDs for reference generation; video frame uploads preserve original bytes. [Portrait assets and generation modes](docs/无限画布使用.md#火山视频提示输入图片可能包含真人).
 
 <p align="center">
- <img src="docs/images/canvas-start.png" width="960" alt="Aijentra Work canvas example: start an image or video, import assets and open Agent when needed">
+ <img src="docs/images/canvas-start.png" width="960" alt="艾景特工作 canvas example: start an image or video, import assets and open Agent when needed">
 </p>
 
 <details>
@@ -254,7 +254,16 @@ Multi-tenant, with seats, quotas and one-click offboarding. **Register the admin
 
 ## Models: DeepSeek, Qwen, Kimi, Ollama, Claude Code, Codex
 
-**Settings → Models**: pick a preset (OpenAI / Anthropic / OpenRouter / DeepSeek / Qwen / Zhipu / Kimi / Volcengine Ark / Ollama), paste the key, save — it applies immediately. Image, voice, transcription and video models have their own table, tried in order when several are set; retired models warn ahead of shutdown. Reference → [配置模型](docs/配置模型.md) (Chinese)
+**Settings → Models**: pick a preset (OpenAI / Anthropic / OpenRouter / DeepSeek / Qwen / Zhipu / Kimi / Volcengine Ark / Ollama), paste the key, save — it applies immediately. Image, voice, transcription and video models can be configured separately; retired models warn ahead of shutdown. Reference → [配置模型](docs/配置模型.md) (Chinese)
+
+**Chat and speech use separate settings.**
+
+| Task | Where to choose | What changes |
+| --- | --- | --- |
+| Switch the chat model | With the built-in engine, click **Chat** at the bottom right of the composer. | The change starts next turn and stays with this conversation. |
+| Pick a text-to-speech model for narration | Open **Settings → Models → My default speech model**. Compare providers, models and preset voices. | Saves automatically for your account across new and existing chats. Microphone transcription and other members are unaffected. |
+
+Select **Use default** to reset either choice. If a speech model is missing, ask your admin to configure it and share its provider. There is no need to switch the team default.
 
 Assistant mode can also select local Codex, Claude Code, or a configured API model. It follows your current engine by default; changing its selection does not change scheduled task settings.
 
@@ -293,7 +302,7 @@ One-shot and pipe mode **never** ask you questions, so scripts and cron don't ha
 ## How it's put together
 
 <p align="center">
- <img src="docs/images/architecture.en.svg" width="1120" alt="Aijentra Work architecture: desktop, CLI and IM clients enter through their hosts into the Agent Runtime, which coordinates models, safety, tools, project context, deliverables and traces">
+ <img src="docs/images/architecture.en.svg" width="1120" alt="艾景特工作 architecture: desktop, CLI and IM clients enter through their hosts into the Agent Runtime, which coordinates models, safety, tools, project context, deliverables and traces">
 </p>
 
 Entry points are `server.js`, `cli.js` and `src/im/`; the Agent is in `src/agent/agent.js`, with tools in `src/agent/tools.js` and `src/tools/`. Sessions, config and usage are stored locally under `data/`; task files go to the project workspace. See [code architecture](docs/代码架构.md) for layers and [implementation details](docs/实现细节.md) for a task walkthrough (both Chinese).
@@ -302,6 +311,7 @@ The built-in Agent alternates model decisions and tool execution, with concurren
 
 ## What's new
 
+- **Dec 27** v0.24.0: Switch chat models in the composer. Choose your own speech model in Settings → Models → My default speech model, without changing the team default.
 - **Dec 21** v0.23.1: GitHub `SKILL.md` links now install the folder with its scripts and templates. Desktop installs use the system proxy and try ZIP if Git fails. Reinstall incomplete skills after backing up local edits.
 - **Dec 13** v0.23.0: Filter history by pinned tasks or generated files, open results with the keyboard and list session IDs in the CLI. Long replies and background conversations need less repeated rendering.
 - **Dec 6** v0.22.0: Branch conversations, delete individual replies, connect multiple messaging accounts, and search history more smoothly with Chinese input.
@@ -368,7 +378,7 @@ Looking for a **source-available alternative to Claude Cowork, Codex, Doubao or 
 | Qwen | [Qwen office alternative — runs Qwen via DashScope or Ollama](https://catcatuncle.github.io/AijentraWork/alternatives/qwen/) |
 | DeepSeek | [DeepSeek agent harness — paste a key and it works](https://catcatuncle.github.io/AijentraWork/alternatives/deepseek-agent/) |
 
-Aijentra Work is an independent project under PolyForm Noncommercial 1.0.0, not affiliated with any of these companies. Commercial use requires a separate license.
+艾景特工作 is an independent project under PolyForm Noncommercial 1.0.0, not affiliated with any of these companies. Commercial use requires a separate license.
 
 ## Docs
 
@@ -392,7 +402,7 @@ Online guides: [Desktop user guide](https://catcatuncle.github.io/AijentraWork/g
 
 ## Also by the same author
 
-- **[toolward](https://github.com/CatCatUncle/toolward)** — a static safety check for agent skills and MCP connectors: 37 rules in six families, zero runtime dependencies, Node 20.10+. Run `npm i -g toolward` and Aijentra Work picks it up as a second ruler automatically; skip it and nothing changes. Like this project it is PolyForm Noncommercial.
+- **[toolward](https://github.com/CatCatUncle/toolward)** — a static safety check for agent skills and MCP connectors: 37 rules in six families, zero runtime dependencies, Node 20.10+. Run `npm i -g toolward` and 艾景特工作 picks it up as a second ruler automatically; skip it and nothing changes. Like this project it is PolyForm Noncommercial.
 
 ## Commercial license · Enterprise services
 
@@ -400,7 +410,7 @@ Licensing: [contact@aijentra.com](mailto:contact@aijentra.com) · WeChat: `agi_s
 
 Building a product for clients? Use the [client delivery checklist (Chinese)](docs/commercial-delivery.md) to distinguish document delivery from distributing software or hosting a service. Specify who receives the build, whether source code is included and how additional deployments will be priced.
 
-> **Evaluating Aijentra Work for your team?** Companies may test it for up to 30 days without using it for real business. Production use, including internal work, requires a commercial license. Personal noncommercial use and eligible educational and nonprofit uses are free.
+> **Evaluating 艾景特工作 for your team?** Companies may test it for up to 30 days without using it for real business. Production use, including internal work, requires a commercial license. Personal noncommercial use and eligible educational and nonprofit uses are free.
 >
 > [Compare licensing scenarios](https://aijentra.com/en/ai-office/#licensing) · [Deployment](docs/部署.md) · [Terms](COMMERCIAL-LICENSE.md)
 
@@ -470,7 +480,7 @@ Thanks to everyone who has changed something here. Want to join them: [CONTRIBUT
 
 <p align="center">
 <a href="https://github.com/CatCatUncle/AijentraWork/graphs/contributors">
- <img src="https://contrib.rocks/image?repo=CatCatUncle/AijentraWork" alt="Aijentra Work contributors">
+ <img src="https://contrib.rocks/image?repo=CatCatUncle/AijentraWork" alt="艾景特工作 contributors">
 </a>
 </p>
 

@@ -3017,10 +3017,10 @@ function modePrompt(mode) {
     // 你自己那套技能目录（~/.claude/skills、~/.codex/skills）本软件不读：装到那儿，用户在技能页和 / 里都找不到
     const canInstall = bridged && bridged.lent.includes("install_skill");
     const install = canInstall
-      ? "用户让你装一个技能（给了 GitHub 链接）时，用 mcp__openworkbuddy__install_skill 装进 OpenWorkBuddy 的技能库，" +
-        "别照上游 README 往 ~/.claude/skills、~/.codex 里放，也别 clone 到工作目录——那些地方 OpenWorkBuddy 不读，用户在界面上找不到。\n"
+      ? "用户让你装一个技能（给了 GitHub 链接）时，用 mcp__openworkbuddy__install_skill 装进 艾景特工作 的技能库，" +
+        "别照上游 README 往 ~/.claude/skills、~/.codex 里放，也别 clone 到工作目录——那些地方 艾景特工作 不读，用户在界面上找不到。\n"
       : "";
-    return `\n## 你会的技能（${list.length} 个，用户装在 OpenWorkBuddy 里的）\n` +
+    return `\n## 你会的技能（${list.length} 个，用户装在 艾景特工作 里的）\n` +
       "任务对得上其中某个技能时，先用你自己的读文件工具读它的正文（每条箭头后面就是正文文件），再照着做——技能里是用户认可的做法，别凭自己的习惯重来。" +
       "正文里提到的脚本、模板，相对的是正文所在的那个目录。\n" +
       install + candidates.map(one).join("\n") + lookup;
@@ -3048,7 +3048,7 @@ function modePrompt(mode) {
       : mode === "plan" ? "本次只做调研和规划，输出可执行的步骤清单，不要真的动手改东西。"
       : "确实是活的时候：用户要的是干完，不是确认。直接动手，最后交付具体成果。";
     const parts = [
-      `你在为 OpenWorkBuddy 干活。${who}`,
+      `你在为 艾景特工作 干活。${who}`,
       // 这一条必须排在工作目录和汇报格式前面。原来第一句是「你正在执行一个办公任务」，
       // 最后一句又硬性要求「写清楚产出了哪些文件」——于是用户打一句「你是？」，模型
       // 老老实实建了工作目录、写了两个 md、按「做了什么/产出的文件/还差什么」汇报。
@@ -3086,7 +3086,7 @@ function modePrompt(mode) {
     parts.push(extra.skillPrompt);
     // 读文件范围：工作区里别的对话的产出、资料库都可以读；写只写本次工作目录
     let root = ""; try { root = getWorkspaceDir(); } catch {}
-    if (root && root !== cwd) parts.push(`除了本次工作目录，${root} 下是用户在 OpenWorkBuddy 里所有对话的产出和资料，需要引用时可以读；但新文件只写在本次工作目录里。`);
+    if (root && root !== cwd) parts.push(`除了本次工作目录，${root} 下是用户在 艾景特工作 里所有对话的产出和资料，需要引用时可以读；但新文件只写在本次工作目录里。`);
     return parts.filter(Boolean).join("\n");
   }
 
@@ -3133,7 +3133,7 @@ function modePrompt(mode) {
     const shim = bridged.shimBin || "";
     // 两条路：MCP 工具是主路（两个 CLI 都由它们自己拉起服务器，不在命令沙箱里），命令行是后备。
     const mcpBlock = [
-      "OpenWorkBuddy 已经把它自己的工具挂给你了，名字都以 mcp__openworkbuddy__ 开头：",
+      "艾景特工作 已经把它自己的工具挂给你了，名字都以 mcp__openworkbuddy__ 开头：",
       ...bridged.lent.map((n) => `  · mcp__openworkbuddy__${n}${DESC[n] ? "  " + DESC[n] : ""}`),
     ].join("\n");
     const example = has("generate_image")
@@ -3150,7 +3150,7 @@ function modePrompt(mode) {
       // codex 的命令沙箱只写工作区、默认不联网，owb 脚本跑在里面：要记账、要写数据目录、要起 Chrome 的，
       // owb 开跑前就退出（tool-bridge.js 的 sandboxBlock）。点名是哪几样，省得它先撞一次再回头
       bridged.shimSandboxed &&
-        `${shim} 跑在你的命令沙箱里：写不了 OpenWorkBuddy 的数据目录，沙箱没开网时也联不了网。` +
+        `${shim} 跑在你的命令沙箱里：写不了 艾景特工作 的数据目录，沙箱没开网时也联不了网。` +
         ((bridged.shimBlocked || []).length
           ? `${bridged.shimBlocked.join("、")} 在沙箱里从这条路调会直接退出、不执行，这几样只用上面的 mcp__openworkbuddy__ 工具。`
           : "要存东西、要联网的工具用上面的 mcp__openworkbuddy__ 工具。"),
@@ -3171,7 +3171,7 @@ function modePrompt(mode) {
       (has("check_page") || shot.length) &&
         "不要自己在命令行里起 Chrome / Playwright / Puppeteer 无头浏览器、也不要自己开调试端口连 CDP——沙箱里浏览器起不来（macOS 上报 Abort trap: 6），" +
         "起得来的环境里它跑完也没人收，会一直挂在后台吃 CPU。" +
-        (has("check_page") ? "网页交付前用 check_page 做一遍静态体检；真实渲染效果，用户在 OpenWorkBuddy 的文件面板里一点就能预览。" : "") +
+        (has("check_page") ? "网页交付前用 check_page 做一遍静态体检；真实渲染效果，用户在 艾景特工作 的文件面板里一点就能预览。" : "") +
         (shot.length ? `截图、取渲染后的正文用 ${shot.join(" / ")}，它们在你的沙箱外跑，用完即走。` : ""),
       "工具挑最轻、最对口的那个，拿到结果就停：别为同一个问题反复截图、反复体检，也别拿到了再换个工具重拿一遍。",
       "调用失败了就把失败原因如实写进交付（比如「图像模型未配置」），那是用户能动手解决的信息；不要假装图已经有了。",

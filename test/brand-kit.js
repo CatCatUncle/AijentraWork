@@ -481,7 +481,7 @@ const OWB = {
     ok(/✗无出处 拍一张小票就记好一笔/.test(det) && /✓有出处 GitHub 1\.2k star/.test(det), "  └ ★每条卖点有没有出处一眼看清★", det.slice(0, 600));
     ok(/复制素材：logo\.png → brand\/logo\.png/.test(det), "  └ 要复制哪些素材");
     ok(/"slug": "qingtian"/.test(det), "  └ 后面跟着 diff（批的是具体内容）");
-    ok(/人在 OpenWorkBuddy 里点「允许」/.test(r.content), "  └ 被拒时说清：只有人点头才存得下", r.content);
+    ok(/人在 艾景特工作 里点「允许」/.test(r.content), "  └ 被拒时说清：只有人点头才存得下", r.content);
 
     fresh(); answer = () => "allow";
     r = await run("brand_kit_save", input, { permission_mode: "full" });

@@ -474,13 +474,13 @@ const mode = (p) => fs.statSync(p).mode & 0o777;
       const n1 = calls.length;
       const mr = await m.send(callMsg("library_list"));
       await m.close();
-      ok(mr && mr.result && mr.result.isError === true && /library_list 这次没有执行：交不回 OpenWorkBuddy 主进程/.test(textOf(mr)) && /如实告诉用户/.test(textOf(mr)),
+      ok(mr && mr.result && mr.result.isError === true && /library_list 这次没有执行：交不回 艾景特工作 主进程/.test(textOf(mr)) && /如实告诉用户/.test(textOf(mr)),
         "★交不回去：MCP 回 isError，明说这一步没做成★", textOf(mr));
       ok(!/资料库|\.md|目录是空的/.test(textOf(mr)) && calls.length === n1, "不退回桥自己跑（设置是好的也不跑：绕开审批和记账）", textOf(mr));
       if (SH) {
         const s = srvOf(H3);
         const cli = await runCmd(s.command, [...s.args, "call", "library_list", "{}"], { ...s.env, [relay.ENV]: missing });
-        ok(cli.code === 2 && /library_list 没有执行：交不回 OpenWorkBuddy 主进程/.test(cli.out) && /mcp__openworkbuddy__library_list/.test(cli.out),
+        ok(cli.code === 2 && /library_list 没有执行：交不回 艾景特工作 主进程/.test(cli.out) && /mcp__openworkbuddy__library_list/.test(cli.out),
           "★命令行那条路交不回去：退出码 2，话写在 stdout（模型看得见），指一条还走得通的路★", cli);
         const okCli = await runCmd(s.command, [...s.args, "library_list", "{}"], { ...s.env, [relay.ENV]: r.ticketFile });
         ok(okCli.code === 0 && okCli.out.trim() === "跑了 library_list", "命令行那条路交回去：结果照样打出来、退出码 0", okCli);

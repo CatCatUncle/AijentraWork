@@ -102,10 +102,15 @@ const base = { spawn: fakeSpawn, ffmpeg: "/fake/ffmpeg", tmpRoot: TMP, platform:
     ok(r === null && ms >= 750 && ms < 2500 && !alive(pid), `timeoutMs=800：${ms}ms 回 null，进程没了`, { ms, alive: alive(pid) });
     ok(log("hang-a.mp4").length === 1, "超时以后不再退回第 0 帧重跑（时间已经用完了）", log("hang-a.mp4").length);
     const ac = new AbortController();
-    setTimeout(() => ac.abort(), 200);
+    // 忙碌的 CI 上 Node 冷启动可能超过 200ms。先等假 ffmpeg 真正进入挂起场景，
+    // 再计取消延时，否则还没写 PID 就被终止，测试无从确认杀掉的是哪个进程。
+    const pending = VF.videoFrame(fx("hang-b.mp4"), { ...base, timeoutMs: 20000, signal: ac.signal });
+    let pid2 = 0;
+    for (let i = 0; i < 150 && !pid2; i++) { await sleep(20); pid2 = (log("hang-b.mp4")[0] || {}).pid || 0; }
+    ok(pid2 && alive(pid2), "取消前假 ffmpeg 已启动且存活", pid2);
     const t1 = Date.now();
-    const r2 = await VF.videoFrame(fx("hang-b.mp4"), { ...base, timeoutMs: 20000, signal: ac.signal });
-    const pid2 = (log("hang-b.mp4")[0] || {}).pid;
+    setTimeout(() => ac.abort(), 200);
+    const r2 = await pending;
     await sleep(100);
     ok(r2 === null && Date.now() - t1 < 2000 && pid2 && !alive(pid2), `超时给 20 秒、200ms 叫停：${Date.now() - t1}ms 回来，进程没了`, pid2);
     ok(names(TMP).length === 0, "  └ 临时目录删了", names(TMP));

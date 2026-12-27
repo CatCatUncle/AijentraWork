@@ -19,7 +19,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const EXE = "OpenWorkBuddy.exe";
+const EXE = "艾景特工作.exe";
 const MIN_AGE_MS = 30 * 60 * 1000;
 
 function exeInUse(exe) {

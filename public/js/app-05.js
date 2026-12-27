@@ -1041,7 +1041,7 @@ function renderMediaPane(box, s) {
     box.innerHTML = `
       <div class="card-item">
         <div class="t">${ic("image")}看图 / 画图 / 视频 / 配音用的模型</div>
-        <div class="d">归平台管理员配置，你在对话里直接用即可。</div>
+        <div class="d">渠道归平台管理员配置，你可以从共享的模型中选择自己的默认语音。</div>
         <div class="d" style="margin-top:6px">${MEDIA_CAPS.map((c) => {
           const n = s.media_models.filter((m) => m.cap === c.cap).length;
           return `${esc(c.title)}：${n ? n + " 个模型可用" : "还没配"}`;
@@ -1619,6 +1619,59 @@ function renderModelsPane(pane, s) {
   paintModels(pane, s);
 }
 
+// 与媒体表的「主用」分开：选择只写本人的偏好，不触碰任何渠道配置。
+function personalSpeechCard(s) {
+  const rows = s.speech_choices || [];
+  const current = s.preferred_tts_model || "";
+  const missing = current && !rows.some(m => m.id === current);
+  const fallback = rows.find(m => m.default) || rows[0];
+  const hint = rows.length ? "只影响你在对话里生成的配音，下一轮生效。"
+    : s.platform_owner ? "请先在下方「按能力配置 → 配音」中添加语音合成模型。" : "暂无可用的语音模型，请联系管理员配置或共享。";
+  return `<div class="card-item" style="margin-top:14px">
+    <label for="my-speech" class="t">${ic("mic")}我的默认语音</label>
+    <span class="ok-msg" id="my-speech-status" role="status"></span>
+    <div class="d" id="my-speech-info">${hint}</div>
+    <select id="my-speech" aria-describedby="my-speech-info" ${!rows.length && !current ? "disabled" : ""}>
+      <option value="">跟随默认${fallback ? " · " + esc(fallback.name) : ""}</option>
+      ${missing ? `<option value="${esc(current)}" disabled selected>原语音模型已不可用，请重新选择。</option>` : ""}
+      ${rows.map(m => `<option translate="no" value="${esc(m.id)}" ${m.id === current ? "selected" : ""}>${esc([m.name, m.channel, m.model !== m.name && m.model, m.voice].filter(Boolean).join(" · "))}</option>`).join("")}
+    </select>
+  </div>`;
+}
+
+function bindPersonalSpeech(pane, s) {
+  const select = pane.querySelector("#my-speech");
+  const status = pane.querySelector("#my-speech-status");
+  select.onchange = async () => {
+    const id = select.value;
+    select.disabled = true;
+    status.textContent = "";
+    try {
+      const r = await fetch("/api/my-speech", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tts_model: id }) });
+      const result = await r.json();
+      if (!r.ok || !result.ok) throw new Error(result.error || "模型选择未保存");
+      s.preferred_tts_model = id;
+      if (settingsCache) settingsCache.preferred_tts_model = id;
+      select.querySelector("option:disabled")?.remove();
+      status.classList.remove("bad");
+      status.textContent = "✓ 已保存并生效";
+      const rows = s.speech_choices || [];
+      const row = rows.find(m => m.id === id) || rows.find(m => m.default) || rows[0];
+      const tile = pane.querySelector('[data-goto="tts"]');
+      if (tile && row) {
+        tile.querySelector("b").textContent = row.name;
+        tile.querySelector("small").textContent = row.model;
+      }
+    } catch (e) {
+      select.value = s.preferred_tts_model || "";
+      status.classList.add("bad");
+      status.textContent = e.message || "模型选择未保存";
+    } finally {
+      select.disabled = !(s.speech_choices || []).length && !s.preferred_tts_model;
+    }
+  };
+}
+
 function paintModels(pane, s) {
   // 整屏重画会清空密码框，临时测试的结果也应和草稿一起消失。
   for (const [id, test] of chanTest) if (test.draft) chanTest.delete(id);
@@ -1666,9 +1719,10 @@ function paintModels(pane, s) {
     active ? active.name : s.active_model || "", active ? active.model : "全局默认",
     s.models.length, chatChans.size, "未设置")]
     .concat(MEDIA_CAPS.map((c) => {
-      const mine = s.media_models.filter((m) => m.cap === c.cap);
-      const def = mine.find((m) => m.default) || mine[0];
-      const chans = new Set(mine.map((m) => m.provider)).size;
+      const mine = c.cap === "tts" && s.speech_choices ? s.speech_choices : s.media_models.filter((m) => m.cap === c.cap);
+      const selected = c.cap === "tts" && s.preferred_tts_model;
+      const def = selected ? mine.find(m => m.id === selected) : mine.find((m) => m.default) || mine[0];
+      const chans = new Set(mine.map((m) => m.provider || m.channel)).size;
       // 看图这一路跟别的反过来：主模型自己会看图就直接用主模型，这儿挂的是**后备**，
       // 只在主模型看不了图时才顶上（tools.js 的 pickEye）。格子里必须照实说是谁在看——
       // 不说的话，在这儿挂了个模型的人会以为图都归它，而它其实一次请求都没接到过
@@ -1679,7 +1733,7 @@ function paintModels(pane, s) {
       // 看图是唯一一路「不配也能用」的：没配就拿当前对话模型去看。这跟「没配就用不了」
       // 是两件事，格子里必须分开说，不然纯文本主模型的人会以为看图已经能用了
       return capTile(c.cap, c.icon, c.title, c.tool, def ? def.name : "", def ? def.model : "",
-        mine.length, chans, c.cap === "vision" ? "跟随对话模型" : "未设置");
+        mine.length, chans, selected ? "不可用" : c.cap === "vision" ? "跟随对话模型" : "未设置");
     }));
 
   // 主模型自称不会调工具 = 这台机器跑不了任务。这种配置错误以前要等第一个任务炸了才知道
@@ -1702,8 +1756,9 @@ function paintModels(pane, s) {
     ${(s.model_retire || []).map((m) => `<div class="model-route-warn">${ic("triangle-alert")}<span>${esc(m.note)}</span></div>`).join("")}
     <div class="model-route-note">${po
       ? "先在「渠道与 Key」填好 Key，再到「按能力配置」挂模型。一个 Key 六路共用。"
-      : "服务器当前的模型路由。对话模型可在输入框临时切换，其余由平台管理员维护。"}</div>
+      : "对话模型可在输入框临时切换，配音模型在下方「我的默认语音」里选择。"}</div>
 
+    ${personalSpeechCard(s)}
     ${!po && s.member_byok ? `<div id="my-models"></div>` : ""}
     ${po && !s.solo ? `<div class="card-item" style="margin-top:14px">
       <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
@@ -1769,6 +1824,7 @@ function paintModels(pane, s) {
     <span class="ok-msg" id="models-msg"></span>`;
   renderMediaPane(pane.querySelector("#media-pane"), s);
   bindModels(pane, s, po);
+  bindPersonalSpeech(pane, s);
   bindMemberModels(pane, s);
   pane.querySelectorAll("[data-add-media-cap]").forEach((b) => (b.onclick = () =>
     startMediaModelAdd(pane, s, b.dataset.addMediaCap, b.dataset.chan)));
@@ -2119,7 +2175,7 @@ function chanCard(p, s, po, kindLabel, dupeTag) {
         </div>
         ${chanTestNote(p)}
         ${s.solo ? "" : `<label class="ch-note" style="display:flex;align-items:center;gap:6px;cursor:pointer">
-          <input type="checkbox" class="ch-share-cb" data-chan="${esc(p.id)}" style="margin:0" ${p.share_members !== false ? "checked" : ""}>成员能用这个渠道的对话模型</label>`}`}
+          <input type="checkbox" class="ch-share-cb" data-chan="${esc(p.id)}" style="margin:0" ${p.share_members !== false ? "checked" : ""}>成员能用这个渠道的对话和语音模型</label>`}`}
         ${mine.length ? mine.map((m) => modelRow(m, s, po)).join("")
           : `<div class="ch-note">这个渠道下面还没有对话模型。${po ? "加一个，它就会出现在输入框右下角那个选择器里。" : ""}</div>`}
         ${po && mediaKinds.length ? `<div class="ch-media-add"><span>同一渠道添加媒体模型</span>${mediaKinds.map((c) => {
@@ -2242,6 +2298,12 @@ function bindModels(pane, s, po) {
   // 不这么做的话，那六格就只是六个只能看的标签——而人看完第一反应就是想改它
   pane.querySelectorAll("[data-goto]").forEach((b) => (b.onclick = () => {
     const cap = b.dataset.goto;
+    if (cap === "tts" && !po) {
+      const select = pane.querySelector("#my-speech");
+      select.scrollIntoView({ block: "center", behavior: "smooth" });
+      select.focus({ preventScroll: true });
+      return;
+    }
     openCaps.add(cap);
     paintModels(pane, s);
     const card = cap === "chat"
@@ -3938,7 +4000,7 @@ async function testEngineConnect(card, id) {
 }
 
 function renderPersonaPane(pane, s) {
-  const a = { name: "OpenWorkBuddy", avatar: ASSISTANT_MARK, ...(s.assistant || {}) };
+  const a = { name: "艾景特工作", avatar: ASSISTANT_MARK, ...(s.assistant || {}) };
   // 全局那份助理名字、个性化偏好整台服务器共用，归平台管理员。成员进来是「我的助理」：
   // 名字、头像、偏好只改他自己的（/api/my-assistant）。桌面宠物跑在他自己电脑上，纯个人。
   const po = !!s.platform_owner;
@@ -3948,7 +4010,7 @@ function renderPersonaPane(pane, s) {
       <div class="t">助理的名字和头像</div>
       <div class="d" style="margin-bottom:10px">名字会同步到界面标题、侧栏和系统提示词。</div>
       ${avatarEditorHtml("as", a.avatar, a.name)}
-      <input id="as-name" maxlength="24" placeholder="OpenWorkBuddy" value="${esc(a.name)}" style="margin-top:10px">
+      <input id="as-name" maxlength="24" placeholder="艾景特工作" value="${esc(a.name)}" style="margin-top:10px">
       <div style="margin-top:8px"><button class="btn-brand" id="as-save">保存身份</button><span class="ok-msg" id="as-msg"></span></div>
     </div>
     <div class="card-item">
@@ -3960,7 +4022,7 @@ function renderPersonaPane(pane, s) {
     ${!po ? "" : `<button class="btn-brand" id="ps-save">保存</button><span class="ok-msg" id="ps-msg"></span>`}`;
   bindPetCard(pane, s.pet || {});
   if (!po) return paintMyAssistant(pane.querySelector("#my-assistant")); // 全局那两张卡没画，下面的 querySelector 会拿到 null
-  const ed = bindAvatarEditor(pane, "as", a.avatar, () => pane.querySelector("#as-name").value.trim() || "OpenWorkBuddy", ASSISTANT_MARK);
+  const ed = bindAvatarEditor(pane, "as", a.avatar, () => pane.querySelector("#as-name").value.trim() || "艾景特工作", ASSISTANT_MARK);
   pane.querySelector("#as-save").onclick = async () => {
     const msg = pane.querySelector("#as-msg");
     const ok = await saveSettings({ assistant: { name: pane.querySelector("#as-name").value, avatar: ed.value() } }, msg);
@@ -3978,7 +4040,7 @@ async function paintMyAssistant(box) {
   if (!box) return;
   const d = await fetch("/api/my-assistant").then((r) => r.json()).catch(() => ({}));
   if (!d.applies) { box.innerHTML = ""; return; }
-  const def = d.default_name || "OpenWorkBuddy";
+  const def = d.default_name || "艾景特工作";
   box.innerHTML = `
     <div class="card-item">
       <div class="t">我的助理</div>

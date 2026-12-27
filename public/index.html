@@ -7,9 +7,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="OpenWorkBuddy">
+<meta name="generator" content="艾景特工作">
 <meta name="copyright" content="Copyright (c) 2026 开发者猫叔 (DeveloperCatUncle) · PolyForm Noncommercial 1.0.0 · 商业使用需授权">
-<title>OpenWorkBuddy</title>
+<title>艾景特工作</title>
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/css/ui.css">
 <link rel="stylesheet" href="/css/tripcard.css">
@@ -929,6 +929,22 @@
   .mcp-docs-link { display: inline-flex; align-items: center; height: 20px; font-size: 11px; }
   .mcp-docs-link .i { width: 12px; height: 12px; vertical-align: -.16em; margin-left: 2px; }
   .card-toolbar .grow { flex: 1; }
+  .card-toolbar { container-type: inline-size; }
+  #model-picker { min-width: 0; max-width: 48%; }
+  #model-btn { max-width: 100%; white-space: nowrap; overflow: hidden; }
+  #model-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .model-kind { color: var(--owb-text-3); font-size: 12px; }
+  #model-btn .i { flex: none; }
+  .card-toolbar #model-menu { overflow-y: auto; max-height: min(42vh, 360px); overscroll-behavior: contain; }
+  .model-hint { color: var(--owb-text-3); font-size: 12px; padding: 5px 12px 8px; }
+  @container (max-width: 480px) {
+    #model-btn .i:first-child, #thinking-label { display: none; }
+    #model-btn, #thinking-btn { padding: 0 4px; gap: 3px; }
+    #thinking-btn { font-size: 12px; }
+  }
+  @container (max-width: 340px) {
+    #model-label { display: none; }
+  }
   .picker { position: relative; }
   .picker-btn { display: flex; align-items: center; gap: 5px; border: none; background: transparent; border-radius: var(--radius-md); padding: 6px 10px; font-size: 14px; color: var(--owb-text-2); cursor: pointer; }
   .picker-btn:hover { background: var(--owb-bg-hover); }
@@ -3285,7 +3301,7 @@
          把底下整列往下顶（英文那版更长）。「开源版」这三个字挪到了关于页——它是个身份说明，
          不是每天都要看一眼的东西；留在这儿的是真正该天天看见的那句。
          注意 .name 得是独立元素：applyAssistantIdentity() 会整个改写它的 textContent。 -->
-    <div class="bd"><div class="name">OpenWorkBuddy</div><div class="tag">一句话让 AI 替你上班</div></div>
+    <div class="bd"><div class="name">艾景特工作</div><div class="tag">一句话让 AI 替你上班</div></div>
   </div>
   <button id="new-task"><svg class="i" aria-hidden="true"><use href="#i-plus"></use></svg> 新建任务</button>
   <div class="lane-tabs" id="lane-tabs" role="tablist" aria-label="工作线"></div>
@@ -3361,7 +3377,7 @@
           <input type="file" id="file-input" multiple style="display:none">
           <div class="grow"></div>
           <div class="picker" id="model-picker">
-            <button class="picker-btn" id="model-btn"><svg class="i" aria-hidden="true"><use href="#i-sparkles"></use></svg> <span id="model-label">模型</span> <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+            <button class="picker-btn" id="model-btn"><svg class="i" aria-hidden="true"><use href="#i-sparkles"></use></svg> <span class="model-kind">对话</span><span id="model-label" translate="no">模型</span> <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
             <div class="picker-menu" id="model-menu"></div>
           </div>
           <div class="picker" id="thinking-picker">

@@ -45,7 +45,7 @@ const SHELL_TEXT = {
     copy: "复制", cut: "剪切", paste: "粘贴", selectAll: "全选",
     copyLink: "复制链接", openInBrowser: "在浏览器里打开",
     unknownError: "未知错误",
-    failTitle: "OpenWorkBuddy 没能启动",
+    failTitle: "艾景特工作 没能启动",
     bootLogLabel: "启动日志：",
     bootLogNone: "（日志文件写不出来）",
     logUnwritable: "写不出来",
@@ -54,8 +54,8 @@ const SHELL_TEXT = {
     gpuTip1: "还可以试：窗口一直不出现、或者整片黑，多半是显卡驱动画不出来——加一行 ",
     gpuTip2: "，写进 ", gpuTip3: " 的 ", gpuTip4: " 里，再打开。",
     versionLabel: "版本", openIssue: "提 issue",
-    stuckTitle: "OpenWorkBuddy 已经在运行了，但窗口没出来",
-    stuckBody: "后台还留着一个卡住的 OpenWorkBuddy 进程，它占着单实例锁，所以新的一次启动被挡住了。\n\n先到任务管理器（macOS 活动监视器）里结束 OpenWorkBuddy 进程，再重新打开。",
+    stuckTitle: "艾景特工作 已经在运行了，但窗口没出来",
+    stuckBody: "后台还留着一个卡住的 艾景特工作 进程，它占着单实例锁，所以新的一次启动被挡住了。\n\n先到任务管理器（macOS 活动监视器）里结束 艾景特工作 进程，再重新打开。",
     hintMissingFiles: "安装包里少了文件。到 GitHub Releases 重新下载最新版本覆盖安装即可；如果最新版仍然这样，请把下面这行贴到 issue 里。",
     hintDataDir: "放数据的文件夹建不起来（默认在用户目录下的 OpenWorkBuddy）。常见原因是公司电脑把用户目录重定向到了连不上的网络盘，或者磁盘满了。设一个环境变量 OPENWORKBUDDY_HOME 指向本机一个能写的文件夹（比如 D:\\OpenWorkBuddy）再打开。",
     hintPortDenied: (port) => `没权限使用端口 ${port}。Windows 上多半是 Hyper-V / WSL 预留了这段端口（命令行跑 netsh interface ipv4 show excludedportrange protocol=tcp 能看到保留段），把用户目录下 OpenWorkBuddy/config.json 里的 server.port 换成一个没被预留的（比如 3810）再打开。`,
@@ -70,7 +70,7 @@ const SHELL_TEXT = {
     reasonLabel: "原因代码：",
     reloadBtn: "重新加载", waitBtn: "再等等", laterBtn: "先不管",
     // 托盘和退出确认（createTray / requestQuit）
-    trayTip: "OpenWorkBuddy 桌面版",
+    trayTip: "艾景特工作 桌面版",
     trayShow: "显示窗口", trayNewTask: "新建任务", trayQuit: "退出",
     quitBusy: (n) => `还有 ${n} 个任务在跑，退出会中断它们`,
     quitBtn: "中断并退出", stayBtn: "先不退",
@@ -80,7 +80,7 @@ const SHELL_TEXT = {
     copy: "Copy", cut: "Cut", paste: "Paste", selectAll: "Select all",
     copyLink: "Copy link", openInBrowser: "Open in browser",
     unknownError: "Unknown error",
-    failTitle: "OpenWorkBuddy failed to start",
+    failTitle: "艾景特工作 failed to start",
     bootLogLabel: "Startup log: ",
     bootLogNone: "(the log file could not be written)",
     logUnwritable: "could not be written",
@@ -89,8 +89,8 @@ const SHELL_TEXT = {
     gpuTip1: "One more thing to try: if the window never appears, or is all black, the graphics driver probably cannot draw it — add ",
     gpuTip2: " to ", gpuTip3: " under ", gpuTip4: ", and open it again.",
     versionLabel: "Version", openIssue: "open an issue",
-    stuckTitle: "OpenWorkBuddy is already running, but its window never appeared",
-    stuckBody: "A stuck OpenWorkBuddy process is still in the background holding the single-instance lock, so this new launch was blocked.\n\nEnd the OpenWorkBuddy process in Task Manager (Activity Monitor on macOS), then open it again.",
+    stuckTitle: "艾景特工作 is already running, but its window never appeared",
+    stuckBody: "A stuck 艾景特工作 process is still in the background holding the single-instance lock, so this new launch was blocked.\n\nEnd the 艾景特工作 process in Task Manager (Activity Monitor on macOS), then open it again.",
     hintMissingFiles: "Files are missing from the installer. Download the latest release from GitHub Releases and install over this one; if the latest still does this, paste the line below into an issue.",
     hintDataDir: "The data folder cannot be created (by default OpenWorkBuddy under your home folder). Usually this is a work machine whose home folder is redirected to a network drive that is unreachable, or a full disk. Set the environment variable OPENWORKBUDDY_HOME to a writable folder on this machine (e.g. D:\\OpenWorkBuddy) and open it again.",
     hintPortDenied: (port) => `No permission to use port ${port}. On Windows this is usually Hyper-V / WSL reserving that range (run netsh interface ipv4 show excludedportrange protocol=tcp to see the reserved ranges). Change server.port in OpenWorkBuddy/config.json under your home folder to one that is not reserved (3810, say) and open it again.`,
@@ -103,7 +103,7 @@ const SHELL_TEXT = {
     goneDetail: "Reload to keep working; background tasks keep running.",
     reasonLabel: "Reason code: ",
     reloadBtn: "Reload", waitBtn: "Keep waiting", laterBtn: "Not now",
-    trayTip: "OpenWorkBuddy desktop",
+    trayTip: "艾景特工作 desktop",
     trayShow: "Show window", trayNewTask: "New task", trayQuit: "Quit",
     quitBusy: (n) => (n === 1 ? "1 task is still running. Quitting will stop it." : `${n} tasks are still running. Quitting will stop them.`),
     quitBtn: "Stop and quit", stayBtn: "Keep running",
@@ -155,7 +155,7 @@ function bootLog(...parts) {
   if (!BOOT_LOG) return;
   try { fs.appendFileSync(BOOT_LOG, `[${new Date().toISOString()}] ${line}\n`); } catch {}
 }
-bootLog(`—— OpenWorkBuddy ${require("./package.json").version} 启动 · ${process.platform}/${process.arch} · Electron ${process.versions.electron} ——`);
+bootLog(`—— 艾景特工作 ${require("./package.json").version} 启动 · ${process.platform}/${process.arch} · Electron ${process.versions.electron} ——`);
 
 // ---------- 主线程卡顿记录（常开，见 bridge-main.js createStallWatch） ----------
 // 这个进程就是界面线程。卡过 250ms 记一行：卡了多久、桥上那会儿有哪几件活（只有名字，没有路径和内容）。
@@ -336,13 +336,13 @@ try {
 // ⚠️ 白名单只放我们自己用过的精确名字，并且只做全等匹配、不做前缀/模糊匹配：
 // appData 底下还躺着别家同类应用的目录，名字跟我们挨得很近，匹配放宽一格就是删别人的数据。
 const LEGACY_USERDATA = ["openbuddy", "workbuddy-clone"];
-// 显示名叫 OpenWorkBuddy（「关于」面板、系统通知的署名），但 userData 目录钉死在 openworkbuddy：
+// 显示名叫 艾景特工作（「关于」面板、系统通知的署名），但 userData 目录钉死在 openworkbuddy：
 // app.setName 会连带把 userData 改成 appData/OpenWorkBuddy，那等于第三次改名、用户又被登出一次
 app.setPath("userData", path.join(app.getPath("appData"), "openworkbuddy"));
 // 测试宿主（test/server-process.js）用自己的 userData：单实例锁就在这个目录里，跟用户正开着的那台共用一把锁，
 // 起测试就等于在他那台上触发 second-instance（窗口被拽到前台）。平时不设
 if (process.env.OWB_USER_DATA_DIR) app.setPath("userData", path.resolve(process.env.OWB_USER_DATA_DIR));
-app.setName("OpenWorkBuddy");
+app.setName("艾景特工作");
 // Windows 按 AppUserModelID 认「这是哪个应用」：安装程序给开始菜单和桌面快捷方式写的是 appId，
 // 进程自己不设，Electron 会在第一次弹通知时编一个 electron.app.OpenWorkBuddy——通知没图标没署名、
 // 有的直接被系统吞掉，钉在任务栏的图标和开着的窗口也分成两个按钮。
@@ -357,7 +357,7 @@ function aboutCopyright(pkg) {
   const home = String((pkg && pkg.homepage) || "").replace(/^https?:\/\//i, "").replace(/\/+$/, "");
   return [pkg && pkg.license, home].filter(Boolean).join(" · ");
 }
-app.setAboutPanelOptions({ applicationName: "OpenWorkBuddy", applicationVersion: require("./package.json").version, copyright: aboutCopyright(require("./package.json")) });
+app.setAboutPanelOptions({ applicationName: "艾景特工作", applicationVersion: require("./package.json").version, copyright: aboutCopyright(require("./package.json")) });
 (function migrateUserData() {
   if (process.env.OWB_USER_DATA_DIR) return; // 测试宿主：用户那几个老目录一个都别碰
   try {
@@ -650,7 +650,7 @@ app.whenReady().then(async () => {
     ...(HIDDEN ? { x: -20000, y: -20000 } : {}),
     minWidth: WIN_SIZE.minWidth,
     minHeight: WIN_SIZE.minHeight,
-    title: "OpenWorkBuddy",
+    title: "艾景特工作",
     autoHideMenuBar: true,
     // Windows 上跟着主题（themeBg）；这会儿还问不着设置页，先按系统深浅，页面加载完再对一次
     backgroundColor: themeBg(SHELL_THEME.theme, nativeTheme.shouldUseDarkColors, process.platform),
@@ -841,7 +841,7 @@ app.whenReady().then(async () => {
     console.error(`[启动] 等了 30 秒，${PORT} 端口一直没人应答`);
     return showBootFailure(new Error(`服务端启动后 30 秒内没有监听 ${PORT} 端口`));
   }
-  bootLog(got.reused ? `${PORT} 上已经有一台 OpenWorkBuddy，连过去` : `服务端就绪，监听 ${PORT}`);
+  bootLog(got.reused ? `${PORT} 上已经有一台 艾景特工作，连过去` : `服务端就绪，监听 ${PORT}`);
   SERVER_OWN = !got.reused;
   win.webContents.once("did-finish-load", () => {
     // 过了这条线就算启动成功了：再有偶发异常只记日志，不能把用户正在做的事掐掉换成报错页
@@ -1066,7 +1066,7 @@ function attachCrashGuard(w) {
     try {
       const { response } = await dialog.showMessageBox(w, {
         type: "warning",
-        title: "OpenWorkBuddy",
+        title: "艾景特工作",
         message: gone ? t.goneTitle : t.hungTitle,
         detail: gone ? `${t.goneDetail}\n\n${t.reasonLabel}${reason || "unknown"}` : t.hungDetail,
         buttons: [t.reloadBtn, gone ? t.laterBtn : t.waitBtn],
@@ -1186,7 +1186,7 @@ function showBootFailure(err) {
  <pre>${esc(detail)}</pre>
  <p class=small>${esc(t.gpuTip1)}<code>"disable_gpu": true</code>${esc(t.gpuTip2)}<code>${esc(CFG)}</code>${esc(t.gpuTip3)}<code>server</code>${esc(t.gpuTip4)}</p>
  <p class=small>${esc(t.bootLogForIssue)}<code>${esc(BOOT_LOG || t.logUnwritable)}</code></p>
- <p>${esc(t.versionLabel)} ${esc(require("./package.json").version)} · <a href="https://github.com/CatCatUncle/openworkbuddy/issues" target="_blank">${esc(t.openIssue)}</a></p>
+ <p>${esc(t.versionLabel)} ${esc(require("./package.json").version)} · <a href="https://github.com/CatCatUncle/AijentraWork/issues" target="_blank">${esc(t.openIssue)}</a></p>
 </div>`;
   // 连窗口都没有，就退到系统级报错框，别把原因吞掉——「双击没反应」就是这么来的
   if (!win || win.isDestroyed()) return fatal("启动", err);
@@ -1460,7 +1460,7 @@ async function requestQuit() {
       const t = T(LAST_UI_LANG || osLang());
       const w = win && !win.isDestroyed() ? win : null;
       if (w) { if (w.isMinimized()) w.restore(); w.show(); } // 框挂在窗口上：窗口收着的话框也跟着看不见
-      const opts = { type: "warning", title: "OpenWorkBuddy", message: t.quitBusy(n), buttons: [t.quitBtn, t.stayBtn], defaultId: 1, cancelId: 1, noLink: true };
+      const opts = { type: "warning", title: "艾景特工作", message: t.quitBusy(n), buttons: [t.quitBtn, t.stayBtn], defaultId: 1, cancelId: 1, noLink: true };
       const { response } = await (w ? dialog.showMessageBox(w, opts) : dialog.showMessageBox(opts));
       if (response !== 0) {
         QUIT_STATE = "";
@@ -1630,7 +1630,7 @@ async function startServerProcess() {
   const nice = Number(process.env.OWB_SERVER_NICE);
   SUPERVISOR = require("./src/desktop/server-supervisor").createServerSupervisor({
     fork: (env) => electron.utilityProcess.fork(path.join(__dirname, "server-host.js"), [], {
-      serviceName: "OpenWorkBuddy Server", stdio: "pipe", cwd: process.cwd(), env,
+      serviceName: "艾景特工作 Server", stdio: "pipe", cwd: process.cwd(), env,
     }),
     env: () => {
       const alive = !!(win && !win.isDestroyed());

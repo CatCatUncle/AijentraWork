@@ -40,7 +40,7 @@ app.get("/api/browser/status", (req, res) => {
 app.post("/api/browser/pair-code", (req, res) => {
   const who = whoOf(req);
   if (!who) return res.status(401).json({ error: "没登录，生成不了配对码" });
-  if (!chromeLink.serving()) return res.status(503).json({ error: "这个服务现在接不了 Chrome，重启 OpenWorkBuddy 再试" });
+  if (!chromeLink.serving()) return res.status(503).json({ error: "这个服务现在接不了 Chrome，重启 艾景特工作 再试" });
   res.json(chromeLink.newPairCode(who));
 });
 

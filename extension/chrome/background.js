@@ -168,10 +168,10 @@ async function onClose(code) {
   else if (code === 4001) { parked = true; setState("error", "这个账号在另一个 Chrome 上连上了，这里先停下"); }
   else {
     const { token } = await chrome.storage.local.get(["token"]);
-    if (token) { setState("connecting", "连不上 OpenWorkBuddy，过一会儿自动再试"); scheduleRetry(); }
+    if (token) { setState("connecting", "连不上 艾景特工作，过一会儿自动再试"); scheduleRetry(); }
     else setState(lastError ? "error" : "idle", lastError);
   }
-  settlePair({ ok: false, error: lastError || "连不上 OpenWorkBuddy：看看地址对不对、它开着没有" });
+  settlePair({ ok: false, error: lastError || "连不上 艾景特工作：看看地址对不对、它开着没有" });
 }
 
 // ── 每一步 ──
@@ -352,7 +352,7 @@ async function onPopup(msg) {
     settlePair({ ok: false, error: "换了一次配对" });
     const got = new Promise((resolve) => {
       pairWaiter = resolve;
-      setTimeout(() => settlePair({ ok: false, error: "等了 15 秒没回音：看看地址对不对、OpenWorkBuddy 开着没有" }), 15000);
+      setTimeout(() => settlePair({ ok: false, error: "等了 15 秒没回音：看看地址对不对、艾景特工作 开着没有" }), 15000);
     });
     lastError = "";
     if (ws) { const old = ws; ws = null; try { old.close(1000, "pair"); } catch {} }

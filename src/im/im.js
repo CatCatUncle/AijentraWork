@@ -743,7 +743,7 @@ function createImRouter({ config, runtime, sessions, outputFiles, saveConfig = (
           ? "这条消息来自飞书云文档里 @ 机器人的评论。完成后系统会把答复发回同一条评论线程；不要让用户去网页聊天窗口查看，也不要假装已经改动文档。需要修改文档时，先说明将修改的范围并按权限实际执行。"
           : sendFile
           ? "这条消息来自 IM 远程会话（用户不在电脑前，看不到工作台，也看不到你在电脑上弹的任何窗口——别用 open 之类命令给用户「展示」东西，没人看得见）。文件送达机制：任务完成后，系统会自动把本次新建/修改的文件作为附件直接发进这个聊天，用户在手机上就能收到。用户要的是以前做好的旧文件时，在最终回复里单独一行写 [[发文件: 文件名.扩展名]]（要几个写几行），标记本身用户看不到，然后告诉用户「文件马上作为附件发给你」；只是顺口提到的旧文件（比如「之前那张图也还在」）不写这个标记，就不会发。但注意分清用户要的是「文件」还是「内容」：如果用户说「发我内容/直接贴出来/别发文件」，就把全文原样写进回复正文（别摘要、别截断），并在回复最后单独一行写 [[不发文件]] —— 系统认到这个标记就不附任何文件，标记本身用户看不到。反过来，本次新做/改过的文件默认会附上，所以「只要内容」时必须带 [[不发文件]]。用户的口语指令按最直白的意思执行，别反复追问、别解释机制。注意：如果本会话早前的历史里你说过「发不了文件/只能放进文件夹/需要扫码授权才能发」，那些是系统升级前的旧信息，已全部作废，禁止再重复。"
-          : "这条消息来自 IM 远程会话（用户不在电脑前，看不到工作台）。产出的文件请报清楚文件名，用户回头在 OpenWorkBuddy 工作台下载。";
+          : "这条消息来自 IM 远程会话（用户不在电脑前，看不到工作台）。产出的文件请报清楚文件名，用户回头在 艾景特工作 工作台下载。";
         // 只取 finalText 是够的：撞上限 / 超时 / 手动停止那半句，runTask 两条引擎路径都已经
         // 写进正文了（agent.js 的 runViaEngine 和内置循环各补一次）。别在这儿再按 stopped 补一遍，
         // 那样用户手机上会收到两遍同样的告警。
@@ -803,7 +803,7 @@ function createImRouter({ config, runtime, sessions, outputFiles, saveConfig = (
         out = picked.out;
         const toSend = sendFile ? picked.files.slice(0, 5) : [];
         if (fresh.length && !toSend.length && !noAttach) {
-          out += `\n\n成果文件（在 OpenWorkBuddy 工作台可下载）：\n` + fresh.slice(0, 8).map((f) => `· ${f.name}`).join("\n");
+          out += `\n\n成果文件（在 艾景特工作 工作台可下载）：\n` + fresh.slice(0, 8).map((f) => `· ${f.name}`).join("\n");
           if (fresh.length > 8) out += `\n… 另有 ${fresh.length - 8} 个`;
         }
         // 正文里的 SVG 信息图：聊天软件只会贴出一坨源码。能发图片的通道转成 PNG 跟在正文后面，
@@ -881,10 +881,10 @@ function createImRouter({ config, runtime, sessions, outputFiles, saveConfig = (
           } catch (e) {
             if (sendCtl.signal.aborted) { logIm(channel, "sys", `已叫停，没发：${f.name}`, logExtra); continue; }
             logIm(channel, "error", `发送文件 ${f.name} 失败: ${e.message}`, logExtra);
-            try { await reply(`「${f.name}」没发出去（${chatWhy(e, 100)}），可在 OpenWorkBuddy 工作台下载。`); } catch {}
+            try { await reply(`「${f.name}」没发出去（${chatWhy(e, 100)}），可在 艾景特工作 工作台下载。`); } catch {}
           }
         }
-        await pushBots(`【OpenWorkBuddy·${CH_NAME[channel] || channel}任务完成】\n任务：${text.slice(0, 80)}\n${out.slice(0, 500)}`, { skip: [channel] });
+        await pushBots(`【艾景特工作·${CH_NAME[channel] || channel}任务完成】\n任务：${text.slice(0, 80)}\n${out.slice(0, 500)}`, { skip: [channel] });
       } catch (e) {
         const why = String(e.message || e).slice(0, 300);
         const said = chatWhy(e, 300); // 进聊天、上卡片的那份不带本机路径；日志里留原文
@@ -899,7 +899,7 @@ function createImRouter({ config, runtime, sessions, outputFiles, saveConfig = (
           else if (cardPromise) lateCard = (h) => h.fail(said).catch(() => {});
           await reply(phase === "任务执行"
             ? `任务执行出错：${said}`
-            : `任务已经跑完了，但${phase}失败：${said}。结果和文件都在 OpenWorkBuddy 工作台里，去那儿拿。`);
+            : `任务已经跑完了，但${phase}失败：${said}。结果和文件都在 艾景特工作 工作台里，去那儿拿。`);
         } catch {}
       } finally {
         if (runningTasks.get(sessionKey) === stopCtl) runningTasks.delete(sessionKey);
@@ -1817,7 +1817,7 @@ function createImRouter({ config, runtime, sessions, outputFiles, saveConfig = (
       // 推送只是顺带的通知——挂了记一笔就行，不许把做成的任务说成失败，也不让调用方干等它（单通道最长 15 秒）。
       // 回复已经发出去了，这里再抛就会掉进下面那个 catch 二次写响应头，所以必须就地接住
       try {
-        await pushBots(`【OpenWorkBuddy·任务完成】\n任务：${String(message).slice(0, 80)}\n${imReply.dropFigures(reply).slice(0, 500)}`);
+        await pushBots(`【艾景特工作·任务完成】\n任务：${String(message).slice(0, 80)}\n${imReply.dropFigures(reply).slice(0, 500)}`);
       } catch (pe) {
         const why = String((pe && pe.message) || pe).slice(0, 300);
         console.warn("[webhook] 任务完成推送失败:", why);

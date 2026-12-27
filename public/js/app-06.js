@@ -121,7 +121,7 @@ function renderSecurityPane(pane, s) {
         ${listCol("黑名单（拦截）", "sec-ubl", joinLines(sec.url_blacklist), 3)}
       </div>
       <div class="d" style="margin-top:8px">AI 默认不能访问本机和内网地址。要放行，每行写一个 host:端口，可用 *，比如 192.168.1.*:*、*.local:8080。</div>
-      <div class="d">OpenWorkBuddy 自己的端口写了也不放。</div>
+      <div class="d">艾景特工作 自己的端口写了也不放。</div>
       ${listCol("本机/内网放行", "sec-ulocal", joinLines(sec.url_allow_local), 3)}
     </div>
     <div class="card-item">
@@ -935,11 +935,11 @@ function renderAboutPane(pane) {
       <div class="d" id="ab-up-auto" style="display:none;margin-bottom:8px"></div>
       <button class="btn-brand" id="ab-up-dl" style="display:none;margin-right:8px"></button>
       <button class="btn-plain" id="ab-up-btn">检查更新</button>
-      <a class="link" id="ab-up-link" href="https://github.com/CatCatUncle/openworkbuddy/releases/latest" target="_blank" rel="noreferrer" style="margin-left:10px;display:none">去下载页</a>
+      <a class="link" id="ab-up-link" href="https://github.com/CatCatUncle/AijentraWork/releases/latest" target="_blank" rel="noreferrer" style="margin-left:10px;display:none">去下载页</a>
       <span class="ok-msg" id="ab-up-msg" style="margin-left:8px"></span>
     </div>
     <div class="card-item">
-      <div class="t">OpenWorkBuddy</div>
+      <div class="t">艾景特工作</div>
       <div class="d">开源的 AI Agent 办公工作台。会做这些事：</div>
       <div class="ab-feats">${["Agent 自主执行","Ask/Plan/Craft 模式","技能系统","MCP 连接器","专家团多智能体","定时自动化","飞书/企业微信/Webhook 远程指挥","多模型可插拔","会话持久化与回放","文件上传","工作空间切换"].map((f) => `<span class="ui-badge ui-badge--sm ui-badge--outline">${esc(f)}</span>`).join("")}</div>
     </div>
@@ -967,12 +967,12 @@ function renderAboutPane(pane) {
       商业授权只能向作者购买，别处买的不算授权。<br>
       <b>未经授权商用属侵犯著作权：须停止使用、赔偿损失。</b><br>
       故意侵权情节严重的，最高按 5 倍赔偿；损失算不清的，最高可判 500 万元。<br>
-      名称「OpenWorkBuddy」和项目标志不在授权范围内，换名换标出售要另谈。<br>
+      名称「艾景特工作」和项目标志不在授权范围内，换名换标出售要另谈。<br>
       买授权不解锁任何功能：没有功能锁，不联网验证。<br>
       部署配置、脚本、技能模板等示例代码按 MIT 发布，可商用。<br>
-      <a class="link" href="https://github.com/CatCatUncle/openworkbuddy/blob/main/COMMERCIAL-LICENSE.md" target="_blank" rel="noreferrer">商业授权怎么谈</a>
-      · <a class="link" href="https://github.com/CatCatUncle/openworkbuddy/blob/main/COMMERCIAL-LICENSE.md#按-mit-授权的部分" target="_blank" rel="noreferrer">哪些按 MIT</a>
-      · <a class="link" href="https://github.com/CatCatUncle/openworkbuddy/blob/main/LICENSE" target="_blank" rel="noreferrer">许可证全文</a>
+      <a class="link" href="https://github.com/CatCatUncle/AijentraWork/blob/main/COMMERCIAL-LICENSE.md" target="_blank" rel="noreferrer">商业授权怎么谈</a>
+      · <a class="link" href="https://github.com/CatCatUncle/AijentraWork/blob/main/COMMERCIAL-LICENSE.md#按-mit-授权的部分" target="_blank" rel="noreferrer">哪些按 MIT</a>
+      · <a class="link" href="https://github.com/CatCatUncle/AijentraWork/blob/main/LICENSE" target="_blank" rel="noreferrer">许可证全文</a>
       · <a class="link" href="mailto:contact@aijentra.com" target="_blank" rel="noreferrer">contact@aijentra.com</a></div>
     </div>
     <div class="card-item">
@@ -996,7 +996,7 @@ function renderAboutPane(pane) {
       upVer.textContent = "版本号没读到";
       upHow.textContent = d && /未登录|登录/.test(String(d.error || ""))
         ? "登录已过期，刷新页面重新登录。"
-        : "点「检查更新」重试；仍不行请重启 OpenWorkBuddy。";
+        : "点「检查更新」重试；仍不行请重启 艾景特工作。";
       upLink.style.display = "none";
       upCmd.style.display = "none";     // 上一次画出来的那条命令别挂在「版本号没读到」下面
       return;

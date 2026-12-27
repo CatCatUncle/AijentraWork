@@ -186,7 +186,7 @@ const TOOL_DEFS = [
   {
     name: "canvas_manage",
     description:
-      "控制当前 OpenWorkBuddy 项目的 AI 短剧无限画布。画布不是普通白板：节点可以是 note/script/agent/character/location/storyboard/scene/shot/image/video/audio/timeline，连线表示输入关系。" +
+      "控制当前 艾景特工作 项目的 AI 短剧无限画布。画布不是普通白板：节点可以是 note/script/agent/character/location/storyboard/scene/shot/image/video/audio/timeline，连线表示输入关系。" +
       "用 list 查看当前项目的多张画布；用 get 读取当前画布；用 add 创建节点；用 update 修改节点 payload 或位置；用 connect 建立输入关系（可声明 relation，如 character/background/motion/style/first_frame）；用 disconnect 断开一条连线（source_id + target_id，两头的节点都留着）；用 delete 删除节点（连带它身上的线）；用 clear 清空画布。" +
       "短剧制作建议按 script → character/location → storyboard/scene → shot → image/video/audio → timeline 建图。先调用 get，不要凭空覆盖用户已经摆好的节点。" +
       "角色节点的 payload 里可以写 voice（这个角色全程用的音色名），镜头节点可以写 speaker（这一镜的台词是谁说的，写角色名或角色 id）。配音就按这两项决定用谁的嗓子：不写的话整部戏所有角色都是同一个默认音色，而且要等成片放出来才听得出。" +
@@ -1529,7 +1529,7 @@ function runsPython(command) {
   });
 }
 /** Windows 上没有能用的 Python 时递给模型的那句（winget 的包名在 winget-pkgs 里核对过） */
-const WIN_PYTHON_HINT = "本机没有能用的 Python。先把 python3 换成 py -3 再跑；py 也没有就装：winget install Python.Python.3.12，装好重开 OpenWorkBuddy。用不到 Python 就换个做法。";
+const WIN_PYTHON_HINT = "本机没有能用的 Python。先把 python3 换成 py -3 再跑；py 也没有就装：winget install Python.Python.3.12，装好重开 艾景特工作。用不到 Python 就换个做法。";
 
 /**
  * 把 shell 那句 command not found 翻译成人话，附上装法。
@@ -4759,7 +4759,7 @@ async function executeToolCore(name, input, opts = {}) {
             const dom = security.checkUrl(sec, u);
             const lit = dom.allowed ? netAddr.judgeLiteralUrl(u, navRule) : null;
             g = !dom.allowed ? { allowed: false, reason: `${dom.reason}（${netGuard.WHERE}）` }
-              : lit ? { allowed: false, reason: lit.own ? "页面跳到了 OpenWorkBuddy 自己的服务端口" : `页面跳到了${lit.label}地址，没放行（${netGuard.WHERE}）` }
+              : lit ? { allowed: false, reason: lit.own ? "页面跳到了 艾景特工作 自己的服务端口" : `页面跳到了${lit.label}地址，没放行（${netGuard.WHERE}）` }
                 : { allowed: true };
           }
           if (!g.allowed) { security.audit("网络拦截", u, "拦截"); return { ok: false, why: `安全中心拦下了：${g.reason}` }; }

@@ -2519,8 +2519,8 @@ PAGES.orgs = {
  * 服务端回来的字符串一律 esc：授权给谁、备注是签发时手填的，声明人是登录名，
  * 验不过的原因里可能夹着别人粘进来的半截码——哪一个都不能原样进 innerHTML。
  */
-const LICENSE_TERMS_URL = "https://github.com/CatCatUncle/openworkbuddy/blob/main/COMMERCIAL-LICENSE.md";
-const LICENSE_TEXT_URL = "https://github.com/CatCatUncle/openworkbuddy/blob/main/LICENSE";
+const LICENSE_TERMS_URL = "https://github.com/CatCatUncle/AijentraWork/blob/main/COMMERCIAL-LICENSE.md";
+const LICENSE_TEXT_URL = "https://github.com/CatCatUncle/AijentraWork/blob/main/LICENSE";
 const LICENSE_MAIL = "contact@aijentra.com";
 /**
  * 待办是哪一种。按钮怎么摆得按原因分，类别由服务端给（license.js status() 的 why_kind）。

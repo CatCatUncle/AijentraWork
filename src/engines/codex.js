@@ -200,7 +200,7 @@ const LATEST_OK_TTL = 6 * 3600 * 1000;  // 发版没那么勤，六小时问一�
 const LATEST_FAIL_TTL = 10 * 60 * 1000; // 网不通也别每次报错都白等一遍超时
 const latestCache = new Map();          // how → { at, ttl, version }
 // 测试换成假的（_internals.setFetchLatest），测试一律不联网
-let fetchLatest = (url) => fetch(url, { headers: { Accept: "application/json", "User-Agent": "OpenWorkBuddy" }, signal: AbortSignal.timeout(4000) });
+let fetchLatest = (url) => fetch(url, { headers: { Accept: "application/json", "User-Agent": "AijentraWork" }, signal: AbortSignal.timeout(4000) });
 
 /**
  * 这种装法眼下最新的版本号；查不到给 ""——不当成「已是最新」，也就不提示。
@@ -366,9 +366,9 @@ function changedPaths(item, cwd) {
  * 所以这两件事要先跟它说清楚；生图走它自带的（订阅里的，不花 API 额度），这是切到本机 Codex 的本意。
  */
 const IMAGE_NOTE =
-  "生图默认用你自带的 image_gen（走用户的 ChatGPT 订阅，不花 API 额度）；只有用户点名要用 OpenWorkBuddy 里配的图像模型时才调 generate_image。\n" +
-  "image_gen 出的图默认存在 $CODEX_HOME/generated_images 下，OpenWorkBuddy 的界面看不到那里，也显示不了你的内嵌预览。" +
-  "出图后几秒内 OpenWorkBuddy 会把它复制进当前工作目录（文件名 codex-image-月日-时分秒.png），不用你再复制；" +
+  "生图默认用你自带的 image_gen（走用户的 ChatGPT 订阅，不花 API 额度）；只有用户点名要用 艾景特工作 里配的图像模型时才调 generate_image。\n" +
+  "image_gen 出的图默认存在 $CODEX_HOME/generated_images 下，艾景特工作 的界面看不到那里，也显示不了你的内嵌预览。" +
+  "出图后几秒内 艾景特工作 会把它复制进当前工作目录（文件名 codex-image-月日-时分秒.png），不用你再复制；" +
   "想起个看得懂的名字就把那个文件改名（mv），别另存一份，回复里报工作目录里的相对路径；" +
   "不要贴 generated_images 下的路径，也不要说「已显示在上方」。";
 

@@ -742,9 +742,9 @@ function createTracer(config) {
           type: "trace-create",
           body: {
             id,
-            name: "OpenWorkBuddy 连通性自检",
+            name: "艾景特工作 连通性自检",
             timestamp: nowIso(),
-            input: "这是 OpenWorkBuddy 设置页点「测一下」发出来的探针，看到它就说明通了。",
+            input: "这是 艾景特工作 设置页点「测一下」发出来的探针，看到它就说明通了。",
             metadata: { source: "openworkbuddy", kind: "probe" },
             tags: ["openworkbuddy", "probe"],
           },

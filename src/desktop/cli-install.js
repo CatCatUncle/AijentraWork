@@ -27,7 +27,7 @@ function launcher({ platform, executable, cli, dataHome }) {
       "if defined _owb_cli_cp chcp %_owb_cli_cp% >nul",
       "exit /b %_owb_cli_exit%",
       ":missing",
-      ">&2 echo OpenWorkBuddy CLI: installation files not found. Open the installed desktop app once to re-register this command.",
+      ">&2 echo 艾景特工作 CLI: installation files not found. Open the installed desktop app once to re-register this command.",
       "if defined _owb_cli_cp chcp %_owb_cli_cp% >nul",
       "exit /b 1",
       "",

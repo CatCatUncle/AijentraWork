@@ -20,9 +20,9 @@
   function blockedUrl(url, serverAddr) {
     let u;
     try { u = new URL(String(url)); } catch { return "网址看不懂"; }
-    if (u.protocol !== "http:" && u.protocol !== "https:") return "浏览器内部页面、本机文件、扩展页，OpenWorkBuddy 都不碰";
+    if (u.protocol !== "http:" && u.protocol !== "https:") return "浏览器内部页面、本机文件、扩展页，艾景特工作 都不碰";
     const h = u.hostname.toLowerCase();
-    if (h === "chromewebstore.google.com" || (h === "chrome.google.com" && /^\/webstore/.test(u.pathname))) return "扩展商店 OpenWorkBuddy 不碰";
+    if (h === "chromewebstore.google.com" || (h === "chrome.google.com" && /^\/webstore/.test(u.pathname))) return "扩展商店 艾景特工作 不碰";
     if (serverAddr) {
       let o = null;
       try { o = new URL(String(serverAddr)); } catch {}
@@ -30,7 +30,7 @@
         const oh = o.hostname.toLowerCase();
         // 地址里没写端口（反向代理后面）：按域名算；写了端口：本机的几种写法算一个
         const same = !o.port ? oh === h : portOf(o) === portOf(u) && (oh === h || (LOOP.includes(oh) && LOOP.includes(h)));
-        if (same) return "这是 OpenWorkBuddy 自己的页面，不在这里动它";
+        if (same) return "这是 艾景特工作 自己的页面，不在这里动它";
       }
     }
     return "";
@@ -242,7 +242,7 @@
     const el = refs().byRef.get(String(a.ref || ""));
     if (!el || !el.isConnected) return { error: "要输入的框已经不在页面上了，先读一遍页面再说", code: "stale" };
     const why = sensitiveOf(el);
-    if (why) return { error: `这个框是${why}，OpenWorkBuddy 不替你填，请你自己输入`, code: "sensitive" };
+    if (why) return { error: `这个框是${why}，艾景特工作 不替你填，请你自己输入`, code: "sensitive" };
     if (!editable(el)) return { error: "这个框不能输入文字", code: "readonly" };
     const text = String(a.text == null ? "" : a.text);
     el.scrollIntoView({ block: "center", behavior: "instant" });

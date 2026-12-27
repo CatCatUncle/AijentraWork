@@ -30,7 +30,7 @@ const FAIL_WINDOW_MS = 10 * 60 * 1000;
 const FAIL_PER_IP = 20;
 const FAIL_ALL = 200;
 const PRE_AUTH_MAX = 8 * 1024; // 认出是谁之前，一条消息最多这么大
-const OFFLINE = "你的 Chrome 现在没连上：打开 Chrome，确认 OpenWorkBuddy 扩展开着";
+const OFFLINE = "你的 Chrome 现在没连上：打开 Chrome，确认 艾景特工作 扩展开着";
 const BAD_CODE = "配对码不对或者过期了，回设置页重新生成一个";
 const BAD_TOKEN = "配对失效了，回设置页重新配对";
 const TOO_MANY = "试错太多次了，过十分钟再试";
@@ -306,7 +306,7 @@ function detach() {
   clearInterval(sweeper);
   sweeper = null;
   for (const link of [...live.values()]) {
-    gone(link, "OpenWorkBuddy 关了");
+    gone(link, "艾景特工作 关了");
     link.conn.close(1001, "server stop");
   }
 }

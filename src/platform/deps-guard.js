@@ -97,7 +97,7 @@ function writeFence(dir) {
   const body = {
     name: "openworkbuddy-task",
     private: true,
-    description: "OpenWorkBuddy 放的围栏：在这里装依赖，就装在这个文件夹里，不会装到应用自己身上。删了下次装依赖时会再放一个。",
+    description: "艾景特工作 放的围栏：在这里装依赖，就装在这个文件夹里，不会装到应用自己身上。删了下次装依赖时会再放一个。",
     [MARK]: true,
   };
   try {
@@ -128,7 +128,7 @@ function dropLoneFence(dir) {
  * --prefix / -C / --dir / --cwd 指了别处就按指的那处算；-g 是全局，跟应用无关，放过
  */
 const SHIM_SRC = `#!/bin/sh
-# OpenWorkBuddy 装依赖护栏（自动生成，每次启动会对一遍内容；别手改）。为什么有它：lib/deps-guard.js
+# 艾景特工作 装依赖护栏（自动生成，每次启动会对一遍内容；别手改）。为什么有它：lib/deps-guard.js
 me=\${0##*/}
 self=\${0%/*}
 rest=""
@@ -168,7 +168,7 @@ if [ -n "$app" ]; then
     done
     if [ -n "$root" ] && [ "$root" = "$app" ]; then
       # 变量一律带花括号：后面紧跟全角标点时，macOS 的 /bin/sh 会把标点的头几个字节当成变量名的一部分吃掉
-      echo "OpenWorkBuddy 拦下了这条 \${me} 命令：它会装到应用自己的目录（\${app}），改应用的 package.json 和 node_modules。回任务文件夹里再装。" >&2
+      echo "艾景特工作 拦下了这条 \${me} 命令：它会装到应用自己的目录（\${app}），改应用的 package.json 和 node_modules。回任务文件夹里再装。" >&2
       exit 1
     fi
   fi

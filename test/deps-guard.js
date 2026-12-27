@@ -83,7 +83,7 @@ function snap(app) {
 const raw = (cmd, cwd) => spawnSync("/bin/sh", ["-c", cmd], { cwd, encoding: "utf8", env: { ...process.env }, timeout: 120000 });
 const exitOf = (r) => { const m = /exit code: (-?\d+)/.exec(r.content || ""); return m ? Number(m[1]) : NaN; };
 const has = (p) => fs.existsSync(p);
-const BLOCK = "OpenWorkBuddy 拦下了这条";
+const BLOCK = "艾景特工作 拦下了这条";
 const have = (bin) => spawnSync("/bin/sh", ["-c", `command -v ${bin}`], { encoding: "utf8" }).status === 0;
 
 (async () => {

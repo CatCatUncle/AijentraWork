@@ -520,7 +520,7 @@ function renderAuthLicense(lic) {
   if (!el) return; // 等审核 / 二次验证那几屏会把整张卡换掉，这一行跟着没了，不用补
   el.textContent = "";
   const link = () => Object.assign(document.createElement("a"), {
-    href: "https://github.com/CatCatUncle/openworkbuddy/blob/main/COMMERCIAL-LICENSE.md",
+    href: "https://github.com/CatCatUncle/AijentraWork/blob/main/COMMERCIAL-LICENSE.md",
     target: "_blank", rel: "noopener", textContent: "授权说明",
   });
   if (lic && lic.licensed && lic.licensee) {
@@ -784,7 +784,7 @@ async function maybeOnboard() {
  * 只是一张说明：不加勾选框、不加「我已阅读」，也不单占一步（步骤数有闸门盯着），看完照常往下填 Key。
  * 买过授权的只留一行「已授权给 某某」，不再对他们念一遍条款。
  */
-const ONB_LIC_URL = "https://github.com/CatCatUncle/openworkbuddy/blob/main/COMMERCIAL-LICENSE.md";
+const ONB_LIC_URL = "https://github.com/CatCatUncle/AijentraWork/blob/main/COMMERCIAL-LICENSE.md";
 const ONB_LIC_MAIL = "contact@aijentra.com";
 /** 授权状态只看 /api/auth/state 里公开的那一小块；拿不到（断网、老服务端）一律按没授权讲政策 */
 function onbLicFetch() {
@@ -906,7 +906,7 @@ function renderOnbBrain(body) {
   const installed = engs.filter(e => e.installed);
   body.innerHTML = `
     ${onbLicCard(onbState.lic)}
-    ${onbHead("先接上一个大模型", "OpenWorkBuddy 不含模型。填服务商的 Key，或用本机已登录的 Claude Code / Codex。", "必需")}
+    ${onbHead("先接上一个大模型", "艾景特工作 不含模型。填服务商的 Key，或用本机已登录的 Claude Code / Codex。", "必需")}
     ${st.brain.ok ? `<div class="onb-ok" id="onb-brain-ok">${ic("circle-check")} 已接上 <b>${esc(st.brain.name)}</b>${st.brain.model ? ` · ${esc(st.brain.model)}` : ""}<a id="onb-brain-change">换一个</a></div>` : ""}
     <div id="onb-brain-form" ${st.brain.ok ? "hidden" : ""}>
       <div class="onb-seg" id="onb-seg">

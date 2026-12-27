@@ -71,9 +71,9 @@ function howToUpdate(kind, platform = process.platform) {
   if (kind === "portable") {
     return "你用的是免安装版：下载新版的 portable.exe 换掉旧的就行。"
       + "常用的话改装 win-setup.exe 安装版，不用每次先解压，打开快得多。"
-      + "配置、会话、工作区都在 ~/OpenWorkBuddy 目录里，换哪种都不会动它们。";
+      + "配置、会话、工作区都在 原数据目录里，换哪种都不会动它们。";
   }
-  const keep = "配置、会话、工作区都在 ~/OpenWorkBuddy 目录里，覆盖安装不会动它们。";
+  const keep = "配置、会话、工作区都在 原数据目录里，覆盖安装不会动它们。";
   // macOS 单独说一句：这个人手上那份是**能用的**，可他照着提示去浏览器下一个新 dmg，
   // 新的那份带 com.apple.quarantine，双击又是「Apple 无法验证」，弹窗上只有「完成 / 移到废纸篓」——
   // 升级一次反而把自己弄成打不开。所以在他动手之前就把零弹窗那条路给他。
@@ -101,7 +101,7 @@ async function checkUpdate({ force = false, now = Date.now(), fetchImpl = fetch,
   if (!force && cache.data && now - cache.at < CACHE_MS) return { ...base, ...cache.data, cached: true };
   try {
     const r = await fetchImpl(RELEASES_API, {
-      headers: { Accept: "application/vnd.github+json", "User-Agent": "OpenWorkBuddy" },
+      headers: { Accept: "application/vnd.github+json", "User-Agent": "AijentraWork" },
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (!r.ok) throw new Error(`GitHub 返回 ${r.status}`);

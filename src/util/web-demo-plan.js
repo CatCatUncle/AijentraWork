@@ -464,7 +464,7 @@ function shotName(step, pairs = []) {
 // ---------------------------------------------------------------- 打码清单
 
 /** @type {Record<string, string>} */
-const BASE_LABEL = { "~": "home 目录", "demo-machine": "主机名", "user": "用户名", "~/OpenWorkBuddy-demo": "演示数据目录", "●●●●●●": "指定遮挡项" };
+const BASE_LABEL = { "~": "home 目录", "demo-machine": "主机名", "user": "用户名", "~/艾景特工作-demo": "演示数据目录", "●●●●●●": "指定遮挡项" };
 const DOTS = "●●●●●●";
 
 /**

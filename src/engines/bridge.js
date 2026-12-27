@@ -230,7 +230,7 @@ function writeShim(server) {
   const q = (v) => "'" + String(v).replace(/'/g, "'\\''") + "'";
   const env = Object.entries(server.env || {}).map(([k, v]) => `${k}=${q(v)}`).join(" ");
   const argv = [server.command, ...(server.args || [])].map(q).join(" ");
-  fs.writeFileSync(p, `#!/bin/sh\n# OpenWorkBuddy 借给本机引擎的工具入口（本次任务专用，跑完即删）\n${env} exec ${argv} "$@"\n`);
+  fs.writeFileSync(p, `#!/bin/sh\n# 艾景特工作 借给本机引擎的工具入口（本次任务专用，跑完即删）\n${env} exec ${argv} "$@"\n`);
   fs.chmodSync(p, 0o755);
   return { path: p, dir, bin: "owb", cleanup: rm };
 }

@@ -60,7 +60,7 @@ const INSTALL_HINT = "npm i -g toolward";
 const LICENCE_NOTE =
   "toolward 是 PolyForm Noncommercial 1.0.0 授权：个人、教学、学术、公益、政府免费用；" +
   "公司里用要单独授权（条款见 toolward 仓库的 LICENSE）。" +
-  "所以它不在 OpenWorkBuddy 的依赖里，装不装由你决定。";
+  "所以它不在 艾景特工作 的依赖里，装不装由你决定。";
 
 /**
  * toolward 的 severity → 我们这边的 level。

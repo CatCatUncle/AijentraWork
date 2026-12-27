@@ -144,7 +144,10 @@ eq(prefs.assistantFor("xiaowang", gcfg).name, "公司助理", "★别人不受�
 eq(prefs.assistantFor("", gcfg).name, "公司助理", "认不出是谁（命令行、老 IM 入站）：全局那份");
 prefs.write("xiaoli", { assistant: { name: "  " } });
 eq(prefs.assistantFor("xiaoli", gcfg).name, "公司助理", "名字清空：退回全局的，不会变成没名字");
-eq(prefs.assistantFor("xiaoli", {}).name, "OpenWorkBuddy", "全局也没名字：默认名");
+eq(prefs.assistantFor("xiaoli", { assistant: { name: "OpenWorkBuddy" } }).name, "艾景特工作", "旧版默认名跟随升级");
+for (const old of ["AijentraWork", "Aijentra Work", "艾景特办公"]) eq(prefs.assistantName(old), "艾景特工作", "兼容旧演示版默认名：" + old);
+eq(prefs.assistantName("我的 OpenWorkBuddy"), "我的 OpenWorkBuddy", "自定义名不按子串替换");
+eq(prefs.assistantFor("xiaoli", {}).name, "艾景特工作", "全局也没名字：默认名");
 const AG = fs.readFileSync(mod("agent"), "utf8");
 ok(/const mine = prefs\.assistantFor\(user, config\);\s*const myName = mine\.name;/.test(AG), "★系统提示词里的名字按发起这趟的人取★");
 ok(/if \(config\.persona\)[\s\S]{0,120}if \(mine\.persona\) p \+= /.test(AG), "★他自己的偏好排在组织偏好后面，不替换★");

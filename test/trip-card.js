@@ -500,7 +500,7 @@ const PTS = [[102.7, 25.04], [116.4074, 39.9042], [121.4737, 31.2304], [121.5, 2
     const h = last("/v5/place/text");
     ok(h && h.q.key === KEY && h.q.keywords === "翠湖公园" && h.q.region === "昆明" && h.q.city_limit === "true" && h.q.show_fields === "business,photos",
       "请求带 Key、限定城市（region + city_limit）、要了评分和照片", h && h.q);
-    ok(h && /OpenWorkBuddy/.test(h.ua), "带能认出是谁的 User-Agent");
+    ok(h && /AijentraWork/.test(h.ua), "带能认出是谁的 User-Agent");
     ok(r.provider === "amap" && r.notes.length === 0, "provider 报 amap，没有报错");
 
     const n0 = count("/v5/place/text");
@@ -518,7 +518,7 @@ const PTS = [[102.7, 25.04], [116.4074, 39.9042], [121.4737, 31.2304], [121.5, 2
     ok(pp.ok && pp.src === "osm" && pp.datum === "wgs84" && pp.lng === 2.2945 && pp.lat === 48.8584, "高德只搜到杭州那座仿建的：城市对不上不要，改去 OpenStreetMap 查到巴黎那座", pp);
     ok(pp.kind === "景点" && pp.rating === null && pp.addr === "战神广场，第七区，巴黎", "OSM 的类别翻成中文；没有评分；地址取中间几段", pp);
     const s = last("/search");
-    ok(count("/search") === nSearch + 1 && s.q.q === "埃菲尔铁塔, 巴黎" && s.q.format === "jsonv2" && s.q.limit === "1" && s.q.extratags === "1" && /OpenWorkBuddy/.test(s.ua),
+    ok(count("/search") === nSearch + 1 && s.q.q === "埃菲尔铁塔, 巴黎" && s.q.format === "jsonv2" && s.q.limit === "1" && s.q.extratags === "1" && /AijentraWork/.test(s.ua),
       "Nominatim 请求：名字带城市、jsonv2、只要一条、要 extratags、带 User-Agent（它的使用条款要求）", s && s.q);
     // 照片不在这一趟里等：钉子先钉上，照片前端再来 photos 要
     ok(pp.photo === "" && pp.photoPending === true && pp.qid === "Q243", "OSM 没给照片：先不等 Wikidata，标「照片待补」，带上条目号", pp);
@@ -612,7 +612,7 @@ const PTS = [[102.7, 25.04], [116.4074, 39.9042], [121.4737, 31.2304], [121.5, 2
       "拿名字去搜，按排名取第一个 3 公里内的条目的头图（没坐标的、离太远的跳过）", ylp.items[0]);
     eq(ylp.items[1], { photo: "", src: "" }, "第一个离得近的条目没头图：就不配图，不往下拿旁边地铁站那张");
     const ws = hits.filter((h) => h.path === "/w/api.php" && h.q.action === "wbsearchentities").slice(-2);
-    ok(ws.length === 2 && ws.map((h) => h.q.search).sort().join() === "岳麓山,昙华林" && ws.every((h) => h.q.language === "zh" && /OpenWorkBuddy/.test(h.ua)),
+    ok(ws.length === 2 && ws.map((h) => h.q.search).sort().join() === "岳麓山,昙华林" && ws.every((h) => h.q.language === "zh" && /AijentraWork/.test(h.ua)),
       "Wikidata 按中文名搜，带 User-Agent", ws.map((h) => h.q));
     const nw = count("/w/api.php");
     const yl2 = await places.lookup({}, [{ name: "岳麓山", city: "长沙" }, { name: "昙华林", city: "武汉" }]);

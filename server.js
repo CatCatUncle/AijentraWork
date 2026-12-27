@@ -195,7 +195,7 @@ require("./src/agent/tools").setOwnerDirs(() => (config.projects || []).map((p) 
 require("./src/agent/tools").warmSandbox(security.getSecurity(config));
 // 助理的名字和头像：想叫它「小秘」就叫「小秘」。界面（气泡头像/侧栏/品牌位）和系统提示词都跟着这里走
 // "@cat" 是内置猫标的哨兵值，跟应用图标同一只猫；前端 avatarBits 认它，account.normalizeAvatar 放行
-const ASSISTANT_DEFAULT = { name: "OpenWorkBuddy", avatar: "@cat" };
+const ASSISTANT_DEFAULT = { name: prefs.assistantName(""), avatar: "@cat" };
 // 盯住这个文件的改动时间，还有它上一次跟磁盘对齐时的样子。
 // config.json 是明确让人手改的文件——README 里就写着「把 API Key 填进来」。可 saveConfig() 存的是
 // 内存里那整份 config：手改完之后在界面上随便点一下保存，刚粘进去的 Key 就被整份盖掉了，一句提示也没有。
@@ -272,6 +272,7 @@ if (migrated) saveConfig();
 security.getSecurity(config); // 补齐安全中心默认策略
 config.shortcuts = config.shortcuts || {}; // 快捷键自定义绑定（只存改过的项，默认值在前端定义）
 config.assistant = { ...ASSISTANT_DEFAULT, ...(config.assistant || {}) };
+config.assistant.name = prefs.assistantName(config.assistant.name);
 
 if (config.workspace_dir) {
   try {
@@ -1338,7 +1339,7 @@ app.use(express.json({ limit: "60mb" }));
  */
 app.disable("x-powered-by");
 app.use((req, res, next) => {
-  res.setHeader("X-Powered-By", "OpenWorkBuddy");
+  res.setHeader("X-Powered-By", "AijentraWork");
   res.setHeader("X-OWB-Mark", require("./src/util/provenance").MARK); // 改了名部署出去也认得出来源
   res.setHeader("Referrer-Policy", "no-referrer");
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -1394,8 +1395,8 @@ app.use(express.static(appPath("public")));
 // owner exchanges it from the app; an external browser need not possess its cookie.
 app.get("/api/mcp/oauth/callback", (req, res) => {
   res.set({ "Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "Content-Security-Policy": "default-src 'none'; base-uri 'none'" });
-  try { mcpOAuth.receive(req.query); res.type("html").send('<!doctype html><meta charset="utf-8"><title>OpenWorkBuddy</title><h1>授权回调已收到</h1><p>请返回 OpenWorkBuddy。The authorization response was received. Return to OpenWorkBuddy.</p>'); }
-  catch { res.status(400).type("html").send('<!doctype html><meta charset="utf-8"><title>OpenWorkBuddy</title><h1>授权请求已失效</h1><p>请在连接器页面重新开始。Restart authorization from the Connectors page.</p>'); }
+  try { mcpOAuth.receive(req.query); res.type("html").send('<!doctype html><meta charset="utf-8"><title>艾景特工作</title><h1>授权回调已收到</h1><p>请返回 艾景特工作。The authorization response was received. Return to 艾景特工作.</p>'); }
+  catch { res.status(400).type("html").send('<!doctype html><meta charset="utf-8"><title>艾景特工作</title><h1>授权请求已失效</h1><p>请在连接器页面重新开始。Restart authorization from the Connectors page.</p>'); }
 });
 // JointJS 是短剧画布的开源底座。它从 node_modules 原样提供给前端，
 // 不复制、不改写 vendor 源码；这样开发态、桌面包和离线模式使用的是同一份 MPL-2.0 文件。
@@ -1878,7 +1879,7 @@ app.get("/api/assistant", (req, res) => {
 app.get("/api/my-assistant", (req, res) => {
   if (!ownPrefs(req)) return res.json({ applies: false });
   const mine = (prefs.read(req.user).assistant) || {};
-  res.json({ applies: true, name: mine.name || "", avatar: mine.avatar || "", persona: mine.persona || "",
+  res.json({ applies: true, name: mine.name ? prefs.assistantName(mine.name) : "", avatar: mine.avatar || "", persona: mine.persona || "",
     default_name: config.assistant.name, default_avatar: config.assistant.avatar });
 });
 app.post("/api/my-assistant", (req, res) => {
@@ -2193,6 +2194,7 @@ function maskMedia(media, owner) {
   const out = {};
   for (const cap of mediaModels.CAPS) {
     const c = { base_url: "", api_key: "", model: "", ...(cap === "tts" ? { voice: "" } : {}), ...((media || {})[cap] || {}) };
+    if (!owner) delete c.http_api; // 请求模板可能包含鉴权头
     out[cap] = { ...c, api_key: owner ? c.api_key || "" : (c.api_key ? "********" : ""), has_key: !!c.api_key };
   }
   return out;
@@ -2237,11 +2239,37 @@ function modelRetireNotes() {
   }
   return out.sort((a, b) => Number(b.gone) - Number(a.gone) || a.days - b.days);
 }
+// 配音偏好跟人走，不写到会话。多人部署中管理员也只改自己的偏好；
+// 单人桌面版不用账号文件，单独保存选择，不覆盖媒体表的主用项。
+function preferredSpeech() {
+  return (admin.isSoloDesktop() ? config.desktop_tts_model : prefs.current()?.preferred_tts_model) || "";
+}
+
+app.post("/api/my-speech", (req, res) => {
+  const id = req.body?.tts_model;
+  if (typeof id !== "string" || (id && !mediaModels.speechChoices(config, !isPlatformOwner(req)).some(m => m.id === id))) {
+    return res.status(400).json({ error: "语音模型未配置或未向你共享，请重新选择。" });
+  }
+  if (admin.isSoloDesktop()) {
+    const previous = config.desktop_tts_model;
+    config.desktop_tts_model = id;
+    try { saveConfig(); } catch (e) { config.desktop_tts_model = previous; throw e; }
+  } else {
+    if (!req.user?.username) return res.status(401).json({ error: "请先登录" });
+    prefs.write(req.user, { preferred_tts_model: id });
+  }
+  res.json({ ok: true, preferred_tts_model: id });
+});
+
 app.get("/api/settings", (req, res) => {
   // 个人偏好压在全局配置上面。没有个人偏好文件时这几个 *Cfg 原样返回 config 的那一份
   const myAgent = prefs.agentCfg(config);
   const myPet = prefs.petCfg(config);
   const myModel = prefs.modelCfg(config);
+  const sharedSpeechOnly = !isPlatformOwner(req);
+  const speechChoices = mediaModels.speechChoices(config, sharedSpeechOnly);
+  const speechIds = new Set(speechChoices.map(m => m.id));
+  const visibleMedia = (config.media_models || []).filter(m => !sharedSpeechOnly || m.cap !== "tts" || speechIds.has(m.id));
   // 跟真跑的时候同一个判断：成员没选过、管理员那个本机引擎又没给他打开，这里就报内置
   const myEngine = engines.currentId(config, { user: req.user && req.user.username });
   const lay = taskDirs.folderLayout(getWorkspaceDir(), layoutAnchors());
@@ -2364,7 +2392,11 @@ app.get("/api/settings", (req, res) => {
       webhook_secret: (config.im || {}).webhook_secret || "",
       session_idle_hours: +(config.im || {}).session_idle_hours || 0,
     },
-    media: maskMedia(config.media, isPlatformOwner(req)),
+    media: maskMedia(sharedSpeechOnly
+      ? { ...config.media, tts: mediaModels.flatten(config.providers, visibleMedia).tts }
+      : config.media, isPlatformOwner(req)),
+    speech_choices: speechChoices,
+    preferred_tts_model: preferredSpeech(),
     // 嵌入接口（语义召回）。Key 跟别的一样只回八颗星 + has_key
     embedding: embeddingView(req),
     // 渠道表：一把 Key 一行，图/视频/语音/视觉都引用它。普通成员看得见有哪些渠道，但看不到 Key——
@@ -2380,7 +2412,7 @@ app.get("/api/settings", (req, res) => {
       key_hint: isPlatformOwner(req) ? keyHint(p.api_key) : "",
       has_key: !!p.api_key,
     })),
-    media_models: config.media_models || [],
+    media_models: visibleMedia,
     // 启动时替用户改挂过的媒体模型，只回一次。只给平台管理员：改的是整台机器的配置
     moved_on_boot: isPlatformOwner(req) ? takeMovedOnBoot() : [],
     security: config.security,
@@ -4440,6 +4472,7 @@ function mergeDiskEdits() {
   fillDefaults(disk, CONFIG_DEFAULTS);
   disk.shortcuts = disk.shortcuts || {};
   disk.assistant = { ...ASSISTANT_DEFAULT, ...(disk.assistant || {}) };
+  disk.assistant.name = prefs.assistantName(disk.assistant.name);
   // 换内容不换对象：llm、security、tools 这些模块启动时就把 config 的引用拿走了，
   // 这里要是 config = disk，它们手上还攥着老的那份，界面显示新值、干活用老值。
   for (const k of Object.keys(config)) delete config[k];
@@ -6186,7 +6219,7 @@ function inspectBackup(p) {
       execFile("tar", args, opt, (err, out) => { // windowsHide 在 opt 里
         if (!err) return resolve(String(out || ""));
         if (err.code === "ENOENT") return reject(new Error("系统里没有 tar 命令（macOS/Linux/Windows 10 1803+ 都自带）"));
-        if (err.code === "ENOBUFS") return reject(new Error("这个包里的文件太多了，不像是 OpenWorkBuddy 的备份"));
+        if (err.code === "ENOBUFS") return reject(new Error("这个包里的文件太多了，不像是 艾景特工作 的备份"));
         reject(new Error("这个文件打不开，可能不是完整的 .tar.gz：" + (err.message || "").split("\n")[0]));
       })
     );
@@ -6330,7 +6363,7 @@ app.get("/api/memory/export", (req, res) => {
   const u = req.user ? req.user.username : undefined;
   const items = memory.list(u);
   const lines = [
-    "# OpenWorkBuddy 记忆导出",
+    "# 艾景特工作 记忆导出",
     "",
     `导出时间：${new Date().toLocaleString("zh-CN")}${req.user ? ` · 账号：${req.user.username}` : ""}`,
     "",
@@ -8234,7 +8267,7 @@ app.post("/api/preview/start", (req, res) => {
       rs.setHeader("Set-Cookie", `openworkbuddy_preview=${token}; Path=/; HttpOnly; SameSite=Lax`);
       return nx();
     }
-    rs.status(401).type("text/plain; charset=utf-8").send("这个预览链接要带令牌才能看（回 OpenWorkBuddy 里重新复制一次）");
+    rs.status(401).type("text/plain; charset=utf-8").send("这个预览链接要带令牌才能看（回 艾景特工作 里重新复制一次）");
   });
   site.use((rq, rs, nx) => {
     try {
@@ -8530,7 +8563,8 @@ function taskBillingScope(req, res, next) {
   if (activeRuns.has(id)) return next();
   try { if (mode === "team") taskBilling.sharedModel(config, session.model); } catch(e) { return res.status(400).json({ error: e.message }); }
   session.billing_scope = mode;
-  taskBilling.withTask({ billing_scope: mode, sessionId: id }, next);
+  mediaModels.withChatSpeech(preferredSpeech(), mode === "team" || !isPlatformOwner(req),
+    () => taskBilling.withTask({ billing_scope: mode, sessionId: id }, next));
 }
 app.post("/api/chat", taskBillingScope, async (req, res) => {
   const { sessionId, message, mode, regen, lang, lane, shown, adopt_uploads } = req.body || {};
@@ -9943,6 +9977,7 @@ app.post("/api/session/:id/model", (req, res) => {
   const name = (req.body || {}).model;
   const s = guardSession(req, res);   // 别人的对话不许换模型——换掉之后他下一句话就烧在另一个模型上
   if (!s) return;
+  if (!Object.hasOwn(req.body || {}, "model")) return res.status(400).json({ error: "请选择对话模型" });
   if (name === null || name === undefined || name === "") {
     delete s.model;
     // 「跟随全局默认」也是一次手动选择：不记的话下一个新对话又被「沿用上次选的」拽回旧模型
@@ -9959,6 +9994,8 @@ app.post("/api/session/:id/model", (req, res) => {
     if (ownPrefs(req)) prefs.write(req.user, { last_picked_model: s.model });
     else if (config.last_picked_model !== s.model) { config.last_picked_model = s.model; saveConfig(); }
   }
+  // 新对话的第一次选择可能早于第一条消息，先确定归属。
+  if (req.user && !sessionOwner(s)) s.user = req.user.username;
   saveSession(req.params.id);
   res.json({ ok: true, model: s.model || null });
 });
@@ -10658,7 +10695,7 @@ async function main() {
     onResult: async (item, text) => {
       // 机器人那头不渲染 markdown，正文里的提示条记号先换成文字标签
       const report = {};
-      await notify.pushBots(config, `【OpenWorkBuddy·定时任务】${item.name}\n${callout.strip(text || "").slice(0, 800)}`, { user: (item && item.user) || "", report });
+      await notify.pushBots(config, `【艾景特工作·定时任务】${item.name}\n${callout.strip(text || "").slice(0, 800)}`, { user: (item && item.user) || "", report });
       return report;
     },
   });
@@ -10680,7 +10717,7 @@ async function main() {
       const r = await evolve.runReview({ llm, days: ev.days || evolve.CAPS.window });
       evolve.recordRun({ ok: true, trigger: "夜间", turns: r.mined.turns, added: (r.added || []).length, gated: (r.gated || []).length, notes: r.notes || [] });
       if ((r.added || []).length) {
-        notify.pushBots(config, `【OpenWorkBuddy·自进化】昨夜复盘：${r.mined.turns} 个回合，${r.added.length} 条改进提案等你审（设置→自进化）`);
+        notify.pushBots(config, `【艾景特工作·自进化】昨夜复盘：${r.mined.turns} 个回合，${r.added.length} 条改进提案等你审（设置→自进化）`);
       }
     } catch (e) {
       // 后台飞轮吞掉异常，等于这条链早就停了而你还以为它在转。成败都落一行，界面上看得见
@@ -10811,7 +10848,7 @@ async function main() {
   if (host !== "127.0.0.1" && host !== "localhost") {
     console.warn(`▲ 正在监听 ${host}:${bound}（非本机）。请确认前面有反向代理 + HTTPS，且已经注册了管理员账号——否则任何人都能拿到这台机器的 shell。`);
   }
-  console.log(`OpenWorkBuddy 已启动: http://localhost:${bound}（服务端初始化 ${Date.now() - BOOT_T0}ms）`);
+  console.log(`艾景特工作 已启动: http://localhost:${bound}（服务端初始化 ${Date.now() - BOOT_T0}ms）`);
   // 命令行 / Docker 部署的人可能从头到尾不打开「关于」页，启动日志是他一定会看到的那一屏。
   // 一行说完，按显示宽度（中文算 2 列）不过 80 列，窄终端里不折行
   console.log("授权: 个人非商用免费；公司使用和个人商用需商业授权 · COMMERCIAL-LICENSE.md");
@@ -10912,16 +10949,16 @@ async function listenWithFallback(expressApp, host, wanted) {
     if (err.code !== "EADDRINUSE" || !loopback) { bootFailed(err); return null; }
     if (i === 0 && (await portHeldByUs(host, p))) {
       if (tellShell(p, { reused: true })) {
-        console.log(`端口 ${p} 上已经有一台 OpenWorkBuddy 在跑，这个窗口直接连过去，不重复起服务。`);
+        console.log(`端口 ${p} 上已经有一台 艾景特工作 在跑，这个窗口直接连过去，不重复起服务。`);
         return null;
       }
-      console.error(`端口 ${p} 上已经有一台 OpenWorkBuddy 在跑了。`);
+      console.error(`端口 ${p} 上已经有一台 艾景特工作 在跑了。`);
       console.error(`  直接用它：http://localhost:${p}`);
       console.error(`  非要再起一台：PORT=${p + 1} node server.js`);
       try { mcpManager.stopAll(); } catch {} // 别把 MCP 那几个子进程扔在后台
       process.exit(1);
     }
-    console.warn(`端口 ${p} 被别的程序占着（应答的不是 OpenWorkBuddy），换一个再试。`);
+    console.warn(`端口 ${p} 被别的程序占着（应答的不是 艾景特工作），换一个再试。`);
   }
   bootFailed(new Error(`从 ${wanted} 起连试了 ${TRIES} 个端口都被占着，让系统随便挑一个也没成`));
   return null;

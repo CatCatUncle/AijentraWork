@@ -112,12 +112,12 @@ const SEND_HTML = "<!doctype html><meta charset='utf-8'><body><div id='session-t
 const SEND_STUBS = [
   "let sessions = []; let sessionId = null;",
   "let activeProject = 'p1', activeLane = 'office';",
-  "let pendingModel = undefined;",
+  "let pendingModel; const modelSaves = new Map();",
+  "async function saveSessionChoices(id, changes) { window.choice = {id, ...changes}; return !window.rejectChoice; }",
   "window.saved = 0; function saveSessions() { window.saved++; }",
   "function curBusy() { return false; }",
   "function closeAssistView() {}",
   "function stripSceneTag(t) { return String(t).replace(/^【[^】]*】/, ''); }",
-  "window.modelSet = null; async function setSessionModel(m) { window.modelSet = m; }",
   "window.turns = []; async function runTurn(sid, text, mode, regen) { window.turns.push({ sid: sid, text: text, mode: mode, regen: regen }); }",
   "window.hist = 0; function renderHistory() { window.hist++; }",
 ].join("\n");
@@ -128,6 +128,7 @@ const SEND_CHECKS = `
   const ok = (name, cond, msg) => { if (!cond) throw new Error(name + "：" + (msg || "断言失败")); names.push(name); };
 
   // ---- 1. 附件是先传后发的：上传那一刻就得有 id，服务端才知道该把文件放进谁的成果文件夹 ----
+  pendingModel = "chat-a";
   const sid = ensureSessionId();
   ok("发消息之前就能现取一个会话 id", typeof sid === "string" && /^s_/.test(sid), JSON.stringify(sid));
   ok("现取之后全局那个也跟着定了", sessionId === sid, String(sessionId));
@@ -136,6 +137,7 @@ const SEND_CHECKS = `
 
   // ---- 2. 然后才发第一条：列表要建行，而且必须沿用上传时那个 id ----
   await doSend("【任务类型：数据分析】把这张图里的表整理成 csv", "auto");
+  ok("先选对话再上传：首轮保存到上传的会话", choice.id === sid && choice.model === "chat-a" && !("tts_model" in choice) && !pendingModel);
   ok("第一条消息给历史列表建了一行", sessions.length === 1, JSON.stringify(sessions));
   ok("★沿用上传时那个 id★（另起一个的话，刚传上去的图就留在别人的文件夹里了）", sessions[0].id === sid, sessions[0].id + " vs " + sid);
   ok("这一轮也是拿这个 id 跑的", turns.length === 1 && turns[0].sid === sid, JSON.stringify(turns));
@@ -158,6 +160,10 @@ const SEND_CHECKS = `
 
   // ---- 4. ★反向对照★ 一个附件都没传、直接发第一条：照样得建行 ----
   sessionId = null; sessions = []; turns.length = 0;
+  window.rejectChoice = true; pendingModel = "invalid";
+  await doSend("不许悄悄发出去", "auto");
+  ok("保存失败保留草稿，不新建历史或误用默认模型", turns.length === 0 && !sessions.length && pendingModel === "invalid");
+  window.rejectChoice = false; pendingModel = undefined;
   await doSend("直接开一条新的", "auto");
   ok("★反向对照★ 没传过附件也照样建行", sessions.length === 1 && /^s_/.test(sessions[0].id), JSON.stringify(sessions));
   ok("★反向对照★ 这一轮跑的就是新建那条的 id", turns.length === 1 && turns[0].sid === sessions[0].id, JSON.stringify(turns));
@@ -1460,7 +1466,7 @@ const ENG_CHECKS = `
   const ok = (name, cond, msg) => { if (!cond) throw new Error(name + "：" + JSON.stringify(msg === undefined ? "断言失败" : msg)); names.push(name); };
   const box = document.getElementById("box");
   const PAY = (cur) => ({ current: cur,
-    builtin: { id: "builtin", label: "内置引擎", launchHeader: "OpenWorkBuddy 自己的 agent 循环", note: "用你在「模型」里配置的 API Key 跑" },
+    builtin: { id: "builtin", label: "内置引擎", launchHeader: "艾景特工作 自己的 agent 循环", note: "用你在「模型」里配置的 API Key 跑" },
     engines: [
       { id: "claude-code", label: "本机 Claude Code", installed: true, version: "2.1.278 (Claude Code)", how: "PATH",
         path: "/u/.local/bin/claude", launchHeader: "claude -p --output-format stream-json",
@@ -3125,6 +3131,8 @@ const WIN_STUBS = TRAIL_STUBS + "\n" + [
   "var sessionDirs = new Map(), sessionAttachDirs = new Map(), openDirs = new Set(), filesAllScope = false, renderFiles = () => {};",
   "var sessionRootFiles = new Map(), sessionAttachSpots = new Map();",
   ROOTFILES_SRC,
+  APP02X.slice(APP02X.indexOf("function applySessionModels("), APP02X.indexOf("// 模型健康小标")),
+  "var pendingModel;",
   "var sessionModels = new Map(), updateModelLabel = () => {}, sessionGoals = new Map(), renderGoalCard = () => {};",
   "var currentUser = null, renderUserChip = () => {};",
   "var SCROLL_REAL = " + scrollKit(WIN_SCROLL_SRC) + ";",
@@ -6926,6 +6934,10 @@ const GATE_CHECKS = `
     const j = (v, okFlag) => Promise.resolve({ ok: okFlag !== false, status: okFlag === false ? 403 : 200, json: () => Promise.resolve(v) });
     if (url === "/api/settings" && method === "GET") return j({
       platform_owner: owner,
+      speech_choices: owner ? [] : [
+        {id:"a", name:"语音甲", channel:"渠道甲", model:"tts", voice:"Cherry", default:true},
+        {id:"b", name:"语音乙", channel:"渠道乙", model:"tts", voice:"Alloy"},
+      ],
       // 两条模型挂在同一个渠道上——「一把 Key 挂一排模型」正是这一屏要画对的东西；
       // 火山那行空着 Key，用来验「没填的不摊在主列表里，但要有地方能找到」
       providers: provs.map((x) => ({ ...x })),
@@ -6991,6 +7003,16 @@ const GATE_CHECKS = `
   ok("媒体模型：成员这儿没有默认单选钮，只有一句人话",
     !mp.querySelector("input[name^=def-]") && !mp.querySelector(".mm-new") && /归平台管理员/.test(mp.textContent));
   ok("而且告诉他这几路现在有几个模型可用（不是一句「没权限」了事）", /个模型可用|还没配/.test(mp.textContent));
+  const speech = mp.querySelector("#my-speech");
+  ok("成员能在设置里选语音模型，显示渠道与音色", speech && speech.options.length === 3 && /渠道乙.*Alloy/.test(speech.textContent));
+  posts = [];
+  speech.value = "b";
+  await speech.onchange();
+  ok("默认语音只存个人偏好，不写共享模型表", posts.length === 1 && posts[0].url === "/api/my-speech" && posts[0].body.tts_model === "b");
+  ok("配音概览跟着当前选择更新", mp.querySelector('[data-goto="tts"] b').textContent === "语音乙");
+  speech.value = "";
+  await speech.onchange();
+  ok("可以恢复默认语音", posts[1].body.tts_model === "" && mp.querySelector('[data-goto="tts"] b').textContent === "语音甲");
   ok("属于他自己的那颗开关还在（新对话沿用上次选的模型）", !!mp.querySelector("#mf-follow-last"));
   posts = [];
   mp.querySelector("#mf-follow-last").checked = false;
@@ -14090,16 +14112,16 @@ const MASK_CHECKS = (script) => `
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const n = (${script});
   ok("遮罩脚本装上并报出清单条数", n >= 2 && window.__demoMask && window.__demoMask.pairs === n);
-  ok("静态文本里的临时目录换成 ~/OpenWorkBuddy-demo", document.getElementById("t1").textContent === "正在处理 ~/OpenWorkBuddy-demo/workspace/销售明细.csv");
-  ok("输入框的 value 也遮", document.getElementById("i1").value === "~/OpenWorkBuddy-demo/out.xlsx");
+  ok("静态文本里的临时目录换成 ~/艾景特工作-demo", document.getElementById("t1").textContent === "正在处理 ~/艾景特工作-demo/workspace/销售明细.csv");
+  ok("输入框的 value 也遮", document.getElementById("i1").value === "~/艾景特工作-demo/out.xlsx");
   ok("title 里的 bot id 换成圆点", document.getElementById("b1").title === "●●●●●● 绑定");
   const host = document.getElementById("host");
   host.innerHTML = "<p id='p2'>后插入 /tmp/owb-demo-1/a/b</p>";
   await wait(40);
-  ok("后插入的节点被观察者接手遮掉", document.getElementById("p2").textContent === "后插入 ~/OpenWorkBuddy-demo/a/b");
+  ok("后插入的节点被观察者接手遮掉", document.getElementById("p2").textContent === "后插入 ~/艾景特工作-demo/a/b");
   document.getElementById("t1").firstChild.data = "改成 /tmp/owb-demo-1/c";
   await wait(40);
-  ok("原地改文字（流式那种）也遮", document.getElementById("t1").textContent === "改成 ~/OpenWorkBuddy-demo/c");
+  ok("原地改文字（流式那种）也遮", document.getElementById("t1").textContent === "改成 ~/艾景特工作-demo/c");
   const b = document.createElement("b"); b.textContent = "cli_a1b2c3d4e5"; host.appendChild(b);
   await wait(40);
   ok("后插入的 bot id 遮成圆点", b.textContent === "●●●●●●");
@@ -14514,7 +14536,7 @@ var __LANES_OK = { lanes: [
   { id: "office", name: "办公", short: "办公", hint: "做表、写稿、出图、发消息——鼠标流",
     detail: "本机的桌面办公 agent：专家团、技能库、记忆、生图生视频都在这条线上" },
   { id: "cli", name: "工程", short: "工程", hint: "写代码、跑脚本、查日志——键盘流",
-    detail: "本机 OpenWorkBuddy 命令行（openworkbuddy）那条线：终端里起的任务都归这儿，手机上点开就能接管、插话" },
+    detail: "本机 艾景特工作 命令行（openworkbuddy）那条线：终端里起的任务都归这儿，手机上点开就能接管、插话" },
 ], current: "office", cliLive: [], cliRunning: 0 };
 `;
 const LANE_CHECKS = `
@@ -16146,7 +16168,7 @@ const PILL_SELS = [
 const PILL_HTML = "<!doctype html><meta charset='utf-8'><style>" + UI_CSS + "</style><style>" + INDEX_CSS
   + "</style><style>body{margin:0;padding:12px}</style><body>"
   // 品牌位照抄真结构：.brand > div > .tag，这是名字撞车那处
-  + `<aside><div class="brand"><div class="mark mk">W</div><div><div class="name">OpenWorkBuddy</div>`
+  + `<aside><div class="brand"><div class="mark mk">W</div><div><div class="name">艾景特工作</div>`
   + `<div class="tag">开源版 · 一句话让 AI 替你上班</div></div></div></aside>`
   + PILL_SELS.map((c) => `<div data-case="${c.sel}">${c.html}</div>`).join("")
   + "</body>";

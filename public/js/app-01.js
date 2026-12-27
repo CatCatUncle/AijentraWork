@@ -23,7 +23,7 @@ let defaultLane = "office";  // 老会话没记过 lane 时归到这条线；服
 let laneInfo = [];           // /api/lanes 回来的那两行；拉回来之前用 LANE_FALLBACK 先画着
 const LANE_FALLBACK = [
   { id: "office", name: "办公", hint: "做表、写稿、出图、发消息——鼠标流" },
-  { id: "cli", name: "工程", hint: "写代码、跑脚本、查日志——键盘流；终端里 openworkbuddy 起的任务也在这儿" },
+  { id: "cli", name: "工程", hint: "写代码、跑脚本、查日志——键盘流；终端里启动的任务也在这儿" },
 ];
 let cliLiveRows = []; // 终端里正在跑（或刚跑完）的那几趟，服务端从 data/cli-live/ 读来的
 let cliWatch = null;  // 正在跟的那趟终端任务 { id, es, ui, live }
@@ -31,7 +31,7 @@ try { const v = localStorage.getItem("owb_lane"); if (v === "cli" || v === "offi
 let currentUser = null; // 登录后由 initAuth() 填充
 /** 内置猫标的哨兵值。不是 emoji 也不是 data URI，avatarBits 单独认它 */
 const ASSISTANT_MARK = "@cat";
-let assistant = { name: "OpenWorkBuddy", avatar: ASSISTANT_MARK }; // 助理的名字/头像，可在设置里改；登录后拉真值
+let assistant = { name: "艾景特工作", avatar: ASSISTANT_MARK }; // 助理的名字/头像，可在设置里改；登录后拉真值
 let isReplaying = false; // 回放历史任务中：事件照走一遍渲染，但不许它去动"当前"的文件面板和预览
 let replayFeedback = null; // 回放时：turn 下标 → 之前点过的 👍👎，操作条据此把高亮亮回来
 // 往前补画更早的几轮时（showOlderTurns）为真。那几轮比屏幕上的旧，却是后画的：
@@ -149,6 +149,7 @@ const sessionAttachSpots = new Map();
 const attachPaths = new Map();
 const sessionModels = new Map(); // sessionId -> 该对话指定的模型名（没有 = 跟随全局默认）
 const sessionGoals = new Map(); // sessionId -> 该对话的目标状态（Goal 模式的目标卡）
+const modelSaves = new Map(); // 同一个会话按选择顺序保存，首条消息等保存成功再发
 let pendingModel; // 新对话还没发首条消息就选了模型：先记着，会话建好后再落到服务端
 // 助理模式（🤖 助理页）没有会话 id，模型另存一份，服务端落在 config.assist_model 里。
 // inAssistMode 由 app-03.js 的 openPageView/closeAssistView 维护——那边的 pageKind 是 let，
@@ -6982,6 +6983,21 @@ document.addEventListener("click", () => closeAllMenus());
 
 // ================= 模型选择（输入卡片右下角，仿官方 Auto ▾） =================
 const modelMenu = setupPicker("model-btn", "model-menu");
+{
+  const menu = modelMenu;
+  const button = menu.previousElementSibling;
+  button.setAttribute("aria-controls", menu.id);
+  button.setAttribute("aria-expanded", "false");
+  new MutationObserver(() => button.setAttribute("aria-expanded", String(menu.classList.contains("show"))))
+    .observe(menu, { attributes: true, attributeFilter: ["class"] });
+  button.parentElement.addEventListener("keydown", e => {
+    if (imeKey(e)) return;
+    if (e.key === "Escape" && menu.classList.contains("show")) {
+      menu.classList.remove("show");
+      button.focus();
+    }
+  });
+}
 const thinkingMenu = setupPicker("thinking-btn", "thinking-menu");
 const quickThinkLabel = { auto: "自动", off: "关", low: "低", medium: "中", high: "高" };
 function updateQuickThinkingLabel(level, unavailable = false) {
@@ -7113,7 +7129,7 @@ function syncNavByRole() {
 // 每个对话可以各选各的：切换对话时标签跟着换，别的对话完全不受影响
 function currentSessModel() {
   if (inAssistMode) return assistModel;
-  return sessionId === null ? pendingModel : sessionModels.get(sessionId);
+  return pendingModel || sessionModels.get(sessionId);
 }
 // 「新对话沿用上次手动选的模型」（设置 → 模型 里的开关）：算出新对话该预选谁。
 // 直接写进 pendingModel 让标签立刻显示出来——用户发消息前就看得见用的是哪个，绝不静默换模型
@@ -7187,7 +7203,7 @@ async function setSessionModel(name) { // name: 模型名；null = 跟随全局�
     updateModelLabel();
     return;
   }
-  if (sessionId === null) {
+  if (!sessionListed() && !modelSaves.has(sessionId)) {
     pendingModel = name || undefined;
     // 空白新对话里点「跟随全局默认」：没有对话可挂，直接把「上次选的」清掉。
     // 不清的话发出第一句前一切正常，下一个新对话又被沿用成旧模型
@@ -7198,13 +7214,34 @@ async function setSessionModel(name) { // name: 模型名；null = 跟随全局�
     updateModelLabel();
     return;
   }
-  try {
-    const r = await fetch("/api/session/" + encodeURIComponent(sessionId) + "/model", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: name }) }).then(x => x.json());
-    if (r && r.error) return toast(r.error, "triangle-alert");
-    if (name) sessionModels.set(sessionId, name); else sessionModels.delete(sessionId);
-    if (settingsCache) settingsCache.last_picked_model = name || ""; // 服务端也记了（选「跟随全局默认」记的是空），这里同步本地缓存
-  } catch {}
-  updateModelLabel();
+  pendingModel = undefined;
+  await saveSessionChoices(sessionId, { model: name });
+}
+function saveSessionChoices(sid, changes) {
+  const previous = modelSaves.get(sid);
+  const save = (async () => {
+    if (previous) await previous;
+    try {
+      const response = await fetch("/api/session/" + encodeURIComponent(sid) + "/model", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(changes),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.ok) throw new Error(data.error || "模型选择未保存");
+      if (changes.model !== undefined && settingsCache) settingsCache.last_picked_model = data.model || "";
+      applySessionModels(sid, data);
+      if (sessionId === sid) updateModelLabel();
+      return true;
+    } catch (e) {
+      toast(e.message || "模型选择未保存", "triangle-alert");
+      return false;
+    }
+  })();
+  modelSaves.set(sid, save);
+  save.finally(() => { if (modelSaves.get(sid) === save) modelSaves.delete(sid); });
+  return save;
+}
+function applySessionModels(sid, data) {
+  if (data.model) sessionModels.set(sid, data.model); else sessionModels.delete(sid);
 }
 // 模型健康小标：近 N 次任务的成败（服务端账本）。连挂 ≥2 标红——坏渠道一眼看出来，不用踩了才知道
 // 只产内容，不带前后分隔符——分隔符归拼接的人管。以前把「 · 」焊在这里，模型设置那边要

@@ -6,7 +6,7 @@
  * 多人服务器上普通成员拿到的 api_key 是一串星号，只有这个布尔是真的。
  */
 function modelReady(m) {
-  if (/localhost|127\.0\.0\.1|0\.0\.0\.0/.test(String(m.base_url || ""))) return true;
+  if (m.provider === "ollama" || /^https?:\/\/(?:localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])(?=[:/]|$)/i.test(String(m.base_url || ""))) return true;
   return m.has_key !== undefined ? !!m.has_key : !!String(m.api_key || "").trim();
 }
 
@@ -48,8 +48,8 @@ function renderModelMenu(menu = modelMenu) {
   const candidates = menu === modelMenu && typeof taskModelChoices === "function" ? taskModelChoices(settingsCache.models) : settingsCache.models;
   const usable = candidates.filter(modelReady);
   const waiting = candidates.length - usable.length;
-  menu.innerHTML = `<div class="mi ${ov ? "" : "on"}" data-act="default" style="justify-content:space-between">
-      <span>${ic("rotate-ccw")}跟随全局默认 <span class="sub">${esc(modelShown(defaultName))}${hbDef ? " · " + hbDef : ""}</span></span>${ov ? "" : `<span style="color:var(--owb-ok-text)">${ic("check")}</span>`}</div>`
+  menu.innerHTML = `<div class="model-hint">对话模型 · 下一轮生效</div><div class="mi ${ov ? "" : "on"}" data-act="default" style="justify-content:space-between">
+      <span>${ic("rotate-ccw")}跟随默认 <span class="sub">${esc(modelShown(defaultName))}${hbDef ? " · " + hbDef : ""}</span></span>${ov ? "" : `<span style="color:var(--owb-ok-text)">${ic("check")}</span>`}</div>`
     + usable.map(m => {
       const on = m.name === ov;
       const hb = healthBadge(m.name);
@@ -60,6 +60,14 @@ function renderModelMenu(menu = modelMenu) {
     + (!usable.length ? `<div class="mi-note">${ic("triangle-alert")}一个填了 Key 的模型都还没有，先去下面加一个</div>`
       : waiting ? `<div class="mi-note">还有 ${waiting} 个模型没填 Key，填上才会出现在这里</div>` : "")
     + `<div class="mi" data-act="manage" style="border-top:1px solid var(--owb-border);margin-top:4px">${ic("settings")}管理模型…</div>`;
+  menu.querySelectorAll(".mi").forEach(mi => {
+    mi.tabIndex = 0;
+    mi.setAttribute("role", "button");
+    mi.onkeydown = e => {
+      if (imeKey(e)) return;
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mi.click(); }
+    };
+  });
   menu.querySelectorAll(".mi").forEach(mi => mi.onclick = async () => {
     menu.classList.remove("show");
     if (mi.dataset.act === "manage") return openModal("settings", "models");
@@ -927,7 +935,7 @@ document.getElementById("lane-tabs").addEventListener("click", (e) => {
   if (activeLane === "cli" && typeof mergeServerSessions === "function") mergeServerSessions();
 });
 
-// ---------- 工程线：终端（openworkbuddy 命令行）里正在跑的活儿 ----------
+// ---------- 工程线：终端（命令行）里正在跑的活儿 ----------
 /**
  * 终端是另一个进程，服务端也只是替我们读那个目录，所以只能轮询。
  * 人就在工程线上看着时勤一点，在办公线上懒一点——标签上那个数字不许是假的，
@@ -1376,7 +1384,7 @@ function renderHistory() {
   if (!histScope && !histQuery && pinnedFiles.length) rows.push(sec("files", I18N.t("文件置顶")), ...pinnedFiles.map((f) => ["f:" + pinFileId(f), pinnedFileHtml(f)]));
   for (const g of days) rows.push(sec(g.k, g.label), ...g.rows.sort((a, b) => askFirst(a.id) - askFirst(b.id)).map(row));
   // 终端里正在跑的那几条，直接排在同一张列表的最上面，不再单开一撮。
-  // 以前这里是「任务历史 → 10 → 终端里（openworkbuddy 命令行） → 才轮到内容」，三行铺垫才见着第一条任务。
+  // 以前这里是「任务历史 → 10 → 终端里（命令行） → 才轮到内容」，三行铺垫才见着第一条任务。
   // 现在是一张列表：来路和状态用行内的小图标表示，正在跑的排前面，不为一种来路单开一节。
   // 「怎么一开始显示：任务历史 10 终端里（命令行） 然后是具体的内容了」（原话里是改名前的旧命令名）
   let head = [];
@@ -1388,8 +1396,8 @@ function renderHistory() {
     head = ordered.map((r) => {
       const t = stripSceneTag(r.title) || "终端里的任务";
       const tip = r.live ? "正在跑——点开能看见它在干什么，也能插话" : (r.died ? "终端被关掉了，没跑完" : "刚跑完");
-      return ["c:" + r.id, `<div class="hist-item ${r.id === sessionId ? "active" : ""}" data-cli="${esc(r.id)}" title="${esc(t + "\n" + (r.cwd || "") + "\n" + "来自终端（openworkbuddy 命令行）· " + tip)}">`
-        + `<span class="hsrc" title="${esc("在终端里起的（openworkbuddy 命令行）")}" aria-label="${esc("来自终端")}">${ic("terminal")}</span>`
+      return ["c:" + r.id, `<div class="hist-item ${r.id === sessionId ? "active" : ""}" data-cli="${esc(r.id)}" title="${esc(t + "\n" + (r.cwd || "") + "\n" + "来自终端（命令行）· " + tip)}">`
+        + `<span class="hsrc" title="${esc("在终端里起的（命令行）")}" aria-label="${esc("来自终端")}">${ic("terminal")}</span>`
         + `<span class="ht">${esc(t)}</span>${attnDotHtml(r.id, !!r.live)}</div>`];
     });
   }
@@ -2259,6 +2267,7 @@ async function openSession(id, opts) {
   closeAssistView();
   stopCliWatch(); // 换了会话就别再往上一趟里塞事件了
   sessionId = id;
+  pendingModel = undefined;
   planPlaceholder = ""; // 「哪一步要改？」问的是上一个会话那份计划
   attnSeen(id); // 点开了就算看过：侧栏上那颗「出错了/跑完了」熄掉
   // 上个会话开着的预览/文件面板不带进来
@@ -2312,7 +2321,7 @@ async function openSession(id, opts) {
   filesAllScope = false; // 成果区跟着换到这个对话自己的那一格
   renderFiles(filesCache);
   if (typeof loadTaskBillingScope === "function") loadTaskBillingScope(sid, data.billing_scope, (data.transcript || []).length > 0);
-  if (data.model) sessionModels.set(sid, data.model); else sessionModels.delete(sid);
+  applySessionModels(sid, data);
   updateModelLabel();
   if (data.goal) sessionGoals.set(sid, data.goal); else sessionGoals.delete(sid);
   renderGoalCard();
@@ -2892,6 +2901,11 @@ async function stopTask() {
   syncSendBtn();
 }
 async function send() {
+  // composeOutgoing 会清掉输入框、引用和附件。先保存选择，失败还可以原样重试。
+  if (pageKind !== "assist" && !cliBusy() && !curBusy() &&
+      (pendingModel || modelSaves.has(sessionId))) {
+    if (!await prepareModelChoices()) return;
+  }
   let text = composeOutgoing();
   if (!text) return;
   const adopt = outgoingAdopt;
@@ -2918,18 +2932,34 @@ async function send() {
 /** 左边历史列表里有没有这条对话那一行。取过 id 不等于列过——先传附件时 id 就已经有了，但人还没发出去 */
 const sessionListed = () => !!sessionId && sessions.some((s) => s.id === sessionId);
 
+// 附件可能提前取了 id。保存期间再改选时，继续等最后一次选择写完。
+async function prepareModelChoices() {
+  const sid = ensureSessionId();
+  while (modelSaves.has(sid) || pendingModel) {
+    const saving = modelSaves.get(sid);
+    if (saving) {
+      if (!await saving || sessionId !== sid || curBusy()) return false;
+      continue;
+    }
+    const changes = { model: pendingModel };
+    if (!await saveSessionChoices(sid, changes) || sessionId !== sid) return false;
+    if (pendingModel === changes.model) pendingModel = undefined;
+  }
+  return sessionId === sid && !curBusy();
+}
+
 // regen=true 表示「重新生成」：服务端回滚最后一轮再重跑同一条消息
 async function doSend(text, mode, regen, shown, adopt) {
   if (curBusy()) return;
   planPlaceholder = ""; // 「哪一步要改？」问的就是这一句，发出去了就收回
   closeAssistView();
+  if ((pendingModel || modelSaves.has(sessionId)) && !await prepareModelChoices()) return;
   if (!sessionListed()) {
     ensureSessionId();
     const shortTitle = stripSceneTag(text).slice(0, 24); // 标题里不留场景标签，否则历史列表整排都是「【任务类型：…」
     sessions.unshift({ id: sessionId, ...(typeof taskBillingBody === "function" ? taskBillingBody(sessionId) : {}), title: shortTitle, at: Date.now(), project: activeProject, lane: activeLane });
     saveSessions();
     document.getElementById("session-title").textContent = shortTitle;
-    if (pendingModel) { const pm = pendingModel; pendingModel = undefined; await setSessionModel(pm); }
   } else {
     // 接着聊的老任务算「刚动过」：排回最前面、归进「今天」那组
     const i = sessions.findIndex((s) => s.id === sessionId);
@@ -3275,7 +3305,7 @@ async function reattachOne(sid) {
   if (data) setRootFiles(sid, data.root_files);
   if (data && data.att_dir) sessionAttachDirs.set(sid, data.att_dir);
   if (data) setAttachSpots(sid, data.att_spots);
-  if (data && data.model) sessionModels.set(sid, data.model);
+  if (data) applySessionModels(sid, data);
   if (data && data.goal) sessionGoals.set(sid, data.goal);
   const t = (data && data.transcript) || [];
   const lastUser = t.map((e) => e.type).lastIndexOf("user");
@@ -3760,7 +3790,7 @@ async function pollApprovals() {
   list.forEach(a => apSeen.add(a.id));
   if (fresh.length && isAway() && "Notification" in window && Notification.permission === "granted") {
     const a = fresh[0];
-    try { new Notification("OpenWorkBuddy 等你审批", { body: `${a.source ? `「${a.source}」· ` : ""}${a.kind}：${(a.text || "").slice(0, 80)}` }); } catch {}
+    try { new Notification("艾景特工作 等你审批", { body: `${a.source ? `「${a.source}」· ` : ""}${a.kind}：${(a.text || "").slice(0, 80)}` }); } catch {}
   }
   let bar = document.getElementById("approval-bar");
   if (!list.length) { if (bar) bar.remove(); return; }
@@ -4337,7 +4367,7 @@ async function postJson(url, body, timeoutMs) {
   } catch (e) {
     // abort 和真的连不上要分开说：一个是「它没回」，一个是「压根没连上」
     const aborted = e && (e.name === "AbortError" || ac?.signal.aborted);
-    return { data: null, why: aborted ? `等了 ${Math.round(ms / 1000)} 秒还没回应，后台可能卡住了` : "连不上本机服务（OpenWorkBuddy 后台是不是退出了？）" };
+    return { data: null, why: aborted ? `等了 ${Math.round(ms / 1000)} 秒还没回应，后台可能卡住了` : "连不上本机服务（艾景特工作 后台是不是退出了？）" };
   } finally {
     if (timer) clearTimeout(timer);
   }

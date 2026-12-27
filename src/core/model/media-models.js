@@ -993,6 +993,35 @@ function flatten(providers, models, prev) {
   return out;
 }
 
+// 一轮对话可能跨过多次工具调用。只记选择和权限，不把渠道密钥放进上下文，
+// 也不改 config.media；并发对话各用自己的选择，下一轮才读到中途的改动。
+const speechScope = new (require("async_hooks").AsyncLocalStorage)();
+function withChatSpeech(id, sharedOnly, run) {
+  return speechScope.run({ id: id || "", sharedOnly }, run);
+}
+
+function speechRows(config, sharedOnly) {
+  const channels = new Map((config.providers || []).map(p => [p.id, p]));
+  return (config.media_models || []).filter(m => {
+    if (m.cap !== "tts" || !m.id || !m.model) return false;
+    const p = channels.get(m.provider);
+    if (!p || (sharedOnly && p.share_members === false) || !p.base_url || !canHost(p.kind, "tts")) return false;
+    // 自建语音服务和自定义 HTTP 模板可以不使用渠道 Key。
+    return !!String(p.api_key || "").trim() || p.tts_api === "http" || /^https?:\/\/(?:localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])(?=[:/]|$)/i.test(p.base_url);
+  });
+}
+
+/** 只给选择器展示字段。同型号可以挂在不同渠道，选择用稳定的行 id。 */
+function speechChoices(config, sharedOnly) {
+  const rows = speechRows(config, sharedOnly);
+  const providers = config.providers || [];
+  return rows.map(m => {
+    const p = providers.find(row => row.id === m.provider);
+    return { id: m.id, name: m.name || m.model, model: m.model, voice: m.voice || "",
+      channel: p.name || p.id, team_available: p.share_members !== false, default: !!m.default };
+  });
+}
+
 /**
  * 给 agent / 工具用的解析结果：四路的默认配置 + 一张「还能选谁」的清单。
  * 清单里带着 Key，只在进程内流转，绝不回给前端（前端那份走 /api/settings，Key 另算）。
@@ -1008,7 +1037,14 @@ function resolve(config) {
       proto: protoOfChannel(p), provider: m.provider, channel: p.name || m.provider || "", default: !!m.default, ...chosenApi(m.cap, p),
     };
   });
-  return { ...(config.media || {}), list };
+  const scope = speechScope.getStore();
+  if (!scope) return { ...(config.media || {}), list };
+  // 每次执行都重新核对是否仍有权使用，避免移除共享后旧会话继续调用。
+  const ids = new Set(speechRows(config, scope.sharedOnly).map(m => m.id));
+  const visible = list.filter(m => m.cap !== "tts" || ids.has(m.id));
+  const rows = visible.filter(m => m.cap === "tts");
+  const tts = scope.id ? rows.find(m => m.id === scope.id) : rows.find(m => m.default) || rows[0];
+  return { ...config.media, list: visible, tts: tts || {}, pinnedSpeech: !!scope.id };
 }
 
 /**
@@ -1036,6 +1072,11 @@ class MediaPickError extends Error {}
  * 同一渠道上的几条同 id（只是名字不同）用哪条都一样，取第一条。
  */
 function pick(media, cap, want) {
+  // 用户在设置里指定的配音渠道优先于模型自动填写的 model；计费、缓存、分句与实际请求共用这里。
+  if (cap === "tts" && media?.pinnedSpeech) {
+    if (!media.tts?.id) throw new MediaPickError("所选语音模型当前不可用，请在「设置 → 模型 → 我的默认语音」中重新选择或恢复默认。");
+    return media.tts;
+  }
   const list = ((media || {}).list || []).filter((m) => m.cap === cap);
   const w = String(want || "").trim();
   if (!w) return (media || {})[cap] || {};
@@ -1313,7 +1354,7 @@ module.exports = {
   MEDIA_APIS, MEDIA_API_FIELD, MEDIA_API_KINDS, MEDIA_API_HOSTS, MEDIA_API_DEFAULT, isMediaApi, mediaApiOf, chosenApi, mediaApisOf, mediaCapOf, WAN_ASYNC_T2I,
   VIDEO_SPECS, videoSpecOf, videoPlan,
   providerKeyOf, uniqueId, normalizeProviders, baseForUse, isDashscopeBase, dedupeProviders,
-  normalize, flatten, resolve, pick, MediaPickError, upsertLegacy,
+  normalize, flatten, resolve, pick, MediaPickError, upsertLegacy, speechChoices, withChatSpeech,
   RELAY_KINDS, BRAND_HINTS, KIND_HOSTS, brandOf, brandInCatalog, arkDated, judgeKind, mismatch, idShapeError, canHost, kindLabel, rehomeMismatched,
   clientCatalog,
 };

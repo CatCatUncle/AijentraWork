@@ -8,7 +8,7 @@
 
 const ZH = /^zh/i.test(navigator.language || "");
 const T = {
-  addr: ["OpenWorkBuddy 的地址", "OpenWorkBuddy address"],
+  addr: ["艾景特工作 的地址", "艾景特工作 address"],
   code: ["配对码", "Pairing code"],
   codePh: ["设置 → 浏览器 里生成", "Get one in Settings → Browser"],
   go: ["配对", "Pair"],
@@ -16,11 +16,11 @@ const T = {
   unpair: ["断开", "Disconnect"],
   idle: ["还没配对", "Not paired yet"],
   connecting: ["正在连接…", "Connecting…"],
-  online: ["已连上 OpenWorkBuddy", "Connected to OpenWorkBuddy"],
+  online: ["已连上 艾景特工作", "Connected to 艾景特工作"],
   error: ["没连上", "Not connected"],
   who: ["账号：{owner}　地址：{addr}", "Account: {owner} · Address: {addr}"],
   where: ["要连的是：{host}", "Will connect to: {host}"],
-  remote: ["不是本机地址：确认这是你自己的 OpenWorkBuddy", "Not this computer: make sure it's your own OpenWorkBuddy"],
+  remote: ["不是本机地址：确认这是你自己的 艾景特工作", "Not this computer: make sure it's your own 艾景特工作"],
   badAddr: ["地址看不懂：要像 http://127.0.0.1:3800 这样", "Can't read that address. Try http://127.0.0.1:3800"],
   pairing: ["配对中…", "Pairing…"],
   noReply: ["后台没回话，关掉弹窗再打开试试", "No reply from the extension. Close and reopen this popup."],

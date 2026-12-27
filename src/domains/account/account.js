@@ -411,7 +411,7 @@ function startEnroll(username, issuer) {
   const secret = totp.generateSecret();
   u.totp = { secret, enabled_at: null };
   saveUsers(st);
-  return { secret, otpauth: totp.otpauthURL(username, secret, issuer || "OpenWorkBuddy") };
+  return { secret, otpauth: totp.otpauthURL(username, secret, issuer || "艾景特工作") };
 }
 
 /**

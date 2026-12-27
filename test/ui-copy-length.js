@@ -22,7 +22,7 @@ const FILES = [
 // "文件:文字开头" → 为什么非长不可
 const ALLOW = {
   "js/app-07-canvas-generate.js:请检查这部短剧的镜头顺序": "发给模型的提示词（时间线审片）",
-  "js/app-07-canvas-generate.js:你正在控制当前 Open": "发给模型的系统指令（画布对话）",
+  "js/app-07-canvas-generate.js:你正在控制当前 艾景特工": "发给模型的系统指令（画布对话）",
 };
 
 const cjk = (s) => (s.match(/[一-鿿]/g) || []).length;

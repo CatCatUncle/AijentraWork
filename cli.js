@@ -41,7 +41,7 @@ const words = parsed.words;
 // ---------- 帮助 / 版本 ----------
 // 排在下面那一串 require 前面：看个版本号不该先把 agent、MCP、模型客户端全加载一遍
 if (opts.help) { console.log(cliArgs.helpText()); process.exit(0); }
-if (opts.version) { console.log(`OpenWorkBuddy ${require("./package.json").version}`); process.exit(0); }
+if (opts.version) { console.log(`艾景特工作 ${require("./package.json").version}`); process.exit(0); }
 
 if (!parsed.problems.length && parsed.subcommand === "models") {
   const testing = words[1] === "test";
@@ -2453,7 +2453,7 @@ function splitFiles(text) {
   // 这是 e2e 里钉死的设计，不是漏洞——但一个打了 --perm full 就走开的人，得先在这行里看见它。
   const permLine = permNow() === security.DEFAULT_MODE ? ""
     : ` · 权限 ${security.PERMISSION_MODES[permNow()].label}${permNow() === "full" ? yellow("（连删除也不问了）") : ""}`;
-  prog(bold(`OpenWorkBuddy ${require("./package.json").version}`) + dim(` · ${who} · ${modes.modeLabel(opts.mode)}${permLine}\n`));
+  prog(bold(`艾景特工作 ${require("./package.json").version}`) + dim(` · ${who} · ${modes.modeLabel(opts.mode)}${permLine}\n`));
   prog(dim(`目录 ${getWorkspaceDir()}${opts.verbose ? ` · 会话 ${sessionId}` : ""}\n`));
   if (allowLabels.length) {
     // 放行名单是内置 agent 这一个进程里的；本机引擎（claude -p / codex）按它自己那套权限开关走，不认这张表

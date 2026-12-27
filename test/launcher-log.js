@@ -55,7 +55,7 @@ function mkHome(name, sizes) {
   const home = path.join(TMP, name);
   const dir = path.join(home, "Library", "Logs");
   fs.mkdirSync(dir, { recursive: true });
-  const f = path.join(dir, "OpenWorkBuddy.log");
+  const f = path.join(dir, "艾景特工作.log");
   for (const [suffix, mb, tag] of sizes) {
     fs.writeFileSync(f + suffix, tag);
     fs.truncateSync(f + suffix, Math.round(mb * MB));
@@ -119,7 +119,7 @@ if (process.platform !== "darwin") {
   fs.writeFileSync(path.join(src, "Contents", "Info.plist"),
     '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n' +
     '<plist version="1.0"><dict>' + Object.entries(kv).map(([k, v]) => `<key>${k}</key><string>${v}</string>`).join("") + "</dict></plist>\n");
-  const out = path.join(TMP, "Applications", "OpenWorkBuddy.app");
+  const out = path.join(TMP, "Applications", "艾景特工作.app");
   let log = "";
   try {
     log = execFileSync("bash", [SCRIPT], { env: { ...process.env, OWB_ELECTRON_APP: src, OWB_APP_OUT: out, OWB_SKIP_CODESIGN: "1" }, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -148,7 +148,7 @@ mkdir -p "$dest"
 cp -R "$OWB_FIXTURE_APP" "$dest/"
 printf '%s\\n' download >> "$root/downloads"
 `, { mode: 0o755 });
-  const freshOut = path.join(repo, "Applications", "OpenWorkBuddy.app");
+  const freshOut = path.join(repo, "Applications", "艾景特工作.app");
   const runFresh = () => execFileSync("bash", [script], {
     env: { ...process.env, OWB_ELECTRON_APP: "", OWB_FIXTURE_APP: src, OWB_APP_OUT: freshOut, OWB_SKIP_CODESIGN: "1" },
     encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 10000,

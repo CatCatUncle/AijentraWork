@@ -167,7 +167,7 @@ async function main() {
   // 向导式安装包，静默装：/currentuser 只给自己装（不弹 UAC），/D= 指定位置（NSIS 规定它必须放最后、不加引号）。
   // 位置故意带空格和中文：用户在向导里选「D:\软件 安装\OpenWorkBuddy」这种目录，就是走这条路。
   // 静默装完不会自己启动（要再加 --force-run 才启动），下面自己起
-  const dir = path.join(process.env.RUNNER_TEMP || os.tmpdir(), "装 这里", "OpenWorkBuddy");
+  const dir = path.join(process.env.RUNNER_TEMP || os.tmpdir(), "装 这里", "艾景特工作");
   console.log(`[冒烟] 静默安装 ${setup} → ${dir}`);
   const t0 = Date.now();
   const inst = cp.spawnSync(path.join(dist, setup), ["/S", "/currentuser", "/D=" + dir], { stdio: "inherit", timeout: 10 * 60 * 1000 });
@@ -175,12 +175,12 @@ async function main() {
   if (inst.status !== 0) throw new Error(`安装包退出码 ${inst.status}`);
   console.log(`[冒烟] 安装完成，用了 ${Math.round((Date.now() - t0) / 1000)} 秒`);
 
-  const exe = path.join(dir, "OpenWorkBuddy.exe");
+  const exe = path.join(dir, "艾景特工作.exe");
   if (!fs.existsSync(exe)) {
     // 没装进 /D 指的地方：多半是装到默认位置去了，报出来方便看是哪条没吃到
     const progs = path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), "AppData", "Local"), "Programs");
-    const elsewhere = [pkg.name, "OpenWorkBuddy"].map((d) => path.join(progs, d, "OpenWorkBuddy.exe")).filter((f) => fs.existsSync(f));
-    throw new Error(`装完 ${dir} 里没有 OpenWorkBuddy.exe` + (elsewhere.length ? `，倒是在 ${elsewhere[0]}（/D= 没生效）` : ""));
+    const elsewhere = [pkg.name, "艾景特工作"].map((d) => path.join(progs, d, "艾景特工作.exe")).filter((f) => fs.existsSync(f));
+    throw new Error(`装完 ${dir} 里没有 艾景特工作.exe` + (elsewhere.length ? `，倒是在 ${elsewhere[0]}（/D= 没生效）` : ""));
   }
 
   // 系统沙箱的小助手得跟着装进去：漏了的话设置页照样有开关，命令却一直不在沙箱里跑
@@ -197,7 +197,7 @@ async function main() {
     const result = cp.spawnSync(process.env.ComSpec || "cmd.exe", ["/d", "/s", "/c", `call "${registered.file}" --version`], {
       cwd: cliHome, env: { ...process.env, OPENWORKBUDDY_HOME: cliHome }, windowsHide: true, windowsVerbatimArguments: true, encoding: "utf8", timeout: 30000,
     });
-    if (result.status !== 0 || !String(result.stdout).includes("OpenWorkBuddy " + pkg.version)) throw new Error("安装版 CLI 启动失败：" + (result.stderr || result.error || result.stdout));
+    if (result.status !== 0 || !String(result.stdout).includes("艾景特工作 " + pkg.version)) throw new Error("安装版 CLI 启动失败：" + (result.stderr || result.error || result.stdout));
     console.log("[冒烟] 安装版 CLI 使用内置运行时启动成功");
     const broken = path.join(cliHome, "stale.cmd");
     fs.writeFileSync(broken, launcher({ platform: "win32", executable: path.join(cliHome, "missing.exe"), cli: path.join(appDir, "cli.js") }));

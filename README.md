@@ -1,15 +1,15 @@
-<p align="center"><img src="build/icon.png" width="64" alt="Aijentra Work"></p>
-<h1 align="center">艾景特工作 · Aijentra Work｜AI 办公软件</h1>
-<p align="center"><b>艾景特工作</b>也叫<b>艾景特办公</b>，英文名 Aijentra Work，原名 <b>OpenWorkBuddy</b>。现有安装包和 <code>openworkbuddy</code> 命令沿用旧名。Aijentra Work 与腾讯 WorkBuddy 无隶属关系。</p>
+<p align="center"><img src="build/icon.png" width="64" alt="艾景特工作"></p>
+<h1 align="center">艾景特工作</h1>
+<p align="center">艾景特工作与腾讯 WorkBuddy 无隶属关系。命令行仍使用 <code>openworkbuddy</code>。</p>
 <p align="center"><b>个人可下载 Mac 或 Windows 桌面版，不必先搭服务器。企业可自行部署，单独采购软件商业授权。</b><br>
 读项目资料、整理表格、写周报，交付能继续编辑的 PPT、Word 和 Excel。<br>
 可接本机模型、云 API 或已有的 Codex、Claude Code。使用远程服务时，任务所需内容会发给相应服务商。</p>
-<p align="center"><a href="#quick-start"><b>▶ 做一份项目汇报 PPT</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">下载安装包</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.23.1">v0.23.1 更新说明</a> · <a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=license#buy-license"><b>购买商业授权</b></a> · <a href="https://openworkbuddy.work/">产品指南</a> · <a href="#文档">文档</a> · <a href="README.en.md">English</a></p>
+<p align="center"><a href="#quick-start"><b>▶ 做一份项目汇报 PPT</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">下载安装包</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.24.0">v0.24.0 更新说明</a> · <a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=license#buy-license"><b>购买商业授权</b></a> · <a href="https://openworkbuddy.work/">产品指南</a> · <a href="#文档">文档</a> · <a href="README.en.md">English</a></p>
 <p align="center"><a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><img src="https://img.shields.io/github/v/release/CatCatUncle/AijentraWork?style=flat-square" alt="正式发布版本"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20NC-5b5ff7?style=flat-square" alt="PolyForm Noncommercial 许可证"></a> <a href="https://github.com/CatCatUncle/AijentraWork/stargazers"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=flat-square&label=Star&color=5b5ff7" alt="收藏项目"></a></p>
 <p align="center"><a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28"></a></p>
 <p align="center"><sub>源码可查看 · 个人非商业使用免费 · 企业仅限评估且未用于实际业务时最长免费 30 天。<a href="COMMERCIAL-LICENSE.md">商业授权条款</a> · <a href="https://openworkbuddy.work/enterprise-evaluation/?from=github">在线整理需求</a> · <a href="https://openworkbuddy.work/assets/license-approval.docx">立项申请（Word）</a> · <a href="https://openworkbuddy.work/assets/license-procurement.xlsx">采购询价（Excel）</a></sub></p>
 <p align="center"><sub><a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">产品介绍</a> · 授权咨询：<a href="mailto:contact@aijentra.com">contact@aijentra.com</a> · 微信：<code>agi_smith</code></sub></p>
-<p align="center"><img src="docs/images/demo.gif" width="720" alt="Aijentra Work 操作演示：输入任务、查看执行过程、打开成果文件"><br><sub>界面流程演示；首次成功耗时按下面的任务实测。</sub></p>
+<p align="center"><img src="docs/images/demo.gif" width="720" alt="艾景特工作 操作演示：输入任务、查看执行过程、打开成果文件"><br><sub>界面流程演示；首次成功耗时按下面的任务实测。</sub></p>
 
 ---
 
@@ -49,7 +49,7 @@
 <summary><b>从旧版升级，或使用 Windows 免安装版</b></summary>
 
 - **升级前**：等任务完成，退出应用，备份数据目录（默认 `~/OpenWorkBuddy`，Windows 为 `%USERPROFILE%\OpenWorkBuddy`；设置过 `OPENWORKBUDDY_HOME` 时以该目录为准）。
-- **已安装桌面版**：用对应平台的新安装包覆盖安装。安装包仍叫 `OpenWorkBuddy`，不用改数据目录名。
+- **已安装桌面版**：用对应平台的新安装包覆盖安装。新版应用名为「艾景特工作」，不用改数据目录名。
 - **Windows 免安装版**：按系统类型选择 `*-win-x64-portable.exe` 或 `*-win-arm64-portable.exe`，替换原程序。每次打开都需解压，请勿连续双击。
 - **核对下载**：安装包的校验值见同一版本的 `SHA256SUMS.txt`。`.blockmap` 和 `.yml` 不是安装包。
 
@@ -122,7 +122,7 @@ HTML 内嵌预览使用隔离的临时存储（`localStorage`、`sessionStorage`
 | 做个 30 秒产品宣传片，竖版横版各一份 | 填表挑时长、画幅、声音 → 配音、动效、合成 → `.mp4` |
 
 <p align="center">
- <img src="docs/images/how-it-works.svg" width="1120" alt="一句话进去，Aijentra Work 自己规划、动手、验收，出来的是 PPTX / DOCX / XLSX / HTML 文件">
+ <img src="docs/images/how-it-works.svg" width="1120" alt="一句话进去，艾景特工作 自己规划、动手、验收，出来的是 PPTX / DOCX / XLSX / HTML 文件">
 </p>
 
 > [!NOTE]
@@ -169,7 +169,7 @@ DeepSeek / 通义 / 智谱 / Kimi / OpenRouter / Ollama 界面点一下就切；
 <summary><b>📣 想推荐给别人？这段直接复制</b></summary>
 
 ```text
-Aijentra Work：源码可查看的 AI 办公工作台，跑在自己的电脑上（PolyForm Noncommercial 1.0.0）。
+艾景特工作：源码可查看的 AI 办公工作台，跑在自己的电脑上（PolyForm Noncommercial 1.0.0）。
 说一句话，它自己规划、动手、验收，交给你能打开的 PPT / Word / Excel / 网页，不是一段聊天记录。
 · 模型随便换：DeepSeek、通义、Kimi、智谱、Ollama，本机的 Claude Code / Codex 也能直接当发动机
 · 数据全在本机，默认只听 127.0.0.1；也能放服务器给团队用，每个人绑自己的微信、飞书
@@ -217,7 +217,7 @@ Aijentra Work：源码可查看的 AI 办公工作台，跑在自己的电脑上
 **「每天早上七点，把今天的天气和该注意的事发到我飞书」**
 
 <p align="center">
- <img src="docs/images/case-schedule-feishu.jpg" width="820" alt="Aijentra Work 的定时任务每天早上推到飞书的早报：今天的天气、紫外线、明天的雨，外加两句今天该干什么">
+ <img src="docs/images/case-schedule-feishu.jpg" width="820" alt="艾景特工作 的定时任务每天早上推到飞书的早报：今天的天气、紫外线、明天的雨，外加两句今天该干什么">
 </p>
 
 应用运行时，定时任务可自动执行；每趟过程和通知送达状态都在「自动化 → 运行记录」。飞书主动通知需在助理设置保存机器人凭证和接收 ID；详见 [IM 与定时任务](docs/IM与定时任务.md)。
@@ -233,7 +233,7 @@ Aijentra Work：源码可查看的 AI 办公工作台，跑在自己的电脑上
 火山视频的人像审核错误会保留在卡片上；支持已审核素材 ID 的参考生成，首尾帧传输保留原图。[人像素材与模式说明](docs/无限画布使用.md#火山视频提示输入图片可能包含真人)。
 
 <p align="center">
- <img src="docs/images/canvas-start.png" width="960" alt="Aijentra Work 创作画布示例：直接创作图片、制作视频或导入素材，Agent 按需展开">
+ <img src="docs/images/canvas-start.png" width="960" alt="艾景特工作 创作画布示例：直接创作图片、制作视频或导入素材，Agent 按需展开">
 </p>
 
 <details>
@@ -263,7 +263,16 @@ bash deploy.sh --domain buddy.example.com # Docker + 自动 HTTPS
 
 ## 配模型：DeepSeek / 通义 / Kimi / Ollama / Claude Code / Codex
 
-**设置 → 模型**，挑预设（OpenAI / Anthropic / OpenRouter / DeepSeek / 通义 / 智谱 / Kimi / 火山方舟 / Ollama），粘 Key，保存即生效。生图、配音、转写、生视频另有一张表，配多个时按顺序回退；官方下线的型号会提前告警。对照表 → [配置模型](docs/配置模型.md)
+**设置 → 模型**，挑预设（OpenAI / Anthropic / OpenRouter / DeepSeek / 通义 / 智谱 / Kimi / 火山方舟 / Ollama），粘 Key，保存即生效。生图、配音、转写、生视频可分别配置；官方下线的型号会提前告警。对照表 → [配置模型](docs/配置模型.md)
+
+**换聊天模型，还是换配音模型？**
+
+| 想做什么 | 在哪里选 | 影响范围 |
+| --- | --- | --- |
+| 给当前任务换一个聊天模型 | 使用内置引擎时，点输入框右下角的「对话」 | 下一轮生效，重开这段对话仍保留选择 |
+| 给旁白、配音换语音合成模型 | 「设置 → 模型 → 我的默认语音」，按渠道、型号和预设音色选择 | 自动保存到自己的账号，新旧对话都生效，不改变录音转写和其他成员的设置 |
+
+两项都可以单独选「跟随默认」。团队成员看不到想用的配音模型时，请管理员检查「设置 → 模型 → 按能力配置 → 配音」及对应渠道的成员共享开关，无需切换全局主用模型。
 
 助理模式也可在模型菜单选择本机 Codex、Claude Code 或已配置的 API 模型；默认沿用当前引擎，单独切换不改变定时任务的设置。
 
@@ -304,7 +313,7 @@ openworkbuddy engines use claude-code # 换执行引擎：跑在你已经付过�
 ## 它是怎么搭的
 
 <p align="center">
- <img src="docs/images/architecture.svg" width="1120" alt="Aijentra Work 技术架构：桌面端、CLI 和 IM 通过各自宿主进入 Agent Runtime，由 Runtime 协调模型、安全审批、工具、项目上下文、成果交付与执行追踪">
+ <img src="docs/images/architecture.svg" width="1120" alt="艾景特工作 技术架构：桌面端、CLI 和 IM 通过各自宿主进入 Agent Runtime，由 Runtime 协调模型、安全审批、工具、项目上下文、成果交付与执行追踪">
 </p>
 
 入口分别在 `server.js`、`cli.js`、`src/im/`；Agent 在 `src/agent/agent.js`，工具在 `src/agent/tools.js` 与 `src/tools/`。会话、配置和用量记在本机 `data/`，任务文件写入项目工作区。代码分层 → [代码架构](docs/代码架构.md)；任务流程 → [实现细节](docs/实现细节.md)
@@ -313,6 +322,7 @@ openworkbuddy engines use claude-code # 换执行引擎：跑在你已经付过�
 
 ## 最新动态
 
+- **12-27** v0.24.0：输入框右下角点「对话」临时切换聊天模型；在「设置 → 模型 → 我的默认语音」选择配音模型，不影响其他成员。
 - **12-21** v0.23.1：GitHub 的 `SKILL.md` 链接会连同脚本和模板一起安装。桌面版支持系统代理，Git 失败时改用 ZIP。请备份后重装缺文件的技能。
 - **12-13** v0.23.0：历史任务可按置顶、产出文件筛选，用方向键和回车打开。命令行可只列会话 ID，长回复和后台会话减少重复渲染。
 - **12-06** v0.22.0：对话可分支和删除回复，支持同账号多绑飞书、微信、企业微信，改进中文历史搜索。
@@ -364,7 +374,7 @@ openworkbuddy engines use claude-code # 换执行引擎：跑在你已经付过�
 用崩了、有想法、想一起改，进飞书群直接说：
 
 <p align="center">
- <img src="docs/images/feishu-group.png" width="360" alt="Aijentra Work 飞书交流群">
+ <img src="docs/images/feishu-group.png" width="360" alt="艾景特工作 飞书交流群">
 </p>
 
 ## 一起把它做下去
@@ -427,7 +437,7 @@ openworkbuddy engines use claude-code # 换执行引擎：跑在你已经付过�
 | 千问办公 | [千问办公替代方案：通义模型照样用](https://catcatuncle.github.io/AijentraWork/zh/alternatives/qwen/) |
 | DeepSeek | [DeepSeek agent 外壳：填上 Key 就能干活](https://catcatuncle.github.io/AijentraWork/zh/alternatives/deepseek-agent/) |
 
-Aijentra Work 是独立的源码可查看项目，按 PolyForm Noncommercial 1.0.0 授权，与上面这些公司没有关联。公司实际业务、个人商用和客户交付需购买商业授权。
+艾景特工作 是独立的源码可查看项目，按 PolyForm Noncommercial 1.0.0 授权，与上面这些公司没有关联。公司实际业务、个人商用和客户交付需购买商业授权。
 
 ## 文档
 
@@ -450,7 +460,7 @@ Aijentra Work 是独立的源码可查看项目，按 PolyForm Noncommercial 1.0
 
 ## 同一个作者的其他项目
 
-- **[toolward](https://github.com/CatCatUncle/toolward)** —— 给 agent 用的技能 / MCP 连接器静态安检：37 条规则分六族，零运行时依赖。`npm i -g toolward` 装上，Aijentra Work 自动把它当第二把尺子用，不装也完全不影响。同样是 PolyForm Noncommercial。
+- **[toolward](https://github.com/CatCatUncle/toolward)** —— 给 agent 用的技能 / MCP 连接器静态安检：37 条规则分六族，零运行时依赖。`npm i -g toolward` 装上，艾景特工作 自动把它当第二把尺子用，不装也完全不影响。同样是 PolyForm Noncommercial。
 
 ## 协议
 
@@ -492,7 +502,7 @@ Copyright (c) 2026 开发者猫叔 (DeveloperCatUncle)
 
 <p align="center">
 <a href="https://github.com/CatCatUncle/AijentraWork/graphs/contributors">
- <img src="https://contrib.rocks/image?repo=CatCatUncle/AijentraWork" alt="Aijentra Work contributors">
+ <img src="https://contrib.rocks/image?repo=CatCatUncle/AijentraWork" alt="艾景特工作 contributors">
 </a>
 </p>
 

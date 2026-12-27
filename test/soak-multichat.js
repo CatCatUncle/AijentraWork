@@ -382,7 +382,7 @@ function childMain() {
 
       // 3. 三个进程的 pid
       const metrics = app.getAppMetrics();
-      const util = metrics.find((m) => m.type === "Utility" && /OpenWorkBuddy/i.test(String(m.serviceName || m.name || "")));
+      const util = metrics.find((m) => m.type === "Utility" && /艾景特工作/i.test(String(m.serviceName || m.name || "")));
       const pids = { main: process.pid, renderer: wc.getOSProcessId(), server: util ? util.pid : 0 };
 
       // 4. 页面顶层的 Map / Set：按源码现找，不在这儿抄名单（抄了就会和源码分叉）

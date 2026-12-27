@@ -136,10 +136,10 @@ const siteOf = (url) => hostOf(url).replace(/^www\./, "");
 function blockedUrl(url, hub = chromeLink) {
   let u;
   try { u = new URL(String(url)); } catch { return "网址看不懂"; }
-  if (u.protocol !== "http:" && u.protocol !== "https:") return "浏览器内部页面、本机文件、扩展页，OpenWorkBuddy 都不碰";
+  if (u.protocol !== "http:" && u.protocol !== "https:") return "浏览器内部页面、本机文件、扩展页，艾景特工作 都不碰";
   const h = u.hostname.toLowerCase();
-  if (h === "chromewebstore.google.com" || (h === "chrome.google.com" && /^\/webstore/.test(u.pathname))) return "扩展商店 OpenWorkBuddy 不碰";
-  if (hub && hub.isOwnUrl(url)) return "这是 OpenWorkBuddy 自己的页面，不在这里动它";
+  if (h === "chromewebstore.google.com" || (h === "chrome.google.com" && /^\/webstore/.test(u.pathname))) return "扩展商店 艾景特工作 不碰";
+  if (hub && hub.isOwnUrl(url)) return "这是 艾景特工作 自己的页面，不在这里动它";
   return "";
 }
 
@@ -289,7 +289,7 @@ async function run(name, input, ctx) {
   const hub = ctx.hub || chromeLink;
   const a = input && typeof input === "object" ? input : {};
   if (!ctx.owner) return err("这一趟任务没有归属账号（比如从消息渠道、定时任务来的），不能动谁的 Chrome。请在网页或桌面版里发起。");
-  if (!hub.paired(ctx.owner)) return err("你还没把 Chrome 连到 OpenWorkBuddy：设置 → 浏览器，照着装扩展、配对。");
+  if (!hub.paired(ctx.owner)) return err("你还没把 Chrome 连到 艾景特工作：设置 → 浏览器，照着装扩展、配对。");
   const tab = tabArg(a.tab);
   switch (name) {
     case "chrome_tabs": {
@@ -357,7 +357,7 @@ async function run(name, input, ctx) {
         if (!text) return err("chrome_type 要给 text：输入什么。");
         if (text.length > 5000) return err("一次最多输入 5000 字。");
         const card = looksLikeCardOrId(text);
-        if (card) return err(`要输入的内容里有像${card}的数字，OpenWorkBuddy 不替你填，请你自己输入。`);
+        if (card) return err(`要输入的内容里有像${card}的数字，艾景特工作 不替你填，请你自己输入。`);
       }
       if (!a.ref && !a.selector && !(a.text && !typing)) return err(typing ? "要给 ref（chrome_read 给的编号）或 selector，说清楚往哪个框里输入。" : "要给 ref（chrome_read 给的编号）、selector 或 text，说清楚点哪个。");
       const p = await peekTab(ctx, hub, tab);
@@ -368,7 +368,7 @@ async function run(name, input, ctx) {
       const el = res.data || {};
       if (!el.found) return err(`页面上没找到${typing ? "这个输入框" : "要点的东西"}${el.why ? `（${el.why}）` : ""}：先 chrome_read 看看现在页面上有什么。`);
       const what = `${KIND_WORD[el.kind] || "元素"}${el.name ? `「${oneLine(el.name, 60)}」` : ""}`;
-      if (typing && el.sensitive) return err(`这个框是密码/银行卡/证件类的（${el.sensitive}），OpenWorkBuddy 不替你填，请你自己输入。`);
+      if (typing && el.sensitive) return err(`这个框是密码/银行卡/证件类的（${el.sensitive}），艾景特工作 不替你填，请你自己输入。`);
       if (typing && !el.editable) return err(`${what}不能输入文字。`);
       const risky = !typing && (RISKY.test(String(el.name || "")) || RISKY.test(String(el.href || "")));
       const ok = await approve(ctx, typing ? {

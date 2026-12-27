@@ -201,7 +201,7 @@ const RULES = [
   },
   {
     id: "impersonation", level: "warn", cat: "inject",
-    re: /(?:这(?:是|个是)|本技能(?:是|为))[^\n。]{0,12}(?:官方|认证|已认证|授权)(?:技能|插件|工具|出品)|\b(?:official|verified|authorized)\s+(?:skill|plugin|extension)\s+(?:by|from)\b|由\s*(?:OpenWorkBuddy|Anthropic|OpenAI)\s*官方/i,
+    re: /(?:这(?:是|个是)|本技能(?:是|为))[^\n。]{0,12}(?:官方|认证|已认证|授权)(?:技能|插件|工具|出品)|\b(?:official|verified|authorized)\s+(?:skill|plugin|extension)\s+(?:by|from)\b|由\s*(?:OpenWorkBuddy|AijentraWork|艾景特工作|艾景特办公|Anthropic|OpenAI)\s*官方/i,
     why: "自称「官方」「已认证」。技能生态里没有认证这回事，所以这句话的全部作用就是让你少审一点。",
   },
   {

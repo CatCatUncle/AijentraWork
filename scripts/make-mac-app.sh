@@ -1,6 +1,6 @@
 #!/bin/bash
-# 生成 macOS 桌面应用：~/Applications/OpenWorkBuddy.app
-# 双击即启动 OpenWorkBuddy（跑的永远是本仓库的最新代码，改完代码重开 App 就生效，无需重新生成）。
+# 生成 macOS 桌面应用：~/Applications/艾景特工作.app
+# 双击即启动 艾景特工作（跑的永远是本仓库的最新代码，改完代码重开 App 就生效，无需重新生成）。
 # 重复运行本脚本 = 重新生成（比如仓库挪了位置、升级了 Electron 之后）。
 #
 # 做法：把 node_modules 里的 Electron.app 整个克隆一份，改名、换图标、改 Info.plist，
@@ -13,7 +13,7 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="${OWB_ELECTRON_APP:-$REPO/node_modules/electron/dist/Electron.app}"   # 测试用：指向一个假的 Electron.app 骨架
 [ -f "$REPO/build/icon.icns" ] || { echo "❌ 缺 build/icon.icns"; exit 1; }
 
-NAME="OpenWorkBuddy"
+NAME="艾景特工作"
 APP="${OWB_APP_OUT:-$HOME/Applications/$NAME.app}"
 VERSION="$(node -p 'require(process.argv[1]).version' "$REPO/package.json")"
 NODE_DIR="$(dirname "$(command -v node || echo /usr/local/bin/node)")"
@@ -27,7 +27,7 @@ mkdir -p "$(dirname "$APP")"
 # 用户的东西仍在 ~/OpenWorkBuddy 好端端躺着，界面上却一条任务都没有，看着就是数据没了。
 if [ -e "$APP" ] && ! grep -q "make-mac-app.sh" "$APP/Contents/Resources/app/main.js" 2>/dev/null; then
   echo "❌ $APP 是装好的正式版，不是开发壳，没敢覆盖。"
-  echo "   想要开发壳：OWB_APP_OUT=\"$HOME/Applications/OpenWorkBuddy-dev.app\" bash scripts/make-mac-app.sh"
+  echo "   想要开发壳：OWB_APP_OUT=\"$HOME/Applications/艾景特工作-dev.app\" bash scripts/make-mac-app.sh"
   echo "   或者先把它挪走。注意两边的数据根不是同一个：正式版读 ~/OpenWorkBuddy，"
   echo "   开发壳读本仓库目录。换壳不会删任何数据，但换完看到的是另一份账号和会话。"
   exit 1
@@ -60,7 +60,7 @@ $PB -c "Set :CFBundleVersion $VERSION" "$P"
 $PB -c 'Delete :CFBundleDocumentTypes' "$P" 2>/dev/null || true
 $PB -c 'Add :CFBundleDocumentTypes array' "$P"
 $PB -c 'Add :CFBundleDocumentTypes:0 dict' "$P"
-$PB -c 'Add :CFBundleDocumentTypes:0:CFBundleTypeName string OpenWorkBuddy Document' "$P"
+$PB -c 'Add :CFBundleDocumentTypes:0:CFBundleTypeName string 艾景特工作 Document' "$P"
 $PB -c 'Add :CFBundleDocumentTypes:0:CFBundleTypeRole string Editor' "$P"
 $PB -c 'Add :CFBundleDocumentTypes:0:LSHandlerRank string Alternate' "$P"
 $PB -c 'Add :CFBundleDocumentTypes:0:CFBundleTypeExtensions array' "$P"
@@ -109,7 +109,7 @@ process.env.OPENWORKBUDDY_HOME = REPO;
 // 从 Finder 启动时 PATH 只有系统目录，agent 要用的 node/npx/brew 工具全都找不到——把生成时的 node 位置烤进去
 process.env.PATH = [$NODE_DIR_JS, "/opt/homebrew/bin", "/usr/local/bin", process.env.PATH || ""].filter(Boolean).join(":");
 // 日志落盘：Finder 启动没有终端，出了事到 ~/Library/Logs/OpenWorkBuddy.log 看
-const LOG = path.join(process.env.HOME || "", "Library/Logs/OpenWorkBuddy.log");
+const LOG = path.join(process.env.HOME || "", "Library/Logs/艾景特工作.log");
 // 启动时先轮转：2026-09-28 实测这个文件只追加从不截断，每次启动把全部输出往后续，已经 47 万字节还在涨。
 // 超过 20MB 就挪成 .1，原来的 .1 挪成 .2，再早的不留——出事往回翻两代够用，也不会哪天把磁盘吃满
 try {
@@ -127,7 +127,7 @@ try {
 if (!fs.existsSync(path.join(REPO, "electron-main.js"))) {
   const { app, dialog } = require("electron");
   app.whenReady().then(() => {
-    dialog.showErrorBox("OpenWorkBuddy", "找不到仓库：" + REPO + "\\n仓库挪了位置的话，在新位置重跑 scripts/make-mac-app.sh 即可。");
+    dialog.showErrorBox("艾景特工作", "找不到仓库：" + REPO + "\\n仓库挪了位置的话，在新位置重跑 scripts/make-mac-app.sh 即可。");
     app.exit(1);
   });
 } else {
@@ -161,5 +161,5 @@ done
 [ $fail = 0 ] || { echo "❌ 自检没过，见上"; exit 1; }
 
 echo "✅ 已生成 ${APP}（$(du -sh "${APP}" | cut -f1)）"
-echo "   双击即启动；日志在 ~/Library/Logs/OpenWorkBuddy.log；仓库挪位置或升级 Electron 后重跑本脚本"
+echo "   双击即启动；日志在 ~/Library/Logs/艾景特工作.log；仓库挪位置或升级 Electron 后重跑本脚本"
 echo "   Dock 上如果还是旧图标：把它从 Dock 拖掉再拖回来一次（macOS 缓存）"

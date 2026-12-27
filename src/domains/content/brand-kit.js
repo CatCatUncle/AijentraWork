@@ -1333,7 +1333,7 @@ async function saveTool(input, ctx) {
   });
   if (blocked) {
     if (verdict.action === "deny") return blocked;
-    return { ...blocked, content: `${blocked.content}\n品牌档案只有人在 OpenWorkBuddy 里点「允许」才存得下：机器人、定时任务、没人值守的命令行里存不了。要改哪里，改完再存一次。` };
+    return { ...blocked, content: `${blocked.content}\n品牌档案只有人在 艾景特工作 里点「允许」才存得下：机器人、定时任务、没人值守的命令行里存不了。要改哪里，改完再存一次。` };
   }
   // 5. 落盘：素材先到位，档案最后原子替换——中途失败不会留下一份指向不存在素材的档案
   fs.mkdirSync(dir, { recursive: true });

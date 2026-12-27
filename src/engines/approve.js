@@ -35,7 +35,7 @@ const TOOL = "approve";
 /** tools/list 里那一条。claude 认它当审批工具以后，模型的工具表里就没有它了 */
 const DEF = {
   name: TOOL,
-  description: "OpenWorkBuddy 内部用：本机 Claude Code 要审批时来问这里，按安全中心的规则裁决。模型不用直接调它。",
+  description: "艾景特工作 内部用：本机 Claude Code 要审批时来问这里，按安全中心的规则裁决。模型不用直接调它。",
   inputSchema: {
     type: "object",
     properties: {
@@ -258,7 +258,7 @@ async function decideCore(req, { sec, readOnly = false, root, base = undefined, 
     }
     if (HARMLESS.has(name)) return allow();
     security.audit("本机引擎拦截", name, "拦截");
-    return deny(`${name || "这个工具"} 不在 OpenWorkBuddy 认得的范围里，没有执行。`);
+    return deny(`${name || "这个工具"} 不在 艾景特工作 认得的范围里，没有执行。`);
   } catch (e) {
     // 判不出来就按拒：审批这一步出错放过去，等于没设
     return deny(`审批这一步出了错（${(e && /** @type {any} */ (e).message) || e}），按拒绝处理，没有执行。`);

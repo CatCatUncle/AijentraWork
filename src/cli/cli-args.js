@@ -329,7 +329,7 @@ function helpText(spec) {
   const nameOf = (f) => (f.short ? `-${f.short}, --${f.long}` : `    --${f.long}`) + (f.type === "bool" ? "" : ` ${f.arg}`);
   const w = Math.max(...flags.map((f) => cols(nameOf(f))), ...subs.map((s) => cols(s.usage))) + 2;
   const pad = padCols;
-  return `OpenWorkBuddy CLI
+  return `艾景特工作 CLI
 用法：
   openworkbuddy "任务描述"                 单发任务（每次都是干净上下文）
   openworkbuddy                            交互式对话（/help 看内置命令）
@@ -367,7 +367,7 @@ function completionScript(shell, ctx) {
   const shorts = FLAGS.filter((f) => f.short).map((f) => "-" + f.short);
   const all = longs.concat(shorts).join(" ");
   const modes = (FLAGS.find((f) => f.long === "mode") || {}).choices || [];
-  const head = `# OpenWorkBuddy CLI 的 Tab 补全（openworkbuddy completion ${shell} 生成）
+  const head = `# 艾景特工作 CLI 的 Tab 补全（openworkbuddy completion ${shell} 生成）
 # 会话 id 那一项认的是生成时的数据目录；换过 OPENWORKBUDDY_HOME 就重新生成一次。`;
 
   if (shell === "fish") {

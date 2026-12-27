@@ -119,7 +119,7 @@ eq(pFree.level, "ok", "端口空着 = 正常");
 ok(/Hyper-V|预留|保留段/.test(pAcc.fix), "EACCES → 说的是「换个端口」那条路（Windows 上多半是 Hyper-V 预留了）", pAcc.fix);
 ok(/lsof|netstat/.test(pUse.fix), "EADDRINUSE → 说的是「去查谁占的、关掉它」那条路", pUse.fix);
 ok(pAcc.fix !== pUse.fix, "★这两句必须不一样★ 糊成一句的话，一半人会照着错的那条走", { a: pAcc.fix, b: pUse.fix });
-eq(pSelf.level, "ok", "占着 3800 的就是 OpenWorkBuddy 自己 = 「已经开着」，不是故障");
+eq(pSelf.level, "ok", "占着 3800 的就是 艾景特工作 自己 = 「已经开着」，不是故障");
 ok(pUse.level === "bad" && pSelf.level === "ok",
   "★同一个 EADDRINUSE，认出是自己就变正常，认不出才报错★ 不分这一下，天天在用的人每次体检都吃一条假告警");
 ok(/server\.host|127\.0\.0\.1/.test(pNa.fix), "EADDRNOTAVAIL → 让他把 host 改回 127.0.0.1（换过网络之后常见）", pNa.fix);
@@ -360,7 +360,7 @@ try {
     const s2 = await serve((req, res) => {
       if (req.url === "/api/ping") { res.statusCode = 401; return res.end(JSON.stringify({ error: "未登录", setup: false })); }
       res.setHeader("Content-Type", "text/html");
-      res.end(HTML("OpenWorkBuddy"));
+      res.end(HTML("艾景特工作"));
     });
     open.push(s2);
     eq(await doctor.probeWho(s2.address().port, "127.0.0.1"), "self",
@@ -375,7 +375,7 @@ try {
     const s4 = await serve((req, res) => {
       res.statusCode = 404;
       res.setHeader("Content-Type", "text/html");
-      res.end(HTML("某人的博客", "今天试了试 OpenWorkBuddy，还行。"));
+      res.end(HTML("某人的博客", "今天试了试 艾景特工作，还行。"));
     });
     open.push(s4);
     eq(await doctor.probeWho(s4.address().port, "127.0.0.1"), "other",

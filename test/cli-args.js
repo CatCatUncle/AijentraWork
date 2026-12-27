@@ -269,11 +269,11 @@ console.log("\n⑫ 真跑：退出码");
   const run = (args) => spawnSync(process.execPath, [entry("cli"), ...args], { encoding: "utf8" });
   const h = run(["--help"]);
   eq(h.status, 0, "openworkbuddy --help 退 0");
-  ok(/OpenWorkBuddy CLI/.test(h.stdout), "帮助走的是 stdout（能 | less）");
+  ok(/艾景特工作 CLI/.test(h.stdout), "帮助走的是 stdout（能 | less）");
 
   const v = run(["--version"]);
   eq(v.status, 0, "openworkbuddy --version 退 0");
-  ok(/^OpenWorkBuddy \d+\.\d+\.\d+/.test(v.stdout.trim()), "版本号是真的版本号", v.stdout.trim());
+  ok(/^艾景特工作 \d+\.\d+\.\d+/.test(v.stdout.trim()), "版本号是真的版本号", v.stdout.trim());
   eq(v.stdout.trim().split(" ")[1], require(path.join(ROOT, "package.json")).version, "★跟 package.json 对得上★");
 
   const e = run(["--qiet", "写周报"]);

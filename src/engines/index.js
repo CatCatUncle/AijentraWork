@@ -30,7 +30,7 @@ const BUILTIN = {
   id: "builtin",
   label: "内置引擎",
   bin: null,
-  launchHeader: "OpenWorkBuddy 自己的 agent 循环",
+  launchHeader: "艾景特工作 自己的 agent 循环",
   note: "用你在「模型」里配置的 API Key 跑，功能最全（专家团、技能库、记忆、自进化都在这条路上）",
   install: "",
   supportsResume: true,

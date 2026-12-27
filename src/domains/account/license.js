@@ -107,7 +107,7 @@ function verify(code, { keys = PUBLIC_KEYS, now = new Date() } = {}) {
   const raw = String(code || "").replace(/\s+/g, "");
   if (!raw) return { ok: false, error: "授权码是空的" };
   const parts = raw.split(".");
-  if (parts.length !== 3 || parts[0] !== PREFIX) return { ok: false, error: "这不是 OpenWorkBuddy 的授权码" };
+  if (parts.length !== 3 || parts[0] !== PREFIX) return { ok: false, error: "这不是 艾景特工作 的授权码" };
   let payload, sig;
   try {
     payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));

@@ -401,7 +401,7 @@ function release(store, dir, { title = "" } = {}) {
   const st = status(dir);
   if (!st.branch) return null;
   if (st.empty) return { ...close(store, dir), removed: true, empty: true };
-  if (st.dirty) commitAll(dir, "OpenWorkBuddy 任务产出" + (title ? "：" + String(title).slice(0, 60) : ""));
+  if (st.dirty) commitAll(dir, "艾景特工作 任务产出" + (title ? "：" + String(title).slice(0, 60) : ""));
   return { ...status(dir), removed: false };
 }
 
@@ -409,7 +409,7 @@ function release(store, dir, { title = "" } = {}) {
 function commitAll(dir, message) {
   git(dir, ["add", "-A"]);
   const id = out(git(dir, ["config", "user.email"]))
-    ? [] : ["-c", "user.name=OpenWorkBuddy", "-c", "user.email=noreply@openworkbuddy.local"];
+    ? [] : ["-c", "user.name=艾景特工作", "-c", "user.email=noreply@openworkbuddy.local"];
   const r = git(dir, [...id, "commit", "-q", "-m", message]);
   return r.status === 0;
 }

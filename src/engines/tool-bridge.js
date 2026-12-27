@@ -205,7 +205,7 @@ async function relayCall(name, args, signal, file = RELAY_FILE) {
   let r;
   try { r = await toolRelay.call(file, name, args || {}, { signal }); }
   catch (e) {
-    if (e && e.connect) throw Object.assign(new Error(`${name} 这次没有执行：交不回 OpenWorkBuddy 主进程（${e.message}）。如实告诉用户这一步没做成。`), { relayDown: true, why: e.message });
+    if (e && e.connect) throw Object.assign(new Error(`${name} 这次没有执行：交不回 艾景特工作 主进程（${e.message}）。如实告诉用户这一步没做成。`), { relayDown: true, why: e.message });
     throw e;
   }
   return { content: [{ type: "text", text: r.text }], isError: r.isError };
@@ -483,7 +483,7 @@ function sandboxBlock(name) {
   if (why === "host") return `${name} 只通过应用消息通道执行，不在命令沙箱内读取钥匙串。${via}`;
   if (why === "chrome") return inCodex ? `${name} 没有执行：它要起本机 Chrome，这条命令行入口跑在 codex 的命令沙箱里，起不来。${via}` : "";
   if (dataWritable()) return "";
-  return `${name} 没有执行${why === "paid" ? "（上游没调，没花钱）" : ""}：它要往 OpenWorkBuddy 的数据目录（${dataPath("data")}）里${why === "paid" ? "记账" : "存东西"}，`
+  return `${name} 没有执行${why === "paid" ? "（上游没调，没花钱）" : ""}：它要往 艾景特工作 的数据目录（${dataPath("data")}）里${why === "paid" ? "记账" : "存东西"}，`
     + `这条命令行入口${inCodex ? "跑在 codex 的命令沙箱里，" : ""}这会儿写不进去。${via}`;
 }
 
@@ -513,7 +513,7 @@ async function cli(argv) {
   try { r = await callTool(cmd, readArgs(rest[0]), { signal: ac.signal }); }
   catch (e) {
     // 交不回主进程：这一单没发出去。跟 sandboxBlock 一样退出码 2、话写在 stdout（模型看得见），指一条还走得通的路
-    if (e && e.relayDown) { process.stdout.write(`${cmd} 没有执行：交不回 OpenWorkBuddy 主进程（${e.why}）。改用 mcp__openworkbuddy__${cmd}；手上没有这个工具，就如实告诉用户这一步没做成。\n`); return 2; }
+    if (e && e.relayDown) { process.stdout.write(`${cmd} 没有执行：交不回 艾景特工作 主进程（${e.why}）。改用 mcp__openworkbuddy__${cmd}；手上没有这个工具，就如实告诉用户这一步没做成。\n`); return 2; }
     throw e;
   }
   process.stdout.write((r.content[0].text || "") + "\n");
@@ -522,7 +522,7 @@ async function cli(argv) {
 
 if (require.main === module) {
   if (TOOLS_ENV === undefined) {
-    process.stderr.write("没拿到 OPENWORKBUDDY_BRIDGE_TOOLS，不知道这次借哪些工具，没有启动。这台服务器由 OpenWorkBuddy 在用本机引擎时拉起\n");
+    process.stderr.write("没拿到 OPENWORKBUDDY_BRIDGE_TOOLS，不知道这次借哪些工具，没有启动。这台服务器由 艾景特工作 在用本机引擎时拉起\n");
     process.exit(2);
   }
   // 审计每条当场追加一行（见 security.js 的 setAuditSink）：命令行入口跑完一条就退出，等不到防抖那一下

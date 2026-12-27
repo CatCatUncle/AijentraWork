@@ -409,7 +409,7 @@ const tick = (ms = 0) => new Promise((r) => setTimeout(r, ms));
       fs.writeFileSync(entry, `require(${JSON.stringify(path.join(ROOT, "cli.js"))});`);
       const version = call("--version");
       assert.equal(version.status, 0, version.stderr);
-      assert.equal(version.stdout.trim(), "OpenWorkBuddy " + require("../package.json").version);
+      assert.equal(version.stdout.trim(), "艾景特工作 " + require("../package.json").version);
       ok(true, "Windows 启动器从安装目录调用控制台版 Node.js");
       require("../scripts/win-smoke").checkCliPrompt(dir);
       ok(true, "真实 Windows 控制台进入 CLI 交互提示符");

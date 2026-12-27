@@ -290,7 +290,7 @@ function alertAsk(question) {
   try {
     if (Notification.isSupported()) {
       const n = new Notification({
-        title: "OpenWorkBuddy 有个问题要问你",
+        title: "艾景特工作 有个问题要问你",
         body: String(question || "").slice(0, 160) || "任务卡在一个只有你能决定的岔路口",
         silent: false,
       });
@@ -322,7 +322,7 @@ function notifyFinish(kind, text) {
     if (!Notification.isSupported()) return;
     lastFinish = { at: Date.now(), key };
     const n = new Notification({
-      title: kind === "done" ? "OpenWorkBuddy 干完了" : "OpenWorkBuddy 出岔子了",
+      title: kind === "done" ? "艾景特工作 干完了" : "艾景特工作 出岔子了",
       body: String(text || "").slice(0, 160) || (kind === "done" ? "成果已经落到工作区" : "点开看看卡在哪"),
       silent: kind === "done", // 完成不响铃，出错才响：好消息不该打断你手上的事
     });

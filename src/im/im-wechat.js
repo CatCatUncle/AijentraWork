@@ -203,7 +203,7 @@ function createWecomApp({ getConfig, log = () => {}, checkRecipient = false }) {
       token, buf, fileName: name, kind,
     });
     const media = kind === "video"
-      ? { media_id: mediaId, title: name, description: "OpenWorkBuddy 生成" }
+      ? { media_id: mediaId, title: name, description: "艾景特工作 生成" }
       : { media_id: mediaId };
     const r = await fetch(`https://qyapi.weixin.qq.com/cgi-bin/message/send?access_token=${token}`, {
       method: "POST", headers: { "Content-Type": "application/json" },
@@ -319,7 +319,7 @@ function createWechatMp({ getConfig, log = () => {} }) {
       token, buf, fileName: name, kind: detected,
     });
     const media = detected === "video"
-      ? { media_id: mediaId, title: name, description: "OpenWorkBuddy 生成" }
+      ? { media_id: mediaId, title: name, description: "艾景特工作 生成" }
       : { media_id: mediaId };
     const r = await fetch(`https://api.weixin.qq.com/cgi-bin/message/custom/send?access_token=${token}`, {
       method: "POST", headers: { "Content-Type": "application/json" },

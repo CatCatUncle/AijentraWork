@@ -21,7 +21,7 @@ function defaultPairs(demoHome, extra = []) {
   const pairs = [];
   // 调用方额外指定的（IM 的 app_id / bot id、用户自述这类）：整段替换成圆点
   for (const v of extra) if (typeof v === "string" && v.length >= 6) pairs.push([v, "●●●●●●"]);
-  if (demoHome) pairs.push([demoHome, "~/OpenWorkBuddy-demo"]);
+  if (demoHome) pairs.push([demoHome, "~/艾景特工作-demo"]);
   pairs.push([os.homedir(), "~"]);
   let user = "", host = "";
   try { user = os.userInfo().username; } catch { /* 没有就算了 */ }

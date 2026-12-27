@@ -543,7 +543,7 @@ function electronMain() {
     const stamp = Date.now();
     const SID = { A: `s_iso_${stamp}_A`, B: `s_iso_${stamp}_B`, C: `s_iso_${stamp}_C`, D: `s_canvas_${stamp}_${Math.floor(Math.random() * 1e6)}` };
     const ask = (X) => `隔离 ${X} 号：写页面、起预览、截图`;
-    const CANVAS = "你正在控制当前 OpenWorkBuddy 项目的 AI 短剧无限画布。只操作当前项目和当前画布，不连接其他本地项目。先用 canvas_manage 的 get 读取现有画布，再按用户要求 add/update/connect/delete 节点。";
+    const CANVAS = "你正在控制当前 艾景特工作 项目的 AI 短剧无限画布。只操作当前项目和当前画布，不连接其他本地项目。先用 canvas_manage 的 get 读取现有画布，再按用户要求 add/update/connect/delete 节点。";
     for (const X of ["A", "B", "C"]) {
       const r = await api("POST", "/api/chat", { sessionId: SID[X], message: ask(X), mode: "craft", detach: true });
       if (!/"accepted":true/.test(r.text)) { ok(false, `对话 ${X} 没被受理`, r.text.slice(0, 300)); return finish(1); }

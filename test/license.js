@@ -214,7 +214,7 @@ async function login(username, password) {
   ok(!v.ok && v.error.includes(SIG_BAD), "★另一把钥匙签的码（格式全对）：签名对不上★", v);
   ok(license.verify(code({}, other.privateKey), { keys: [OTHER_PUB] }).ok, "反向对照：换成它自己的公钥就过——拦它的确实是钥匙，不是格式");
 
-  const NOT_OURS = "这不是 OpenWorkBuddy 的授权码";
+  const NOT_OURS = "这不是 艾景特工作 的授权码";
   eq(license.verify("OWB2." + body + "." + sig, TEST_KEYS).error, NOT_OURS, "前缀是 OWB2：不是我们的码");
   eq(license.verify("owb1." + body + "." + sig, TEST_KEYS).error, NOT_OURS, "前缀小写也不认");
   eq(license.verify(pre + "." + body, TEST_KEYS).error, NOT_OURS, "只有两段：不是我们的码");
@@ -725,16 +725,16 @@ async function login(username, password) {
   eq(fs.readFileSync(path.join(HOME, "signing", "issued-licenses.jsonl"), "utf8").trim().split("\n").length, 2, "  ← 签成的那张进了台账");
 
   // ================= 【11】对外认得出来 =================
-  console.log("\n【11】响应头和页面 meta：认得出是 OpenWorkBuddy，不报版本号");
+  console.log("\n【11】响应头和页面 meta：认得出是 艾景特工作，不报版本号");
   // server.js 顶层就开始监听，不能在测试进程里 require；照 test/remote.js 那样钉源码
   const srcS = srcLib.src("server");
   ok(/app\.disable\("x-powered-by"\)/.test(srcS), "Express 自带的 X-Powered-By 关掉了");
   const pb = (/setHeader\("X-Powered-By", "([^"]*)"\)/.exec(srcS) || [])[1];
-  eq(pb, "OpenWorkBuddy", "★X-Powered-By 就是 OpenWorkBuddy 这个名字★");
+  eq(pb, "AijentraWork", "★X-Powered-By 就是 AijentraWork 这个名字★");
   ok(pb !== undefined && !/\d/.test(pb), "  ← 不带版本号（版本号只对挑漏洞的人有用）", pb);
   for (const page of ["index.html", "admin.html"]) {
     const html = fs.readFileSync(path.join(ROOT, "public", page), "utf8");
-    ok(/<meta name="generator" content="OpenWorkBuddy">/.test(html), `${page} 有 generator meta，不带版本号`);
+    ok(/<meta name="generator" content="艾景特工作">/.test(html), `${page} 有 generator meta，不带版本号`);
     const cp = (/<meta name="copyright" content="([^"]*)"/.exec(html) || [])[1] || "";
     ok(cp.includes("Copyright (c) 2026 开发者猫叔 (DeveloperCatUncle)") && cp.includes("PolyForm Noncommercial 1.0.0"),
        `${page} 的 copyright meta 写着 Required Notice 和协议名`, cp);

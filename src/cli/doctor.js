@@ -146,7 +146,7 @@ function verdictPort(facts) {
   // 端口被占着，占的又正是 OpenWorkBuddy 自己——这是「已经开着」，不是故障。
   // 不分这一下的话，每个正常使用中的用户跑一次体检都会看到一条黄色告警，看两次就不看了。
   if (errCode === "EADDRINUSE" && who === "self") {
-    return item("端口", "ok", `${host}:${port} —— OpenWorkBuddy 已经在这个端口上跑着`);
+    return item("端口", "ok", `${host}:${port} —— 艾景特工作 已经在这个端口上跑着`);
   }
   if (/EACCES|EPERM/.test(errCode)) {
     return item("端口", "bad", `${host}:${port} 没权限`,
@@ -154,7 +154,7 @@ function verdictPort(facts) {
       + "把 config.json 里的 server.port 换成一个没被预留的，比如 3810。");
   }
   if (errCode === "EADDRINUSE") {
-    return item("端口", "bad", `${host}:${port} 被别的程序占了（应答的不是 OpenWorkBuddy）`,
+    return item("端口", "bad", `${host}:${port} 被别的程序占了（应答的不是 艾景特工作）`,
       "关掉占用它的程序，或把 config.json 里的 server.port 换一个（比如 3810）。"
       + "查是谁占的：macOS/Linux `lsof -i :" + port + "`，Windows `netstat -ano | findstr :" + port + "`。");
   }
@@ -303,7 +303,7 @@ async function probeWho(port, host, timeoutMs) {
     if (j && j.app === "openworkbuddy") return "self";
   } catch {}
   const home = await fetchText(port, host, "/", timeoutMs);
-  if (/<title>\s*OpenWorkBuddy\s*<\/title>/i.test(home)) return "self";
+  if (/<title>\s*(?:OpenWorkBuddy|AijentraWork|艾景特办公|艾景特工作)\s*<\/title>/i.test(home)) return "self";
   return "other";
 }
 

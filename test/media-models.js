@@ -1250,6 +1250,31 @@ async function gateChecks() {
  * 全是假 fetch，一个真请求都不发；每条后面跟一个反向对照。
  */
 async function runtimeChecks() {
+  const speech = {
+    providers: ["private", "a", "b"].map(id => ({
+      id, name: id, base_url: "https://" + id + ".example.test", api_key: "secret-" + id, share_members: id !== "private",
+    })),
+    media_models: ["private", "a", "b"].map(id => ({
+      id, provider: id, cap: "tts", name: id, model: "same", voice: "voice-" + id, default: id === "private",
+    })),
+    media: { tts: { model: "original" } },
+  };
+  const choices = mm.speechChoices(speech, true);
+  eq(choices.map(m => m.id).join(), "a,b", "只列成员有权使用的语音模型");
+  ok(!/secret|example.test/.test(JSON.stringify(choices)), "语音选项不含地址或 Key");
+  const parallel = await Promise.all(["b", "a", ""].map(id => mm.withChatSpeech(id, true, async () => {
+    await new Promise(resolve => setImmediate(resolve));
+    return mm.pick(mm.resolve(speech), "tts", id ? "a" : "").voice;
+  })));
+  eq(parallel.join(), "voice-b,voice-a,voice-a", "并发同型号按选择路由，不串音色；未指定时只从共享渠道选默认");
+  eq(mm.resolve(speech).tts.model, "original", "运行后不改变全局配置");
+  mm.withChatSpeech("b", true, () => {
+    speech.providers[2].share_members = false;
+    let refused = false;
+    try { mm.pick(mm.resolve(speech), "tts", "a"); } catch (e) { refused = e instanceof mm.MediaPickError; }
+    ok(refused, "撤销共享后旧选择失效，不自动改用另一个渠道");
+  });
+
   console.log("\n【12】运行时：通义地址 / 看图协议 / 按型号点名 / 万相异步出图");
   const tools = require(mod("tools"));
   const { lookAtImage, generateImage } = tools._internals;

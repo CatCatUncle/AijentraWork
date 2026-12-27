@@ -20,9 +20,9 @@
     ${If} $LANGUAGE == 2052
     ${OrIf} $LANGUAGE == 1028
     ${OrIf} $LANGUAGE == 3076
-      StrCpy $owbDirNote "OpenWorkBuddy 数据文件夹（存工作区和成果）不能当安装位置，选中时「下一步」会变灰。"
+      StrCpy $owbDirNote "艾景特工作 数据文件夹（存工作区和成果）不能当安装位置，选中时「下一步」会变灰。"
     ${Else}
-      StrCpy $owbDirNote "The OpenWorkBuddy data folder (workspace and files) can't be the install location. Next stays disabled while it's selected."
+      StrCpy $owbDirNote "The 艾景特工作 data folder (workspace and files) can't be the install location. Next stays disabled while it's selected."
     ${EndIf}
   !macroend
 
