@@ -33,7 +33,7 @@ def publish_evaluation_pages(write_page, doc):
         </div>
       </fieldset>
       <div class="evaluation-field"><label for="evaluation-task"><span>01</span> 要跑什么任务？</label><textarea id="evaluation-task" name="task" rows="4" maxlength="1200" required placeholder="例如：把项目纪要和进度表整理成周报 PPT，并生成带负责人和截止时间的待办 Excel。"></textarea><small>说清已有资料和希望拿到的成果，样例资料可在沟通时再提供。</small></div>
-      <div class="evaluation-field"><label for="evaluation-audience"><span>02</span> 给谁用？</label><input id="evaluation-audience" name="audience" maxlength="240" required placeholder="例如：项目经理和业务负责人"></div>
+      <div class="evaluation-field"><label for="evaluation-audience"><span>02</span> 给谁用？</label><input id="evaluation-audience" name="audience" maxlength="240" required aria-describedby="audience-hint" placeholder="例如：总部采购，子公司甲的财务部使用"><small id="audience-hint">用代称写明谁采购、谁实际使用。给客户交付时可写“我方采购，客户甲和客户乙分别在各自内网使用”。不用填公司全名。</small></div>
       <div class="evaluation-field"><label for="evaluation-scale"><span>03</span> 大约多少人或客户？</label><input id="evaluation-scale" name="scale" maxlength="160" required placeholder="例如：先给 5 人试跑，后续团队约 30 人"></div>
       <div class="evaluation-field"><label for="evaluation-timeline"><span>04</span> 什么时候要用？</label><input id="evaluation-timeline" name="timeline" maxlength="160" required placeholder="例如：本周先看试跑结果，下个月开始团队试点"></div>
       <div class="evaluation-field"><label for="evaluation-deployment"><span>05</span> 部署与交付要求（选填，最多 260 字符）</label><textarea id="evaluation-deployment" name="deployment" rows="2" maxlength="260" placeholder="例如：部署到公司内网，使用已有模型，由本公司维护"></textarea><small>只填部署环境和交付物，不要粘贴整份询价单。自用可写“生产 2 台，一主一备；测试 1 台”，交付可按甲、乙分行写明谁收镜像、谁收源码。不要填写客户名称、地址或真实资料。</small></div>
