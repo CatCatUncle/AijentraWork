@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一口入夏｜YUZORA 上新提案 · 艾景特工作</title>
+<meta name="description" content="体验一款气泡饮的三种渠道创意：改标题、选上新日，下载排期或复制任务到艾景特工作。">
+<meta property="og:image" content="https://catcatuncle.github.io/AijentraWork/images/case-yuzora.jpg">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#073b39;--paper:#fffcf4;--accent:#ff852e;--line:#073b3926}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"PingFang SC",sans-serif}
+a{color:inherit;text-underline-offset:4px}
+header,main,footer{width:min(1240px,92%);margin:auto}
+header,footer,.tools,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid var(--line);font-size:14px}
+header a:first-child{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:16px;font-weight:700}
+header a:first-child:before{content:"";width:16px;height:16px;background:var(--accent);border-radius:50%}
+article{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;padding:40px 0}
+figure{margin:0;min-width:0}
+img{display:block;width:100%;height:auto;border-radius:8px}
+figcaption,small,footer{font-size:14px}
+figcaption{margin-top:12px}
+.kicker{font:bold 13px/1.5 system-ui;letter-spacing:2px}
+h1{font-size:clamp(32px,4.2vw,64px);line-height:1.15;margin:12px 0 20px;letter-spacing:-.04em}
+h2{font-size:24px;margin:0}
+p{margin:8px 0 20px}
+button,input,textarea{font:inherit;color:inherit}
+button,input{border:1px solid var(--line);border-radius:8px;background:transparent;padding:8px 16px;min-height:44px}
+button{cursor:pointer;font-weight:600}
+button:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid #c75503;outline-offset:3px}
+button[aria-pressed=true],#copy{background:var(--ink);color:var(--paper)}
+.tools{justify-content:flex-start;gap:8px}
+label{display:block;font-size:14px;font-weight:600;margin:20px 0 8px}
+#headline{font-weight:700;font-size:20px;width:100%;background:white}
+#detail{margin:8px 0;min-height:3.2em}
+.plan{border-block:1px solid var(--line);padding:24px 0}
+.plan label{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.row{display:grid;grid-template-columns:112px 100px 1fr 1.2fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center;overflow-wrap:anywhere}
+.row:last-child{border:0}
+#rows{margin-top:16px}
+aside{padding:32px 0}
+textarea{display:block;resize:vertical;width:100%;min-height:184px;font-size:15px;line-height:1.7;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px}
+@media(max-width:860px){article{grid-template-columns:1fr;padding:24px 0}.row{grid-template-columns:1fr 1fr;gap:4px}.row span{grid-column:1/-1}#detail{min-height:0}button,input{padding:8px 12px}}
+@media print{button,aside,footer,figcaption,.tools,article section label,article input,#detail{display:none}article{grid-template-columns:2fr 1fr}header a:last-child{display:none}}
+</style>
+</head>
+<body>
+<header><a href="https://github.com/CatCatUncle/AijentraWork">艾景特工作 · 创意提案</a><a href="#try">复制任务试做 ↓</a></header>
+<main>
+<article>
+<figure>
+<a href="../../images/case-yuzora.jpg"><img src="../../images/case-yuzora.jpg" alt="YUZORA 柚子气泡饮：左为商品主图，中为海边咖啡馆，右为一口入夏海报" width="1536" height="1024"></a>
+<figcaption>虚构品牌 · AI 生成概念图，非客户投放记录。点图可看原图。</figcaption>
+</figure>
+<section>
+<div class="kicker">YUZORA &nbsp; / &nbsp; SUMMER EDITION</div>
+<h1>一口入夏</h1>
+<p>同一罐柚子气泡饮，三个渠道各讲一件事。切换渠道，改一句文案，再选上新日，带走你的排期表。</p>
+<div class="tools" role="group" aria-label="选择渠道">
+<button type="button" aria-pressed="true">电商</button><button type="button" aria-pressed="false">社媒</button><button type="button" aria-pressed="false">门店</button>
+</div>
+<label for="headline">渠道标题 · 可编辑</label>
+<input id="headline" maxlength="48" autocomplete="off" value="柚子气泡饮，冰过再开">
+<p id="detail"></p>
+<small>修改会同步到排期和任务文本，不改图中文字。刷新页面即重置。</small>
+</section>
+</article>
+<section class="plan">
+<div class="bar"><h2>上新排期</h2><div class="tools"><label>上新日 <input id="day" type="date" required min="2000-01-01" max="2099-12-31"></label>
+<button id="download" type="button">下载排期 CSV</button></div></div>
+<div id="rows"></div>
+</section>
+<aside id="try">
+<h2>换成你的产品试试</h2>
+<p>在艾景特工作中新建任务，附上可用的产品参考图和资料，粘贴下方任务。需配置支持图片生成的模型，模型服务可能另行收费。</p>
+<textarea readonly aria-label="可复制的任务说明" id="prompt"></textarea>
+<div class="tools"><button id="copy" type="button">复制任务</button><button id="print" type="button">打印提案 / 存为 PDF</button><span role="status" id="status"></span></div>
+</aside>
+</main>
+<footer><span>企业可在未投入实际业务前免费评估最长 30 天。正式业务、个人接单和客户交付需商业授权。</span><a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=showcase&amp;utm_campaign=yuzora#buy-license"><b>咨询团队授权 →</b></a></footer>
+<script>
+const channels = [
+ {name:"电商",title:"柚子气泡饮，冰过再开",offset:0,task:"核对商品页品名与包装",detail:"左图 · 让顾客在缩略图里认出罐身。商品信息以实际包装为准，不虚构配料或功效。"},
+ {name:"社媒",title:"海边的下午，给冰块加点柚子",offset:-2,task:"发布海边咖啡馆预热图",detail:"中图 · 用一杯冰饮和海边午后讲清饮用场景。预热贴以「你最想在哪儿打开它？」收尾。"},
+ {name:"门店",title:"一口入夏",offset:0,task:"核对海报打样并布置橱窗",detail:"右图 · 用橙色罐身和深青底色拉开对比。印刷前核对海报标题、实物包装与门店尺寸。"}
+];
+const get=id=>document.getElementById(id);
+const buttons=[...document.querySelectorAll("[aria-pressed]")];
+let active=0;
+const local=new Date();
+local.setDate(local.getDate()+7);
+get("day").value=[local.getFullYear(),String(local.getMonth()+1).padStart(2,"0"),String(local.getDate()).padStart(2,"0")].join("-");
+function plan(){
+ const base=get("day").valueAsNumber;
+ return [1,0,2].map(i=>{
+   const c=channels[i];
+   const date=get("day").validity.valid ? new Date(base+c.offset*86400000).toISOString().slice(0,10) : "日期待定";
+   return [date,c.name,c.title.trim()||"标题待定",c.task];
+ });
+}
+function refresh(){
+ get("status").textContent="";
+ const data=plan();
+ get("rows").replaceChildren(...data.map(values=>{
+   const row=document.createElement("div");row.className="row";
+   values.forEach((v,i)=>{const cell=document.createElement(i<2?"b":"span");cell.textContent=v;row.append(cell)});
+   return row;
+ }));
+ get("prompt").value=["请根据附件，为这款产品制作上新提案。先核对品名、包装、已确认卖点和素材使用范围；缺资料先问我。以下是参考排期，标题按实际产品改写：",
+ ...data.map(row=>row.join(" / ")),
+ "请分别生成电商主图、社媒场景图和门店海报，保持包装一致。逐张检查品牌拼写和中文，列出需人工复核的差异。不要编造销量、功效、认证或报价。",
+ "交付三张独立图片、四页可编辑 PPTX（总览及三个渠道各一页）和上新排期 XLSX。标题用独立文本框，排期包含日期、渠道、标题、动作和负责人。未指定的负责人留空。核对文件能否打开，并列出无法完成的检查。"].join("\n");
+}
+function select(i){
+ active=i;buttons.forEach((btn,j)=>btn.setAttribute("aria-pressed",String(j===i)));
+ get("headline").value=channels[i].title;
+ get("detail").textContent=channels[i].detail;
+}
+buttons.forEach((btn,i)=>btn.onclick=()=>select(i));
+get("headline").oninput=e=>{channels[active].title=e.target.value;refresh()};
+get("day").oninput=refresh;
+get("copy").onclick=async()=>{
+ try{await navigator.clipboard.writeText(get("prompt").value);get("status").textContent="已复制任务"}
+ catch{get("prompt").select();get("status").textContent="已选中文本，请按 Ctrl+C 或 ⌘C 复制"}
+};
+get("print").onclick=()=>window.print();
+function csv(data){
+ return "\uFEFF"+[["日期","渠道","标题","动作"],...data].map(row=>row.map(v=>{
+   const text=/^[\s\uFEFF]*[=+@\-＝＋＠－]/u.test(v)?"'"+v:v;
+   return '"'+text.replaceAll('"','""')+'"';
+ }).join(",")).join("\r\n");
+}
+get("download").onclick=()=>{
+ if(!get("day").reportValidity())return;
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([csv(plan())],{type:"text/csv;charset=utf-8"}));
+ a.download="YUZORA-"+get("day").value+".csv";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+select(0);refresh();
+</script>
+</body>
+</html>

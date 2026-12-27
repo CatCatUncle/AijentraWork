@@ -11,6 +11,8 @@ Use a local model, a cloud API or an existing Codex or Claude Code installation.
 <p align="center"><sub><a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">Product overview (Chinese)</a> · Licensing: <a href="mailto:contact@aijentra.com">contact@aijentra.com</a> · WeChat: <code>agi_smith</code></sub></p>
 <p align="center"><a href="docs/images/aijentra-work-home.en.png"><img src="docs/images/aijentra-work-home.en.png" width="1080" alt="艾景特工作 home screen with task shortcuts, chat model selector and composer"></a><br><sub>Choose a task or type a request. Select a chat model at the bottom right of the composer.</sub></p>
 
+<p align="center"><a href="https://catcatuncle.github.io/AijentraWork/showcase/yuzora/"><b>Try a product launch demo (中文) →</b></a></p>
+
 ---
 
 <a id="quick-start"></a>
@@ -173,13 +175,19 @@ Free for personal non-commercial use: https://github.com/CatCatUncle/AijentraWor
 
 ## What it looks like
 
-**"Same person, four different scenes, holding a hand-written sign — make it look like a snapshot, not an AI render."**
+**One product, three channels: launch a summer drink**
+
+A shopper needs to recognize the can in a thumbnail. A social post has room for an afternoon by the sea. A store poster has just a few seconds to make a headline stick.
 
 <p align="center">
- <img src="docs/images/case-photoreal.jpg" width="640" alt="The same person at a cafe window, on a rainy night street, at an office desk and in a morning bedroom, each holding a wooden sign reading 关注 OpenWorkBuddy 项目">
+ <a href="https://catcatuncle.github.io/AijentraWork/showcase/yuzora/"><img src="docs/images/case-yuzora.jpg" width="960" alt="YUZORA concept: product shot, seaside café scene and summer window poster"></a>
 </p>
 
-The hard part isn't drawing a person — it's keeping the same person across all four and the Chinese on the sign legible. So it generates one, then actually looks at what it just made (a real vision call on its own output, not a claim from memory), and fans the rest out from there.
+[**Try the interactive proposal (Chinese)**](https://catcatuncle.github.io/AijentraWork/showcase/yuzora/) · Change a headline, pick a launch date, then download the schedule as CSV or print the proposal to PDF. The fictional brand and AI-generated concept art illustrate a workflow, not a client campaign.
+
+**Try it with your own brief.** Copy the task from the demo into 艾景特工作 with product references. Ask for separate images, an editable four-slide deck and an XLSX schedule. Image generation requires a configured model and may incur fees.
+
+[Discuss a commercial license](https://aijentra.com/ai-office/?utm_source=github&utm_medium=readme&utm_campaign=yuzora#buy-license) for business use or client work. Include your team size, deployment plan and intended deliverables. [Evaluation terms](COMMERCIAL-LICENSE.md)
 
 **"Build me a Hunan travel guide site — all 14 prefectures, no skipping."**
 

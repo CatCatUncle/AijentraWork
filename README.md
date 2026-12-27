@@ -11,6 +11,8 @@
 <p align="center"><sub><a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">产品介绍</a> · 授权咨询：<a href="mailto:contact@aijentra.com">contact@aijentra.com</a> · 微信：<code>agi_smith</code></sub></p>
 <p align="center"><a href="docs/images/aijentra-work-home.png"><img src="docs/images/aijentra-work-home.png" width="1080" alt="艾景特工作首页：新建任务、办公快捷入口和对话模型选择"></a><br><sub>点「制作汇报 PPT」开始，或直接输入任务。输入框右下角的「对话」可切换聊天模型。</sub></p>
 
+<p align="center"><a href="https://catcatuncle.github.io/AijentraWork/showcase/yuzora/"><b>不用安装，先试一份新品发布提案 →</b></a></p>
+
 ---
 
 ## 艾景特工作怎么样？先试一次局部修改
@@ -182,13 +184,19 @@ DeepSeek / 通义 / 智谱 / Kimi / OpenRouter / Ollama 界面点一下就切；
 
 ## 长这样
 
-**「同一个人，换四个场景，手里举块写着字的牌子——要像随手拍的，别像 AI 图」**
+**一罐柚子气泡饮，电商、社媒、门店怎么上新？**
+
+电商主图要让人在缩略图里认出罐身，社媒配图要让人想起海边的冰饮，门店海报只留一句「一口入夏」。
 
 <p align="center">
- <img src="docs/images/case-photoreal.jpg" width="640" alt="同一位人物在咖啡馆窗边、雨夜街头、工位、清晨卧室四个场景，举着写有「关注 OpenWorkBuddy 项目」的木牌，写实照片风格">
+ <a href="https://catcatuncle.github.io/AijentraWork/showcase/yuzora/"><img src="docs/images/case-yuzora.jpg" width="960" alt="YUZORA 柚子气泡饮：左为电商主图，中为海边咖啡馆场景，右为「一口入夏」门店海报"></a>
 </p>
 
-难的不是画人，是四张里得是同一个人、牌子上的中文不能糊。它先出一张，再用看图工具真去读自己刚生的那张（不是凭记忆吹），确认了才照这个方向铺开其余三张。
+[**打开上新提案，改一句标题试试 →**](https://catcatuncle.github.io/AijentraWork/showcase/yuzora/) 选上新日，下载排期 CSV，或打印成 PDF。图为虚构品牌的 AI 概念图，不是客户投放记录。
+
+**换成自己的产品**：在提案页复制任务，连同产品参考图交给艾景特工作，要求分别输出三张图、四页可编辑 PPT 和一份 Excel 排期表。生图需要配置相应模型，模型服务可能另行收费。
+
+**团队准备正式用，或接客户项目？** [咨询商业授权](https://aijentra.com/ai-office/?utm_source=github&utm_medium=readme&utm_campaign=yuzora#buy-license)，写明使用人数、部署方式和交付内容，方便确认授权范围。[查看评估与商用条款](COMMERCIAL-LICENSE.md)
 
 **「做个湖南旅游攻略网站，14 个市州一个都不能少」**
 
