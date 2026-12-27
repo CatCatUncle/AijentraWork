@@ -1475,23 +1475,23 @@ html[data-theme="dark"] .ui-select {
    所以改成能力优先：顶上六格说清「现在在用谁、还压着几个备选」，中间六张卡一路一张
    （对话和看图/画图/视频/配音/转写长一个样），最后才是渠道与 Key 那一段。
    六格现在是按钮：点哪一路就展开哪一路——原来那五格看完只能干瞪眼，而人看完第一反应就是想改它。 */
-.model-route-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.model-route-head > div { display: flex; flex-direction: column; gap: 3px; }
+.model-route-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.model-route-head > div { display: flex; flex-direction: column; gap: 4px; }
 .model-route-head b { color: var(--owb-text); font-size: 15px; }
 .model-route-head > div > span { color: var(--owb-text-3); font-size: 12px; line-height: 1.6; }
-.model-route-head > span { flex: none; padding: 4px 10px; border-radius: var(--radius-full); background: var(--owb-brand-weak); color: var(--owb-brand-text); font-size: 12px; white-space: nowrap; }
+.model-route-head > span { flex: none; padding: 4px 12px; border-radius: var(--radius-full); background: var(--owb-brand-weak); color: var(--owb-brand-text); font-size: 12px; white-space: nowrap; }
 
 /* 六格两行，一行三个。挤成一行六个的话每格只剩 110px，模型名一律省略号，等于白写 */
-.model-route-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
-.model-route-grid .rt { display: flex; flex-direction: column; align-items: stretch; min-width: 0; padding: 10px 12px; border: 1px solid var(--owb-border); border-radius: var(--radius-lg); background: var(--owb-bg-side); text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.model-route-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.model-route-grid .rt { display: flex; flex-direction: column; align-items: stretch; min-width: 0; padding: 12px; border: 1px solid var(--owb-border); border-radius: var(--radius-lg); background: var(--owb-bg-side); text-align: left; cursor: pointer; font: inherit; color: inherit; }
 .model-route-grid .rt:hover { border-color: color-mix(in srgb, var(--owb-brand) 50%, var(--owb-border)); background: var(--owb-bg-hover); }
 .model-route-grid .rt.is-primary { border-color: color-mix(in srgb, var(--owb-brand) 45%, var(--owb-border)); background: var(--owb-brand-weak); }
-.model-route-grid .rt-k { display: flex; align-items: center; gap: 5px; color: var(--owb-text-3); font-size: 11px; }
+.model-route-grid .rt-k { display: flex; align-items: center; gap: 4px; color: var(--owb-text-3); font-size: 11px; }
 .model-route-grid .rt-k .i { width: 13px; height: 13px; }
 .model-route-grid b, .model-route-grid small, .model-route-grid i { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.model-route-grid b { margin-top: 7px; color: var(--owb-text); font-size: 13px; font-weight: 600; }
-.model-route-grid small { margin-top: 3px; color: var(--owb-text-3); font-family: var(--mono); font-size: 11px; }
-.model-route-grid i { margin-top: 5px; color: var(--owb-brand-text); font-size: 11px; font-style: normal; }
+.model-route-grid b { margin-top: 8px; color: var(--owb-text); font-size: 13px; font-weight: 600; }
+.model-route-grid small { margin-top: 4px; color: var(--owb-text-3); font-family: var(--mono); font-size: 11px; }
+.model-route-grid i { margin-top: 4px; color: var(--owb-brand-text); font-size: 11px; font-style: normal; }
 /* 这一路一个都没配：主名字降成灰的，别让「未设置」看着像个模型名 */
 .model-route-grid .rt.is-empty b { color: var(--owb-text-3); font-weight: 400; }
 .model-route-grid .rt.is-empty small { font-family: inherit; }

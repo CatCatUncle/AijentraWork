@@ -2612,7 +2612,15 @@ function renderComposerTags() {
   box.innerHTML = h;
   box.querySelectorAll("[data-clr]").forEach((b) => { b.onclick = () => (b.dataset.clr === "scene" ? setSceneTag(null) : setUseTag(null)); });
 }
-function setSceneTag(label) { sceneTag = label; renderComposerTags(); syncPlaceholder(); inputEl.focus(); }
+function setSceneTag(label) {
+  sceneTag = label;
+  for (const b of document.querySelectorAll("#scene-chips [data-scene-task]")) {
+    b.setAttribute("aria-pressed", String(b.dataset.sceneTask === sceneTag));
+  }
+  renderComposerTags();
+  syncPlaceholder();
+  inputEl.focus();
+}
 /** 挂上（或摘掉）委派标签。kind 取 team / expert / skill，传 null 就是摘掉 */
 function setUseTag(tag) {
   useTag = tag && tag.name ? { kind: tag.kind || "expert", name: String(tag.name) } : null;
@@ -2641,19 +2649,19 @@ function buildEmpty() {
     <div class="chips" id="scene-chips"></div>`;
   const chipsEl = tpl.querySelector("#scene-chips");
   const renderChips = (scene) => {
-    chipsEl.innerHTML = SCENES[scene].map(([i, t]) => `<button data-scene-task="${esc(t)}">${ic(i)}${esc(t)}</button>`).join("");
+    chipsEl.innerHTML = SCENES[scene].map(([i, t]) => `<button data-scene-task="${esc(t)}" aria-pressed="${t === sceneTag}">${ic(i)}${esc(t)}</button>`).join("");
   };
   renderChips(startScene);
   tpl.querySelector(".scene-tabs").addEventListener("click", (e) => {
     const button = e.target.closest("button[data-scene]");
-    if (!button) return;
+    if (!button || button.classList.contains("active")) return;
     tpl.querySelectorAll(".scene-tabs button").forEach(b => { b.classList.toggle("active", b === button); b.setAttribute("aria-pressed", String(b === button)); });
     try { localStorage.setItem("owb_last_scene", button.dataset.scene); } catch {}
     renderChips(button.dataset.scene);
   });
   chipsEl.addEventListener("click", (e) => {
     const b = e.target.closest("button");
-    if (b) setSceneTag(b.dataset.sceneTask || b.textContent.trim());
+    if (b) setSceneTag(b.dataset.sceneTask === sceneTag ? null : b.dataset.sceneTask);
   });
   return tpl;
 }
@@ -2828,8 +2836,8 @@ inputEl.addEventListener("scroll", syncInputFade, { passive: true });
 if (window.ResizeObserver) {
   // 发完清空、程序改值这些不发 input 事件的路子，高度一变也会走到这里
   new ResizeObserver(syncInputFade).observe(inputEl);
-  // 窗口拉矮、目标卡冒出来也一样：贴着底的就接着贴底
-  new ResizeObserver(() => { if (chatStick) chatScroll.scrollTop = chatScroll.scrollHeight; }).observe(chatScroll);
+  // 只有对话需要贴底。广场和资料库共用这个容器，隐藏输入框或窗口缩放不该把列表拉到末尾。
+  new ResizeObserver(() => { if (chatStick && !chatCol.classList.contains("wide-page")) chatScroll.scrollTop = chatScroll.scrollHeight; }).observe(chatScroll);
 }
 
 // ================= 成果文件 =================

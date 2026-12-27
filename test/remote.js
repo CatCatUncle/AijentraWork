@@ -277,6 +277,27 @@ const ck = (t) => "openworkbuddy_token=" + t;
   fs.writeFileSync(path.join(TMP, "vendor", "lib.js"), big);
   fs.writeFileSync(path.join(ASSETS, "pic.png"), Buffer.alloc(40000, 7));
 
+  // 并发冷启动：同一版同编码只读一次。故意挂起首个读盘，让后续请求追上来。
+  const read = fs.promises.readFile;
+  let reads = 0, releaseRead;
+  const gate = new Promise((resolve) => { releaseRead = resolve; });
+  fs.promises.readFile = async (file, ...args) => {
+    if (file === path.join(ASSETS, "big.js")) { reads++; await gate; }
+    return read(file, ...args);
+  };
+  try {
+    const concurrent = Array.from({ length: 6 }, () => req("GET", "/big.js", { headers: { "Accept-Encoding": "br" } }));
+    for (let i = 0; !reads && i < 100; i++) await new Promise((r) => setTimeout(r, 5));
+    releaseRead();
+    const responses = await Promise.all(concurrent);
+    eq(reads, 1, "并发冷请求合并成一次异步读盘");
+    ok(responses.every(r => zlib.brotliDecompressSync(r.raw).toString() === big), "每位等待者都收到完整正文");
+    ok(!Object.keys(sc.cache.get(path.join(ASSETS, "big.js")).pending).length, "压缩完成释放等待状态");
+  } finally {
+    releaseRead();
+    fs.promises.readFile = read;
+  }
+
   const br = await req("GET", "/big.js", { headers: { "Accept-Encoding": "br, gzip" } });
   eq(br.headers["content-encoding"], "br", "认 brotli 的就发 brotli");
   ok(br.raw.length < Buffer.byteLength(big) / 4, "体积掉到四分之一以下", { 原文: Buffer.byteLength(big), 压后: br.raw.length });

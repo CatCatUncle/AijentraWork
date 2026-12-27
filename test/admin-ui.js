@@ -284,6 +284,17 @@ const RENDER_LIC = (d) => `PAGES.license.render(${JSON.stringify(d)})`;
   ok("首屏就有内容，不是白屏", (await A.js(`document.getElementById("ad-body").textContent.trim().length > 40`)));
   ok("标题写的是这个组织的名字", /企业管理后台/.test(await A.js(`document.title`)), await A.js(`document.title`));
 
+  const desktopSize = A.win.getContentSize();
+  A.win.setContentSize(320, 720);
+  const fit = await A.js(`(async () => {
+    for (let i = 0; i < 50 && innerWidth > 340; i++) await new Promise(r => setTimeout(r, 20));
+    const nav = document.querySelector("#ad-nav"), body = document.querySelector("#ad-body");
+    return { width: innerWidth, navigation: nav.clientWidth, overflow: body.scrollWidth - body.clientWidth,
+      link: nav.querySelector(".ad-nav-i").getBoundingClientRect().width };
+  })()`);
+  A.win.setContentSize(...desktopSize);
+  ok("手机后台首屏：导航可见且链接不压扁、概览不横向溢出", fit.width <= 340 && fit.navigation >= 280 && fit.link >= 44 && fit.overflow <= 1, fit);
+
   const IDS = ["home", "security", "sub", "usage-member", "usage-org", "usage-app", "usage-detail", "relay", "stats",
                "members", "pending", "roles", "basic", "net", "meter", "models", "orgs", "license", "audit", "integration"];
   const seen = [];

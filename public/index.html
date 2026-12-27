@@ -112,13 +112,13 @@
   .out-row .sz, .hist-item .meta, .ev-fb-tab td, .cr-num, .tok, .proc-head .tc { font-variant-numeric: tabular-nums; }
   input, select, textarea, button { font-family: inherit; }
   /* ---------- 左侧导航 ---------- */
-  aside { position: relative; width: var(--owb-side-w, 250px); flex-shrink: 0; background: var(--owb-shell); border-right: 1px solid var(--owb-border); display: flex; flex-direction: column; padding: 14px 10px; }
+  aside { position: relative; width: var(--owb-side-w, 250px); flex-shrink: 0; background: var(--owb-shell); border-right: 1px solid var(--owb-border); display: flex; flex-direction: column; padding: 16px 12px; }
   /* 侧栏这一列里，只有导航段和历史段该被压缩。品牌行、新建按钮、工作线、底下的账号行
      一旦被 flex 压扁，按钮里的字会先开始换行——比「历史短了几行」难看得多 */
   aside > .brand, aside > #new-task, aside > .lane-tabs, aside > .side-label, aside > .user-row,
   aside > .rsz-v, aside > .hist-q { flex: none; }
-  .brand { display: flex; align-items: center; gap: 9px; padding: 4px 8px 14px; }
-  .brand .mark { width: 30px; height: 30px; border-radius: var(--radius-lg); background: var(--owb-brand-grad); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
+  .brand { display: flex; align-items: center; gap: 8px; padding: 4px 4px 16px; }
+  .brand .mark { width: 32px; height: 32px; border-radius: var(--radius-lg); background: var(--owb-brand-grad); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
   .brand .bd { min-width: 0; }
   .brand .name { font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .brand .tag { font-size: 11px; color: var(--owb-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -131,7 +131,7 @@
   .ms-card .ms-item { padding: 1px 0; color: var(--owb-text-2); }
   .ms-card .ms-item.done { color: var(--owb-text-3); }
   .ms-card .ms-item.doing { color: var(--owb-text); font-weight: 600; }
-  #new-task { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 4px 14px; padding: 9px; border: none; border-radius: var(--radius-lg); background: var(--owb-brand-grad); color: #fff; font-size: 14px; font-weight: 500; cursor: pointer; }
+  #new-task { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 4px 12px; min-height: 40px; padding: 8px; border: none; border-radius: var(--radius-lg); background: var(--owb-brand); color: #fff; font-size: 14px; font-weight: 500; cursor: pointer; }
   .ab-head { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; padding: 2px 4px 6px; cursor: pointer; user-select: none; }
   .ab-head .ab-sub { font-weight: 400; font-size: 12px; color: var(--owb-text-3); }
   .ab-ch { display: flex; align-items: center; gap: 6px; padding: 5px 4px; border-radius: var(--radius-sm); font-size: 13px; cursor: pointer; }
@@ -155,7 +155,7 @@
   /* 主次靠三样东西分开，不是只靠高度：字号、颜色、有没有图标。
      导航（主）= 14px + 图标 + 副标题；历史（次）= 12px 纯文字、灰、行距收紧。
      以前两段字号只差 1px、颜色也都是 text-2，滚起来像一张长得没完的列表——「主次不分」。 */
-  .side-label { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--owb-text-3); padding: 2px 6px 4px 10px; }
+  .side-label { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--owb-text-3); padding: 4px 4px 4px 8px; }
   .side-label .sl-t { opacity: .75; }
   /* 条数就写在标题右边：不用滚到底也知道这个项目下攒了多少活儿 */
   .side-label .sl-n { font-size: 11px; font-weight: 500; letter-spacing: 0; color: var(--owb-text-3); opacity: .6; font-variant-numeric: tabular-nums; }
@@ -239,11 +239,11 @@
      腾地方而收缩（历史是 flex:1 1 0，从不产生收缩压力）。只有整列真的装不下了才收，
      而且有 min-height 兜底：这就是上次「助理模式/项目/无限画布全没了」的根因——
      当时这里写的是 min-height: 0，一路缩到零。62vh 是内部滚动的起点（「更多」全展开+项目很多）。 */
-  .side-nav.top { border-top: none; border-bottom: 1px solid var(--owb-border); padding: 0 0 8px; margin: 6px 0 8px; flex: 0 1 auto; min-height: 120px; max-height: 62vh; overflow-y: auto; scrollbar-gutter: stable; }
+  .side-nav.top { border-top: none; border-bottom: 1px solid var(--owb-border); padding: 0 0 8px; margin: 4px 0 8px; flex: 0 1 auto; min-height: 120px; max-height: 62vh; overflow-y: auto; scrollbar-gutter: stable; }
   /* 自动化是默认视口最后一行，渐隐只占末尾留白，不能把那行的字擦掉。 */
   .side-nav.top.sc-more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 8px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 8px), transparent); }
   .side-nav.top.sc-up.sc-more { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16px, #000 calc(100% - 8px), transparent); mask-image: linear-gradient(to bottom, transparent, #000 16px, #000 calc(100% - 8px), transparent); }
-  .side-nav .item { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: var(--radius-md); font-size: 14px; color: var(--owb-text-2); cursor: pointer; }
+  .side-nav .item { display: flex; align-items: center; gap: 8px; padding: 8px; min-height: 36px; border-radius: var(--radius-md); font-size: 14px; color: var(--owb-text-2); cursor: pointer; }
   .side-nav .item:hover { background: var(--owb-bg-hover); color: var(--owb-text); }
   /* 主导航使用单行名称，避免副标题和项目列表挤掉任务历史。 */
   .side-nav.top > .item .sub { display: none; }
@@ -309,7 +309,7 @@
      （鼠标流），工程是写代码跑脚本查日志（键盘流，连着本机的 openworkbuddy 命令行）。放在「新建任务」
      底下、任务列表上头，而不是塞进设置页：两条线各记各的会话，切一下标签下面整列历史跟着换，
      挨着放才看得出是同一件事。两个按钮等分整行——侧栏能被拖到 180px，靠内容撑宽度会挤成一高一矮。 */
-  .lane-tabs { display: flex; gap: 2px; padding: 3px; margin: 0 4px 12px; background: var(--owb-bg-hover); border-radius: var(--radius-lg); }
+  .lane-tabs { display: flex; gap: 4px; padding: 4px; margin: 0 4px 12px; background: var(--owb-bg-hover); border-radius: var(--radius-lg); }
   .lane-tabs button { flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: none; background: transparent; color: var(--owb-text-2); font: inherit; font-size: 13px; line-height: 1; padding: 7px 8px; border-radius: var(--radius-md); cursor: pointer; white-space: nowrap; }
   .lane-tabs button:hover { color: var(--owb-text); }
   .lane-tabs button.on { background: var(--owb-card); color: var(--owb-text); font-weight: 500; box-shadow: 0 1px 2px rgba(23,24,28,.10); }
@@ -337,22 +337,40 @@
   .chat-col { max-width: calc(var(--owb-content-w) + 40px); margin: 0 auto; padding: 24px 20px 12px; }
   /* 广场类页面（专家/技能/连接器、模板库）是卡片网格，832px 的阅读宽度会挤成一列 */
   .chat-col.wide-page { max-width: 1160px; }
-  .empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 10vh; }
-  .empty h1 { font-size: 34px; font-weight: 700; margin-bottom: 24px; letter-spacing: 1px; }
-  .scene-tabs { display: flex; flex-wrap: wrap; justify-content: center; background: var(--owb-bg-side); border-radius: var(--radius-full); padding: 4px; gap: 2px; margin-bottom: 34px; }
-  .scene-tabs button { border: none; background: transparent; border-radius: var(--radius-full); padding: 9px 20px; font-size: 15px; color: var(--owb-text-2); cursor: pointer; display: flex; align-items: center; gap: 6px; }
-  /* 选中的那颗胶囊是「反色」：浅色下黑底白字。可原来这两个颜色是写死的，深色模式下
-     轨道底 --owb-bg-side 正好也是 #17181c——胶囊底和轨道底一模一样，1.00:1，
-     整颗胶囊直接消失，只剩几个白字浮在那儿，根本看不出选中的是哪个。
-     改成跟着主题翻的一对：底用前景色、字用背景色，浅色下和以前一模一样，深色下自动变成白底黑字。 */
-  .scene-tabs button.active { background: var(--owb-text); color: var(--owb-bg); font-weight: 600; }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 720px; }
-  .chips button { padding: 9px 18px; border-radius: var(--radius-full); border: 1px solid var(--owb-border); background: var(--owb-bg); font-size: 14px; color: var(--owb-text); cursor: pointer; display: flex; align-items: center; gap: 6px; }
-  .chips button:hover { border-color: var(--owb-brand-text); color: var(--owb-brand-text); background: var(--owb-brand-weak); }
-  /* 空态最底下那条「整理文件夹 · 腾出空间」。
-     刻意没做成第四个场景胶囊：胶囊点下去只是挂一枚「任务类型」标签，还得自己打字；
-     这一条点下去直接干活。所以它得长得跟上面那排不一样——单独一行、描边淡。 */
-
+  /* 仅空白任务把模板与输入框放在一起。出现消息、打开其他工作区，输入框仍贴底。
+     下方留白只随视口变，不跟草稿行数变：输入长高几行，对话区就让出几行。 */
+  @media (min-width: 901px) {
+    .main:has(> #chat-scroll > .chat-col > #empty:only-child)::after { content: ""; flex: 0 1 clamp(0px, 70dvh - 392px, 28dvh); }
+  }
+  @media (max-width: 900px) {
+    .chat-col > #empty:only-child { margin-bottom: auto; }
+  }
+  #chat-scroll:has(> .chat-col > #empty:only-child) { scrollbar-gutter: auto; }
+  .chat-col:has(> #empty:only-child) { display: flex; flex-direction: column; min-height: 100%; container-type: inline-size; }
+  .empty { margin-top: auto; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; }
+  .empty h1 { font-size: 28px; line-height: 36px; font-weight: 650; margin: 0; }
+  .scene-tabs { display: flex; gap: 4px; padding: 4px; background: var(--owb-bg-hover); border-radius: var(--radius-xl); }
+  .scene-tabs button { border: none; background: transparent; border-radius: var(--radius-md); padding: 8px 12px; min-height: 36px; font-size: 14px; color: var(--owb-text-2); cursor: pointer; justify-content: center; }
+  .scene-tabs button.active { background: var(--owb-card); box-shadow: 0 1px 4px color-mix(in srgb, var(--owb-text) 12%, transparent); color: var(--owb-brand-text); font-weight: 600; }
+  .chips { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .chips button { flex-direction: column; justify-content: center; min-height: 88px; padding: 12px 8px; border-radius: var(--radius-xl); border: 1px solid var(--owb-border); background: var(--owb-card); color: var(--owb-text); font-size: 14px; cursor: pointer; overflow-wrap: anywhere; }
+  .chips button .i { color: var(--owb-brand-text); width: 20px; height: 20px; }
+  .chips button:hover { background: var(--owb-brand-weak); border-color: var(--owb-brand); }
+  .chips button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--owb-brand); border-color: var(--owb-brand); background: var(--owb-brand-weak); font-weight: 600; }
+  /* 文件预览或侧栏展开后，按工作区而非窗口宽度换行。 */
+  @container (max-width: 656px) {
+    .empty { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .empty h1 { font-size: 24px; line-height: 32px; }
+    .scene-tabs button { flex: 1; padding: 8px 4px; }
+    .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .chips button { flex-direction: row; min-height: 48px; font-size: 13px; }
+    .chips button .i { width: 16px; height: 16px; }
+    .chips button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+  @container (max-width: 360px) {
+    .scene-tabs button .i { display: none; }
+    .chips button { padding: 8px 4px; }
+  }
   /* 这块底色原来写死成薄荷绿：深色模式下它不翻色，整页暗的时候留一块刺眼亮片（对页面底 14.2:1）；
      文字那一档也只有 3.76:1。改成跟着主题走的绿 */
   #scene-tag-box:not(:empty) { display: flex; flex-wrap: wrap; gap: 0 8px; }
@@ -912,9 +930,9 @@
   .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--owb-brand-weak); border-top-color: var(--owb-brand-text); border-radius: 50%; animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   /* ---------- 输入区（仿官方：大卡片 + 底部工具行 + 卡片下快捷栏） ---------- */
-  .input-wrap { padding: 8px 20px 14px; }
+  .input-wrap { padding: 8px 20px 16px; }
   .input-inner { max-width: var(--owb-content-w); margin: 0 auto; }
-  .input-card { border: 1.5px solid var(--owb-border); border-radius: var(--radius-2xl); background: var(--owb-bg); padding: 14px 16px 10px; box-shadow: var(--shadow-menu); transition: border-color var(--owb-t-fast) var(--owb-ease); }
+  .input-card { border: 1px solid var(--owb-border); border-radius: var(--radius-2xl); background: var(--owb-bg); padding: 16px 16px 12px; box-shadow: 0 4px 16px color-mix(in srgb, var(--owb-text) 6%, transparent); transition: border-color var(--owb-t-fast) var(--owb-ease); }
   .input-card:focus-within { border-color: var(--owb-brand-text); }
   textarea#input { width: 100%; border: none; outline: none; resize: none; background: transparent; color: var(--owb-text); }
   textarea#input::placeholder { color: var(--owb-text-3); }
@@ -1064,9 +1082,9 @@
   .retry-bar .rb-txt { flex: 1; min-width: 0; padding: 4px 0; }
   .retry-bar .rb-txt b { font-weight: 600; color: var(--owb-text); font-variant-numeric: tabular-nums; }
   .retry-bar .rb-x { color: var(--owb-text-3); }
-  #send { width: 32px; height: 32px; border: none; border-radius: 50%; background: var(--owb-brand-grad); color: #fff; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  #send { width: 32px; height: 32px; border: none; border-radius: 50%; background: var(--owb-brand); color: #fff; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
   #send:disabled { opacity: .45; cursor: not-allowed; }
-  .quick-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 6px 0; }
+  .quick-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 4px 0; }
   .quick-bar .picker-btn { font-size: 13px; }
   .plan-list { border: 1px solid var(--owb-border); border-radius: var(--radius-lg); padding: 10px 14px; margin: 8px 0; background: var(--owb-bg-side); }
   .plan-list .pl-head { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
@@ -1380,10 +1398,6 @@
     .files-panel.show { position: fixed; right: 0; top: 56px; bottom: 0; width: min(280px, 86vw); z-index: 40; box-shadow: -8px 0 28px rgba(23,24,28,.15); }
     .preview-panel.show { position: fixed; right: 0; top: 56px; bottom: 0; width: min(520px, 92vw); min-width: 0; max-width: none; z-index: 39; box-shadow: -8px 0 28px rgba(23,24,28,.15); }
     .chat-col { padding: 16px 12px 8px; }
-    .empty { padding-top: 5vh; }
-    .empty h1 { font-size: 26px; }
-    .scene-tabs { flex-wrap: wrap; justify-content: center; }
-    .scene-tabs button { padding: 8px 14px; font-size: 14px; }
   }
   @media (max-width: 700px) {
     .settings-nav { width: 110px; padding: 12px 4px; }
@@ -1487,7 +1501,7 @@
   /* ---------- 侧栏底部：头像行 + 设置齿轮 + 账号菜单 ---------- */
   /* 账号行是侧栏的页脚，得钉住：以前它紧贴历史最后一条，历史滚到底的时候两段糊在一起，
      分不清哪条是任务、哪条是「我」。加一条分隔线 + 一点上边距就够了。 */
-  .user-row { position: relative; display: flex; align-items: center; gap: 6px; margin: 8px 4px 0; padding-top: 8px; border-top: 1px solid var(--owb-border); }
+  .user-row { position: relative; display: flex; align-items: center; gap: 8px; margin: 8px 4px 0; padding-top: 8px; border-top: 1px solid var(--owb-border); }
   .user-row .user-chip { flex: 1; margin: 0; padding: 4px 6px; min-height: 34px; min-width: 0; border: 0; background: transparent; }
   .user-meta { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
   .user-meta .user-id { color: var(--owb-text-3); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1631,7 +1645,7 @@
      导航整体比弹窗标题右挪 20px（实测标题文字左边缘 280 / 导航图标列左边缘 300）。
      这里让它贴边，导航图标列正好落回 280，和标题文字同一列 */
   .m-body:has(> .settings-layout) { padding: 0; }
-  .card-item { border: 1px solid var(--owb-border); border-radius: var(--radius-lg); padding: 12px 14px; margin-bottom: 10px; }
+  .card-item { border: 1px solid var(--owb-border); border-radius: var(--radius-lg); padding: 12px 16px; margin-bottom: 12px; }
   /* 关于页的功能清单：十一项本来用「·」串成一整段，想看有没有 MCP 得逐字扫过去，
      换行时圆点还会随机掉到行首。摊成一排小标签，扫一眼就知道有什么 */
   .ab-feats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
@@ -1729,10 +1743,11 @@
      取 min(760px, 78vh)——大屏不会长成一条，小屏跟着视口缩，加上标题栏也还在 .modal 的 90vh 里面 */
   .settings-layout { display: flex; height: min(760px, 78vh); }
   .settings-nav { width: 160px; flex-shrink: 0; border-right: 1px solid var(--owb-border); padding: 12px 8px; overflow-y: auto; }
-  .settings-nav .cat { padding: 8px 12px; border-radius: var(--radius-md); font-size: 14px; color: var(--owb-text-2); cursor: pointer; margin-bottom: 2px; }
+  .settings-nav .cat { display: flex; align-items: center; min-height: 36px; width: 100%; text-align: left; border: none; background: transparent; padding: 8px 12px; border-radius: var(--radius-md); font-size: 14px; color: var(--owb-text-2); cursor: pointer; margin-bottom: 4px; }
+  .settings-nav .cat:focus-visible, .empty button:focus-visible { outline: 2px solid var(--owb-brand-text); outline-offset: 2px; }
   .settings-nav .cat:hover { background: var(--owb-bg-hover); }
-  .settings-nav .cat.active { background: var(--owb-brand-weak); color: var(--owb-text); font-weight: 600; box-shadow: inset 3px 0 0 var(--owb-brand); }
-  .settings-nav .cat .ci { display: inline-block; width: 22px; }
+  .settings-nav .cat.active { background: var(--owb-brand-weak); color: var(--owb-text); font-weight: 600; }
+  .settings-nav .cat .ci { display: inline-block; width: 24px; flex: none; }
   /* 外观页：分段按钮 + 色板。全是「点一下立刻生效」的选项，没有保存键 */
   .look-seg { display: flex; gap: 8px; flex-wrap: wrap; }
   .look-seg button { flex: 1; min-width: 88px; border: 1px solid var(--owb-border); background: var(--owb-card); color: var(--owb-text-2); border-radius: var(--radius-lg); padding: 10px 8px; cursor: pointer; font: inherit; font-size: 13px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-height: 62px; transition: border-color var(--owb-t-fast) var(--owb-ease), background var(--owb-t-fast) var(--owb-ease); }
@@ -1755,7 +1770,9 @@
   /* 留出滚动条的位置。12 个分页里「模型 / 搜索 / 进化 / 数据」四个内容不够长不出滚动条，
      其余八个出。开了「总是显示滚动条」的机器上来回切，实测整页内容横跳 11px。
      对话区（#chat-scroll）早就这么留了，这里跟上。 */
-  .settings-pane { flex: 1; padding: 16px 20px 24px; overflow-y: auto; font-size: 14px; scrollbar-gutter: stable; }
+  .speech-pref { margin-top: 16px; }
+  .speech-pref select { width: 100%; min-width: 0; margin-top: 8px; }
+  .settings-pane { min-width: 0; flex: 1; padding: 16px 20px 24px; overflow-y: auto; font-size: 14px; scrollbar-gutter: stable; }
   .form-row { display: flex; gap: 8px; }
   .form-row > * { flex: 1; }
   .ok-msg { font-size: 13px; color: var(--owb-ok-text); margin-left: 8px; }
@@ -2118,11 +2135,11 @@
   .usage-table th, .usage-table td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--owb-border); white-space: nowrap; }
   .usage-table th { color: var(--owb-text-3); font-weight: 500; }
   /* ---------- 专家 · 技能 · 连接器（主区页面） ---------- */
-  .hub-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+  .hub-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
   /* 这一行上的胶囊是按钮，不是标签，得跟旁边的搜索框和主按钮一样高 */
   .hub-head .chip { display: inline-flex; align-items: center; height: var(--owb-ctl-h); }
-  .hub-tabs { display: flex; gap: 4px; background: var(--owb-bg-side); border-radius: var(--radius-lg); padding: 3px; }
-  .hub-tabs button { border: none; background: transparent; border-radius: var(--radius-md); padding: 7px 16px; font-size: 14px; color: var(--owb-text-2); cursor: pointer; }
+  .hub-tabs { display: flex; gap: 4px; background: var(--owb-bg-side); border-radius: var(--radius-lg); padding: 4px; }
+  .hub-tabs button { border: none; background: transparent; border-radius: var(--radius-md); padding: 8px 16px; font-size: 14px; color: var(--owb-text-2); cursor: pointer; }
   .hub-tabs button.active { background: var(--owb-bg); color: var(--owb-text); font-weight: 600; box-shadow: var(--shadow-surface); }
   /* 搜索框的宽度只在这儿定。以前项目页内联 260、自动化页内联 240、技能中心和模板页
      干脆不写，flex:1 一路撑到 746——同一个控件量出四种宽度。260 是这里最长的
@@ -2134,7 +2151,7 @@
   .hub-search > .i { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); font-size: 13px; opacity: .5; pointer-events: none; }
   /* 全站唯一的分区小标题。以前媒体那一节另有一个 .sec-t，跟它只差 6px 下边距和 2px 图标间距，
      切页时标题跟下面第一行正文的距离会细微跳动——合成一条，要贴紧就在调用处内联覆盖下边距。 */
-  .hub-sec-title { font-size: 15px; font-weight: 600; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+  .hub-sec-title { font-size: 15px; font-weight: 600; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
   .hub-sec-title .sub { font-size: 12px; font-weight: 400; color: var(--owb-text-3); }
   /* 精选场景：横滑不换行，窄屏也不撑破主区 */
   .feat-scroll { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 10px; margin-bottom: 6px; scrollbar-width: thin; }
@@ -2144,20 +2161,20 @@
   .feat-card .tt { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
   .feat-card .dd { font-size: 13px; color: var(--owb-text-2); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .feat-card .go { font-size: 12px; color: var(--owb-brand-text); margin-top: 8px; }
-  .hub-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 12px; }
+  .hub-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 16px 0 12px; }
   .hub-sub { display: flex; gap: 16px; }
   .hub-sub button { border: none; background: none; padding: 4px 0; font-size: 15px; font-weight: 600; color: var(--owb-text-3); cursor: pointer; border-bottom: 2px solid transparent; }
   .hub-sub button.active { color: var(--owb-text); border-bottom-color: var(--owb-brand-text); }
   /* 叫 hub-chips 不叫 chips：首屏空状态那套 .chips 是居中 + max-width:720px 的，重名会串味 */
-  .hub-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .hub-chips { display: flex; gap: 8px; flex-wrap: wrap; }
   .chip { border: 1px solid var(--owb-border); background: var(--owb-bg); border-radius: var(--radius-full); padding: 4px 12px; font-size: 13px; color: var(--owb-text-2); cursor: pointer; line-height: 1.6; }
   .chip:hover { border-color: var(--owb-brand-text); color: var(--owb-brand-text); }
   .chip.active { background: var(--owb-brand-weak); border-color: var(--owb-brand-text); color: var(--owb-brand-text); font-weight: 500; }
-  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr)); gap: 12px; }
-  .ex-card { border: 1px solid var(--owb-border); border-radius: var(--radius-xl); padding: 14px; background: var(--owb-bg); display: flex; flex-direction: column; gap: 8px; position: relative; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr)); gap: 12px; }
+  .ex-card { border: 1px solid var(--owb-border); border-radius: var(--radius-xl); padding: 12px; background: var(--owb-bg); display: flex; flex-direction: column; gap: 8px; position: relative; }
   .ex-card:hover { border-color: var(--owb-brand-text); }
-  .ex-card .hd { display: flex; align-items: center; gap: 10px; }
-  .ex-card .av { width: 38px; height: 38px; flex: none; border-radius: var(--radius-lg); background: var(--owb-brand-weak); color: var(--owb-brand-text); display: flex; align-items: center; justify-content: center; font-size: 19px; }
+  .ex-card .hd { display: flex; align-items: center; gap: 8px; }
+  .ex-card .av { width: 40px; height: 40px; flex: none; border-radius: var(--radius-lg); background: var(--owb-brand-weak); color: var(--owb-brand-text); display: flex; align-items: center; justify-content: center; font-size: 19px; }
   .ex-card .nm { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
   .ex-card .nm span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* 右边的状态字长的时候，别把名字挤成 0 宽（连接器卡片踩过这个坑） */
@@ -2167,10 +2184,11 @@
   .ex-card .al.ok { color: var(--owb-ok-text); }
   .ex-card .al.bad { color: var(--owb-err-text); }
   .ex-card .ds { font-size: 13px; color: var(--owb-text-2); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: 40px; }
-  .ex-card .tg { display: flex; gap: 5px; flex-wrap: wrap; }
+  .ex-card .tg { display: flex; gap: 4px; flex-wrap: wrap; }
   .ex-card .tg i { color: var(--owb-text-3); background: var(--owb-bg-side); }
-  .ex-card .ops { display: flex; gap: 6px; margin-top: auto; padding-top: 4px; }
-  .ex-card .ops button { flex: 1; border: 1px solid var(--owb-border); background: var(--owb-bg); border-radius: var(--radius-md); padding: 5px 0; font-size: 13px; color: var(--owb-text-2); cursor: pointer; }
+  .ex-card .ops { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+  .ex-card .ops button { flex: 1 1 auto; min-height: var(--owb-ctl-h); max-width: 100%; overflow-wrap: anywhere; border: 1px solid var(--owb-border); background: var(--owb-bg); border-radius: var(--radius-md); padding: 4px 8px; font-size: 13px; color: var(--owb-text-2); cursor: pointer; }
+  .ex-card .ops:has(> button:nth-child(4)) button { flex-basis: calc(50% - 4px); }
   .ex-card .ops button:hover { border-color: var(--owb-brand-text); color: var(--owb-brand-text); }
   .ex-card .ops button.primary { background: var(--owb-brand); border-color: var(--owb-brand-text); color: #fff; }
   .ex-card.add { align-items: center; justify-content: center; border-style: dashed; cursor: pointer; color: var(--owb-text-3); min-height: 150px; text-align: center; }
@@ -2698,7 +2716,7 @@
     transition: background-color var(--owb-t-fast) var(--owb-ease), border-color var(--owb-t-fast) var(--owb-ease), color var(--owb-t-fast) var(--owb-ease), transform var(--owb-t-fast) var(--owb-ease);
   }
   .scene-tabs button:active, .chips button:active, .ask-opt:active, .pv-head button:active, .pv-deploy button:active { transform: scale(.96); }
-  .input-card:focus-within { border-color: var(--owb-brand-text); box-shadow: 0 8px 30px rgba(91,95,247,.13); }
+  .input-card:focus-within { border-color: var(--owb-brand-text); box-shadow: 0 0 0 3px var(--owb-brand-weak); }
 
   /* 入场动效：弹窗淡入上浮、页面淡入、消息上浮、toast 上滑 */
   .modal-mask.show { animation: owbFade .16s var(--owb-ease); }
@@ -3076,7 +3094,8 @@
   #owb-toast.err .i { color: var(--owb-err-text); }
   #owb-toast:not(.err) .i { color: var(--owb-ok-text); }
   /* 空态的场景 tab / 胶囊、@ 菜单、里程碑、计划卡：原先靠字符撑位，换 svg 后要 flex */
-  .scene-tabs button, .chips button, .mi, .ms-head, .ms-item, .pl-head, .dir-head, .time-head {
+  .scene-tabs button, .chips button { display: inline-flex; align-items: center; gap: 8px; }
+  .mi, .ms-head, .ms-item, .pl-head, .dir-head, .time-head {
     display: inline-flex; align-items: center; gap: 6px;
   }
   .mi, .ms-item, .dir-head, .time-head, .ms-head, .pl-head { display: flex; }

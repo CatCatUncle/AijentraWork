@@ -9,6 +9,7 @@ each message says *why*, not *which file*, so it reads better than this list.
 
 ## 2026
 
+- **Dec 27** v0.24.1: Task shortcuts now adapt to narrow windows. Long drafts leave more room for replies, and switching settings quickly keeps the last tab you chose. Fixed list scroll jumps, improved mobile admin navigation, reduced background polling and shared concurrent reads of static assets.
 - **Dec 27** v0.24.0: Switch chat models in the composer. Choose your own speech model in Settings → Models → My default speech model, without changing the team default. Chat selections stay with each conversation. Speech preferences apply across chats and respect provider sharing. The desktop app now displays 艾景特工作 and keeps its existing data directory and CLI. The video thumbnail cancellation test now waits for the process to start.
 - **Dec 21** v0.23.1: Installing from a GitHub `SKILL.md` link now includes scripts, templates and other files in the same folder. The desktop app uses the system proxy and tries a ZIP download if Git fails. Reinstall previously incomplete skills to restore missing files. Installation reports show file counts and warn about skipped files over 5 MB. Network errors identify the host and, when available, the underlying error code.
 

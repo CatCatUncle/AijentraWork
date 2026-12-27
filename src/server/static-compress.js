@@ -26,6 +26,9 @@
 const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
+const { promisify } = require("util");
+const brotli = promisify(zlib.brotliCompress);
+const gzip = promisify(zlib.gzip);
 
 /** 只压这几类。二进制（图片、字体、wasm）本来就压过了，再压一遍是纯烧 CPU */
 const TYPES = {
@@ -62,13 +65,13 @@ function pickEncoding(header) {
 }
 function compress(buf, enc) {
   return enc === "br"
-    ? zlib.brotliCompressSync(buf, {
+    ? brotli(buf, {
         params: {
           [zlib.constants.BROTLI_PARAM_QUALITY]: BR_QUALITY,
           [zlib.constants.BROTLI_PARAM_SIZE_HINT]: buf.length,
         },
       })
-    : zlib.gzipSync(buf, { level: 6 });
+    : gzip(buf, { level: 6 });
 }
 
 /**
@@ -85,7 +88,7 @@ function createStaticCompress(roots) {
       dir: path.resolve(r.dir),
     }))
     .sort((a, b) => b.prefix.length - a.prefix.length);
-  return function staticCompress(req, res, next) {
+  return async function staticCompress(req, res, next) {
     if (req.method !== "GET" && req.method !== "HEAD") return next();
     const enc = pickEncoding(req.headers["accept-encoding"]);
     if (!enc) return next();
@@ -104,7 +107,7 @@ function createStaticCompress(roots) {
     if (file !== hit.dir && !file.startsWith(hit.dir + path.sep)) return next();
 
     let st;
-    try { st = fs.statSync(file); } catch { return next(); }
+    try { st = await fs.promises.stat(file); } catch { return next(); }
     if (!st.isFile() || st.size < MIN_BYTES || st.size > MAX_BYTES) return next();
 
     const key = st.size + ":" + st.mtimeMs;
@@ -120,8 +123,28 @@ function createStaticCompress(roots) {
         etag: `W/"${st.size.toString(16)}-${Math.round(st.mtimeMs).toString(16)}"`,
         mtime: st.mtime.toUTCString(),
         enc: {},
+        pending: {},
       };
       cache.set(file, e);
+    }
+
+    // 同一文件版本、同一编码只启动一次读盘和压缩。旧任务完成时只写它自己的条目。
+    // 在设置响应头前处理失败，否则交回 express.static 时会带上错误的验证信息。
+    const fresh = req.headers["if-none-match"] === e.etag;
+    if (!fresh && !e.enc[enc]) {
+      if (!e.pending[enc]) {
+        e.pending[enc] = fs.promises.readFile(file)
+          .then(async (buf) => {
+            const current = await fs.promises.stat(file);
+            if (current.size !== st.size || current.mtimeMs !== st.mtimeMs) throw new Error("Static asset changed");
+            return compress(buf, enc);
+          })
+          .then((body) => { e.enc[enc] = body; })
+          .finally(() => { delete e.pending[enc]; });
+      }
+      try { await e.pending[enc]; } catch { return next(); }
+      if (res.destroyed) return;
+      if (cache.get(file) !== e) return next(); // 期间另一请求已读到新版
     }
 
     res.setHeader("Content-Type", e.type);
@@ -130,9 +153,7 @@ function createStaticCompress(roots) {
     res.setHeader("Cache-Control", "public, max-age=0");
     // 少了这行，中间任何一层缓存都可能把压过的那份发给不认压缩的客户端
     res.setHeader("Vary", "Accept-Encoding");
-    if (req.headers["if-none-match"] === e.etag) return res.status(304).end();
-
-    if (!e.enc[enc]) e.enc[enc] = compress(fs.readFileSync(file), enc);
+    if (fresh) return res.status(304).end();
     const body = e.enc[enc];
     res.setHeader("Content-Encoding", enc);
     res.setHeader("Content-Length", String(body.length));

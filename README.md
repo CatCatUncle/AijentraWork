@@ -4,12 +4,12 @@
 <p align="center"><b>个人可下载 Mac 或 Windows 桌面版，不必先搭服务器。企业可自行部署，单独采购软件商业授权。</b><br>
 读项目资料、整理表格、写周报，交付能继续编辑的 PPT、Word 和 Excel。<br>
 可接本机模型、云 API 或已有的 Codex、Claude Code。使用远程服务时，任务所需内容会发给相应服务商。</p>
-<p align="center"><a href="#quick-start"><b>▶ 做一份项目汇报 PPT</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">下载安装包</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.24.0">v0.24.0 更新说明</a> · <a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=license#buy-license"><b>购买商业授权</b></a> · <a href="https://openworkbuddy.work/">产品指南</a> · <a href="#文档">文档</a> · <a href="README.en.md">English</a></p>
+<p align="center"><a href="#quick-start"><b>▶ 做一份项目汇报 PPT</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">下载安装包</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.24.1">v0.24.1 更新说明</a> · <a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=license#buy-license"><b>购买商业授权</b></a> · <a href="https://openworkbuddy.work/">产品指南</a> · <a href="#文档">文档</a> · <a href="README.en.md">English</a></p>
 <p align="center"><a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><img src="https://img.shields.io/github/v/release/CatCatUncle/AijentraWork?style=flat-square" alt="正式发布版本"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20NC-5b5ff7?style=flat-square" alt="PolyForm Noncommercial 许可证"></a> <a href="https://github.com/CatCatUncle/AijentraWork/stargazers"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=flat-square&label=Star&color=5b5ff7" alt="收藏项目"></a></p>
 <p align="center"><a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28"></a></p>
 <p align="center"><sub>源码可查看 · 个人非商业使用免费 · 企业仅限评估且未用于实际业务时最长免费 30 天。<a href="COMMERCIAL-LICENSE.md">商业授权条款</a> · <a href="https://openworkbuddy.work/enterprise-evaluation/?from=github">在线整理需求</a> · <a href="https://openworkbuddy.work/assets/license-approval.docx">立项申请（Word）</a> · <a href="https://openworkbuddy.work/assets/license-procurement.xlsx">采购询价（Excel）</a></sub></p>
 <p align="center"><sub><a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">产品介绍</a> · 授权咨询：<a href="mailto:contact@aijentra.com">contact@aijentra.com</a> · 微信：<code>agi_smith</code></sub></p>
-<p align="center"><img src="docs/images/demo.gif" width="720" alt="艾景特工作 操作演示：输入任务、查看执行过程、打开成果文件"><br><sub>界面流程演示；首次成功耗时按下面的任务实测。</sub></p>
+<p align="center"><a href="docs/images/aijentra-work-home.png"><img src="docs/images/aijentra-work-home.png" width="1080" alt="艾景特工作首页：新建任务、办公快捷入口和对话模型选择"></a><br><sub>点「制作汇报 PPT」开始，或直接输入任务。输入框右下角的「对话」可切换聊天模型。</sub></p>
 
 ---
 
@@ -322,6 +322,7 @@ openworkbuddy engines use claude-code # 换执行引擎：跑在你已经付过�
 
 ## 最新动态
 
+- **12-27** v0.24.1：新任务快捷入口随窗口宽度自动换行；长草稿不再挤占过多对话空间，快速切换设置时不再跳回上一项。
 - **12-27** v0.24.0：输入框右下角点「对话」临时切换聊天模型；在「设置 → 模型 → 我的默认语音」选择配音模型，不影响其他成员。
 - **12-21** v0.23.1：GitHub 的 `SKILL.md` 链接会连同脚本和模板一起安装。桌面版支持系统代理，Git 失败时改用 ZIP。请备份后重装缺文件的技能。
 - **12-13** v0.23.0：历史任务可按置顶、产出文件筛选，用方向键和回车打开。命令行可只列会话 ID，长回复和后台会话减少重复渲染。

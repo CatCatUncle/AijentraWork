@@ -329,12 +329,13 @@ const CJK = /[㐀-鿿＀-￯　-〿]/;
 
   await section("常用任务：两组十项，补充提示而不覆盖草稿", () => {
     const scenes = slice(APP01, "const SCENES = {", "let sceneTag = null;", "常用任务");
-    const setter = slice(APP01, "function setSceneTag(", "\n", "选择任务");
+    const setter = slice(APP01, "function setSceneTag(", "\n}\n", "选择任务") + "\n}";
+    const chip = { dataset: { sceneTask: "撰写周报" }, setAttribute(k, v) { this[k] = v; } };
     const placeholder = slice(APP02, "function syncPlaceholder() {", "\n}\n", "输入提示") + "\n}";
     let focused = false;
     const inputEl = { value: "用户已经写好的要求", placeholder: "", focus() { focused = true; } };
     const api = vm.runInNewContext(scenes + "\nlet sceneTag = null;\n" + setter + "\n" + placeholder + "\n;({ SCENES, SCENE_HINTS, setSceneTag })", {
-      inputEl, renderComposerTags() {}, cliBusy: () => false, curBusy: () => false,
+      document: { querySelectorAll: () => [chip] }, inputEl, renderComposerTags() {}, cliBusy: () => false, curBusy: () => false,
       planPlaceholder: "", currentMode: "craft", MODE_PLACEHOLDER: { craft: "默认输入提示" },
     });
     eq(Object.keys(api.SCENES).length, 2, "首页只有两组，不增加分类负担");
@@ -343,6 +344,7 @@ const CJK = /[㐀-鿿＀-￯　-〿]/;
     eq(new Set(items).size, 10, "没有重复入口");
     for (const label of items) {
       api.setSceneTag(label);
+      eq(chip["aria-pressed"], String(label === chip.dataset.sceneTask), "任务选中态与标签一致");
       eq(inputEl.placeholder, api.SCENE_HINTS[label], `${label} 有针对性的输入提示`);
     }
     eq(inputEl.value, "用户已经写好的要求", "选择类型不会覆盖已输入的要求");

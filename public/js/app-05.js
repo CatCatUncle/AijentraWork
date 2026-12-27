@@ -862,23 +862,45 @@ const SETTING_CATS = [
  */
 const PLATFORM_ONLY_CATS = new Set(["search", "map", "evolve", "trace", "ops", "data", "im"]);
 async function renderSettings(active) {
+  // 快速切换时只让最后一次选择落屏，不让较慢的响应覆盖新分类或已打开的其他弹窗。
+  const ticket = {};
+  mBody.settingsTicket = ticket;
   const s = await fetch("/api/settings").then(r => r.json());
+  if (mBody.settingsTicket !== ticket) return;
   if (Array.isArray(s.moved_on_boot) && s.moved_on_boot.length) bootMoved = s.moved_on_boot;
   // 「助理设置」例外：成员绑的是他自己那套通道（自己的微信、飞书、群机器人），不碰服务器那套
   const cats = s.platform_owner ? SETTING_CATS : SETTING_CATS.filter(([k]) => !PLATFORM_ONLY_CATS.has(k) || (k === "im" && s.im_own));
   // 从别处跳进一个已经不画的标签页（旧的深链、上次停在「数据」页），别留一屏空白：退回模型页
   if (!cats.some(([k]) => k === active)) active = cats[0][0];
   // 存完重画同一页（个性化、执行追踪、助理设置、智能体都这么干）：记住右边滚到哪了，画完拉回去，别一保存就跳回顶上
+  const oldNav = mBody.querySelector(".settings-nav");
+  const top = oldNav?.scrollTop || 0, left = oldNav?.scrollLeft || 0;
+  const restoreFocus = oldNav?.contains(document.activeElement);
   const oldPane = mBody.querySelector("#settings-pane");
   const keepTop = oldPane && oldPane.dataset.cat === active ? oldPane.scrollTop : 0;
   mBody.innerHTML = `<div class="settings-layout">
     <div class="settings-nav">${cats.map(([k, label, icon]) =>
-      `<div class="cat ${k === active ? "active" : ""}" data-cat="${k}"><span class="ci">${ic(icon)}</span>${label}</div>`).join("")}</div>
+      `<button type="button" class="cat ${k === active ? "active" : ""}" data-cat="${k}" aria-controls="settings-pane" aria-current="${k === active}"><span class="ci">${ic(icon)}</span>${label}</button>`).join("")}</div>
     <div class="settings-pane" id="settings-pane"></div>
   </div>`;
-  mBody.querySelector(".settings-nav").addEventListener("click", (e) => {
+  const nav = mBody.querySelector(".settings-nav");
+  nav.addEventListener("click", (e) => {
     const cat = e.target.closest(".cat");
-    if (cat) renderSettings(cat.dataset.cat);
+    if (!cat) return;
+    if (cat.dataset.cat === active) {
+      mBody.settingsTicket = null; // 已在这一页，不刷新未保存的表单，也取消尚未落屏的切换
+      return;
+    }
+    renderSettings(cat.dataset.cat);
+  });
+  const selected = nav.querySelector(".active");
+  if (restoreFocus) selected.focus({ preventScroll: true });
+  // 导航重建时恢复滚动位置，移动端横排与桌面纵排共用；不滚动右侧表单。
+  requestAnimationFrame(() => {
+    if (!nav.isConnected) return;
+    nav.scrollTop = top;
+    nav.scrollLeft = left;
+    selected.scrollIntoView({ block: "nearest", inline: "nearest" });
   });
   const pane = mBody.querySelector("#settings-pane");
   pane.dataset.cat = active;
@@ -1627,7 +1649,7 @@ function personalSpeechCard(s) {
   const fallback = rows.find(m => m.default) || rows[0];
   const hint = rows.length ? "只影响你在对话里生成的配音，下一轮生效。"
     : s.platform_owner ? "请先在下方「按能力配置 → 配音」中添加语音合成模型。" : "暂无可用的语音模型，请联系管理员配置或共享。";
-  return `<div class="card-item" style="margin-top:14px">
+  return `<div class="card-item speech-pref">
     <label for="my-speech" class="t">${ic("mic")}我的默认语音</label>
     <span class="ok-msg" id="my-speech-status" role="status"></span>
     <div class="d" id="my-speech-info">${hint}</div>

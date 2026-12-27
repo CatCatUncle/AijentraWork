@@ -544,5 +544,68 @@ app.whenReady().then(async () => {
   ok(sOld.had && sOld.same.child >= 30 && sOld.same.attr >= 30, "★反向对照★ 原来的写法：同一状态同步 30 次，svg 拆了重建 30 次、title 重写 30 次", { had: sOld.had, same: sOld.same });
   ok(sOld.en.attr >= 60 && sOld.en.child >= 30, "★反向对照★ 英文界面下原来的写法：每次写中文、词典再换回英文，一次同步两次属性写", sOld.en);
 
+  console.log("\n工作台：选中态、旧响应与轮询");
+  const desk = await js(`(async () => {
+    const orig = window.fetch;
+    chatCol.replaceChildren(buildEmpty());
+    const choose = document.querySelector("#scene-chips button");
+    const input = document.getElementById("input");
+    const draft = input.value;
+    input.value = "测试草稿";
+    choose.click();
+    const pressed = choose.getAttribute("aria-pressed") === "true" && document.activeElement === input;
+    choose.click();
+    const kept = choose.getAttribute("aria-pressed") === "false" && input.value === "测试草稿";
+    input.value = draft;
+    const host = document.createElement("div");
+    host.innerHTML = '<div id="im-feed"></div><div id="ev-state"></div><div id="ev-hist"></div><pre id="ev-log"></pre>';
+    document.body.appendChild(host);
+    const feed = host.querySelector("#im-feed");
+    const row = {ts:"2026-01-01T10:00:00", text:"原消息", channel:"local", dir:"in"};
+    const rows = Array(100).fill(row);
+    renderAssistFeed(rows);
+    const first = feed.firstElementChild;
+    renderAssistFeed(rows);
+    const reused = first === feed.firstElementChild;
+    renderAssistFeed([{ ...row, text:"更新后" }, ...rows.slice(1)]);
+    const updated = feed.textContent.includes("更新后");
+    const saved = pageKind;
+    const visibility = Object.getOwnPropertyDescriptor(document, "hidden");
+    let status = 0, history = 0, running = true;
+    try {
+      pageKind = "eval";
+      Object.defineProperty(document, "hidden", { configurable: true, value: false });
+      window.fetch = async (url, opts) => {
+        if (url === "/api/eval/status") {
+          status++;
+          return Response.json({ running, startedAt: Date.now(), lines: ["同一行"], model: "fixture", exit: 0 });
+        }
+        if (url === "/api/eval/history") { history++; return Response.json({ runs: [] }); }
+        return orig(url, opts);
+      };
+      await updateEvalView();
+      const line = host.querySelector("#ev-log").firstChild;
+      await Promise.all([updateEvalView(true), updateEvalView(true)]);
+      await updateEvalView(true);
+      const quiet = line === host.querySelector("#ev-log").firstChild && history === 1 && status === 3;
+      Object.defineProperty(document, "hidden", { configurable: true, value: true });
+      await updateEvalView(true);
+      Object.defineProperty(document, "hidden", { configurable: true, value: false });
+      running = false;
+      await updateEvalView(true);
+      return { pressed, kept, reused, updated, quiet, status, history };
+    } finally {
+      if (assistTimer) { clearInterval(assistTimer); assistTimer = null; }
+      if (visibility) Object.defineProperty(document, "hidden", visibility);
+      else delete document.hidden;
+      window.fetch = orig;
+      pageKind = saved;
+      host.remove();
+    }
+  })()`);
+  ok(desk.pressed && desk.kept, "快捷任务有选中态，再点取消，保留草稿", desk);
+  ok(desk.reused && desk.updated, "助理满 100 条后能换新消息，不变化时不拆 DOM", desk);
+  ok(desk.quiet && desk.status === 4 && desk.history === 2, "评测不叠问、隐藏不问，历史只在初次和结束时取，日志不变不重写", desk);
+
   finish(fail ? 1 : 0);
 }).catch((e) => { console.error("❌ 界面线程热路径测试自己炸了：", (e && e.stack) || e); finish(1); });

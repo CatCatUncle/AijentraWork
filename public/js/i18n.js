@@ -4593,7 +4593,7 @@
     visit(target); return missing;
   }
 
-  let mo = null;
+  let mo = null, translated = false;
   function watch() {
     const doc = root && root.document;
     if (mo || !doc || typeof root.MutationObserver !== "function") return;
@@ -4618,8 +4618,16 @@
     if (!doc) return;
     const lang = getLang();
     if (doc.documentElement) doc.documentElement.lang = lang === "en" ? "en" : "zh-CN";
-    apply(doc.body, lang);
-    watch();
+    // 中文是源文，首屏无需遍历 DOM，也不用为每一批流式输出唤醒观察者。
+    // 从英文切回来时仍须还原此前翻过的文本和属性。
+    if (lang === "zh") {
+      if (mo) { mo.disconnect(); mo = null; }
+      if (translated) apply(doc.body, lang);
+    } else {
+      apply(doc.body, lang);
+      watch();
+    }
+    translated = lang !== "zh";
     try { doc.dispatchEvent(new root.CustomEvent("owb-lang", { detail: { lang } })); } catch {}
   }
   function setLang(l) {

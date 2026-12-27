@@ -3178,7 +3178,7 @@ function renderNav(current) {
       items
         .map(
           (it) =>
-            `<a class="ad-nav-i${it.id === current ? " on" : ""}" href="#/${it.id}">${ic(it.icon)}<span>${esc(it.title)}</span></a>`
+            `<a class="ad-nav-i${it.id === current ? " on" : ""}" href="#/${it.id}"${it.id === current ? ' aria-current="page"' : ""}>${ic(it.icon)}<span>${esc(it.title)}</span></a>`
         )
         .join("")
     );
@@ -3188,7 +3188,7 @@ function renderNav(current) {
     : `<div class="ad-nav-none">没有叫「${esc(navQ.trim())}」的页面。<br>试试「额度」「邀请」「白名单」这类词。</div>`;
   // 当前页在折叠的视野之外时把它滚进来——不然搜完一清空，人就不知道自己站在哪了
   const on = $("ad-nav").querySelector(".ad-nav-i.on");
-  if (on && !q) on.scrollIntoView({ block: "nearest" });
+  if (on && !q) on.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 /** 搜索框：输入即筛，回车进第一条，Esc 清空。挂一次，之后 renderNav 只管 innerHTML */
 function bindNavSearch() {

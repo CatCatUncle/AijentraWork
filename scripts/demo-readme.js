@@ -10,8 +10,8 @@ const fs = require("fs");
 const path = require("path");
 
 const ALT = {
-  "README.md": "OpenWorkBuddy 演示：说一句话，助理自己干活，交付能打开的文件",
-  "README.en.md": "OpenWorkBuddy demo: say what you need, the agent does the work and hands you real files",
+  "README.md": "艾景特工作 演示：说一句话，助理自己干活，交付能打开的文件",
+  "README.en.md": "艾景特工作 demo: say what you need, the agent does the work and hands you real files",
 };
 
 /** @returns {{ md: string, changed: boolean, reason?: "already"|"no-anchor" }} */

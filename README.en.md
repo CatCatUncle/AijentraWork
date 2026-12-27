@@ -4,12 +4,12 @@
 <p align="center"><b>A local-first desktop AI agent for Mac and Windows, with self-hosting for teams.</b><br>
 Turn project notes and spreadsheets into editable presentations, documents and reports.<br>
 Use a local model, a cloud API or an existing Codex or Claude Code installation. Remote services receive the task data they need.</p>
-<p align="center"><a href="#quick-start"><b>▶ Make a project update deck</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">Download</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.24.0">v0.24.0 release notes</a> · <a href="https://aijentra.com/en/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=license#licensing"><b>Get a license quote</b></a> · <a href="https://openworkbuddy.work/en/">Product guide</a> · <a href="#docs">Docs</a> · <a href="README.md">中文</a></p>
+<p align="center"><a href="#quick-start"><b>▶ Make a project update deck</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">Download</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.24.1">v0.24.1 release notes</a> · <a href="https://aijentra.com/en/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=license#licensing"><b>Get a license quote</b></a> · <a href="https://openworkbuddy.work/en/">Product guide</a> · <a href="#docs">Docs</a> · <a href="README.md">中文</a></p>
 <p align="center"><a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><img src="https://img.shields.io/github/v/release/CatCatUncle/AijentraWork?style=flat-square" alt="Published release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20NC-5b5ff7?style=flat-square" alt="PolyForm Noncommercial license"></a> <a href="https://github.com/CatCatUncle/AijentraWork/stargazers"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=flat-square&label=Star&color=5b5ff7" alt="Bookmark the project"></a></p>
 <p align="center"><a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28"></a></p>
 <p align="center"><sub>Source available · Free for personal noncommercial use · Companies may evaluate for up to 30 days before business use. <a href="COMMERCIAL-LICENSE.md">License terms</a> · <a href="https://openworkbuddy.work/en/about/#directory">Product names and downloads</a> · <a href="https://aijentra.com/ai-office/#buy-license">Request a software license quote (Chinese)</a> · <a href="https://openworkbuddy.work/assets/license-procurement.xlsx">Procurement worksheet (XLSX, Chinese)</a></sub></p>
 <p align="center"><sub><a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">Product overview (Chinese)</a> · Licensing: <a href="mailto:contact@aijentra.com">contact@aijentra.com</a> · WeChat: <code>agi_smith</code></sub></p>
-<p align="center"><img src="docs/images/demo.gif" width="720" alt="艾景特工作 workflow: submit a task, inspect execution and open delivered files"><br><sub>Workflow demonstration. Measure first success with the task below.</sub></p>
+<p align="center"><a href="docs/images/aijentra-work-home.en.png"><img src="docs/images/aijentra-work-home.en.png" width="1080" alt="艾景特工作 home screen with task shortcuts, chat model selector and composer"></a><br><sub>Choose a task or type a request. Select a chat model at the bottom right of the composer.</sub></p>
 
 ---
 
@@ -311,6 +311,7 @@ The built-in Agent alternates model decisions and tool execution, with concurren
 
 ## What's new
 
+- **Dec 27** v0.24.1: Task shortcuts now adapt to narrow windows. Long drafts leave more room for replies, and switching settings quickly keeps the last tab you chose.
 - **Dec 27** v0.24.0: Switch chat models in the composer. Choose your own speech model in Settings → Models → My default speech model, without changing the team default.
 - **Dec 21** v0.23.1: GitHub `SKILL.md` links now install the folder with its scripts and templates. Desktop installs use the system proxy and try ZIP if Git fails. Reinstall incomplete skills after backing up local edits.
 - **Dec 13** v0.23.0: Filter history by pinned tasks or generated files, open results with the keyboard and list session IDs in the CLI. Long replies and background conversations need less repeated rendering.

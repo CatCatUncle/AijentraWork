@@ -10503,6 +10503,7 @@ const HL_STUBS = `
   const chatScroll = document.createElement("div");
   chatScroll.style.cssText = "overflow:auto;height:200px;width:200px";
   chatScroll.innerHTML = "<div style='height:1000px'></div>";
+  const chatCol = chatScroll.firstElementChild;
   document.body.appendChild(chatScroll);
 `;
 const HL_CHECKS = FLUSH_SRC + `
@@ -10712,6 +10713,10 @@ const HL_CHECKS = FLUSH_SRC + `
   ok("贴着底的：对话区变矮后还贴着底，最后几行没被挤到输入框后面（离底 " + st.gap + "px）", st.gap < 1);
   const nst = await stickTo(false);
   ok("翻到上面看旧消息的：对话区变矮也不把人拽到底（" + nst.before + " → " + nst.after + "）", nst.after === nst.before);
+  chatCol.classList.add("wide-page");
+  const wide = await stickTo(true);
+  ok("技能与资料等列表不继承对话贴底行为，窗口变化后保持原位", wide.after === wide.before && wide.gap > 0);
+  chatCol.classList.remove("wide-page");
 
   probe.remove();
   return names;

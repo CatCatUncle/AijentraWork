@@ -1,9 +1,14 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Copyright (c) 2026 开发者猫叔 (DeveloperCatUncle) · 商业使用需授权：COMMERCIAL-LICENSE.md
 let evalWasRunning = false; // 跑着→停了的那一下：重判刚跑完，开着的明细要换成新结论
-async function updateEvalView() {
-  if (pageKind !== "eval") return;
+async function updateEvalView(poll = false) {
+  const page = document.getElementById("ev-state");
+  if (pageKind !== "eval" || !page || (poll && (document.hidden || page._statusPending))) return;
+  const ticket = {};
+  page._statusPending = ticket;
   const st = await fetch("/api/eval/status").then((r) => r.json()).catch(() => null);
+  if (!page.isConnected || page._statusPending !== ticket) return;
+  page._statusPending = null;
   if (pageKind !== "eval" || !st) return;
   const state = document.getElementById("ev-state"), log = document.getElementById("ev-log"), histBox = document.getElementById("ev-hist"), btn = document.getElementById("ev-start");
   if (!state || !log || !histBox) return;
@@ -18,7 +23,7 @@ async function updateEvalView() {
   if (st.running) {
     setMsg(state, "hourglass", `${rejudge ? "评委 " + st.model + " 重判中…" : st.model + " 评测中…"} ${Math.round((Date.now() - st.startedAt) / 1000)}s`);
     if (btn) btn.disabled = true;
-    if (!assistTimer) assistTimer = setInterval(updateEvalView, 2000);
+    if (!assistTimer) assistTimer = setInterval(() => updateEvalView(true), 2000);
   } else {
     if (assistTimer) { clearInterval(assistTimer); assistTimer = null; }
     if (btn) btn.disabled = false;
@@ -30,11 +35,19 @@ async function updateEvalView() {
   if (st.lines && st.lines.length) {
     // hidden 属性是 UA 的 display:none，style.display="" 顶不掉它——得撤属性
     log.hidden = false;
-    log.textContent = st.lines.join("\n");
-    if (st.running) log.scrollTop = log.scrollHeight;
+    const output = st.lines.join("\n");
+    if (log.textContent !== output) {
+      const atEnd = log.scrollHeight - log.clientHeight - log.scrollTop < 32;
+      log.textContent = output;
+      if (st.running && atEnd) log.scrollTop = log.scrollHeight;
+    }
   }
+  // 评测历史会逐个读磁盘上的结果文件；运行中每 2 秒只更新进度，首屏、手动操作和结束时再刷新历史。
+  if (poll && st.running && histBox._loaded) return;
+  histBox._historyRequest = ticket;
   const hj = await fetch("/api/eval/history").then((r) => r.json()).catch(() => null);
-  if (pageKind !== "eval") return;
+  if (pageKind !== "eval" || !histBox.isConnected || histBox._historyRequest !== ticket || !hj) return;
+  histBox._loaded = true;
   const hist = Array.isArray(hj) ? hj : (hj && hj.runs) || [];
   const baseline = (hj && !Array.isArray(hj) && hj.baseline) || null;
   if (!hist.length) {

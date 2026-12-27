@@ -29,7 +29,14 @@ for (const [file, label, why, commercial] of [["README.md", "## 快速开始："
  assert.equal(prompt[1] + "\n", read(file === "README.md" ? "examples/quick-start/task.md" : "examples/quick-start/task.en.md"), file + ": README and downloadable task must match");
  assert.ok(quick.includes("Craft")); assert.ok(quick.includes("examples/quick-start/"));
  assert.ok(text.slice(0, start).includes('href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result"'), file + ": first screen must link to the product page with referral tags");
- assert.ok(!text.includes('width="120"')); assert.ok(text.includes('src="docs/images/demo.gif"'));
+ assert.ok(!text.includes('width="120"'));
+ const home = file === "README.md" ? "docs/images/aijentra-work-home.png" : "docs/images/aijentra-work-home.en.png";
+ const hero = text.slice(0, start);
+ assert.ok(hero.includes('src="' + home + '"') && hero.includes('href="' + home + '"'), file + ": link to the current home screenshot");
+ assert.ok(!hero.includes("docs/images/demo.gif"), file + ": do not show the legacy demo");
+ const screenshot = fs.readFileSync(path.join(root, home));
+ assert.equal(screenshot.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+ assert.ok(screenshot.readUInt32BE(16) >= 1080, file + ": readable home screenshot");
  const mail = "contact@aijentra.com", wechat = "agi_smith";
  for (const [area, section] of [["first screen", text.slice(0, start)], ["commercial licensing", text.slice(text.indexOf(commercial))]]) {
   assert.ok(section.includes("mailto:" + mail) && section.includes(wechat), file + ": " + area + " must retain public licensing email and WeChat");

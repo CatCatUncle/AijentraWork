@@ -1514,6 +1514,11 @@ function openPageView(kind) {
   renderHistory();
   document.querySelectorAll(".side-nav .item").forEach(el => el.classList.toggle("active", el.dataset.view === kind || (kind === "assist" && el.id === "ab-head")));
   chatCol.classList.toggle("wide-page", !!v.wide);
+  // 旧对话最后一次出字可能还排着滚底帧。换页取消它，不影响手动「回到最新」。
+  if (v.wide) {
+    if (scrollRaf) { cancelAnimationFrame(scrollRaf); scrollRaf = 0; }
+    chatScroll.scrollTop = 0;
+  }
   chatCol.innerHTML = '<div class="assist-page" id="assist-page"></div>';
   v.render();
 }
@@ -1524,10 +1529,14 @@ function openAssistView() {
   let busy = false;
   assistTimer = setInterval(async () => {
     if (pageKind !== "assist" || !document.getElementById("im-feed")) { clearInterval(assistTimer); assistTimer = null; return; }
-    if (busy) return;
+    if (busy || document.hidden) return;
+    const feed = document.getElementById("im-feed");
     busy = true;
     try {
-      renderAssistFeed(await fetch("/im/log").then(r => r.json()).catch(() => []));
+      const log = await fetch("/im/log").then(r => r.json()).catch(() => null);
+      if (!feed.isConnected || document.hidden) return;
+      // 本机发送中保留临时气泡，完成时 doAssistLocal 会取最新日志。网络失败不能清空已有消息。
+      if (Array.isArray(log) && !feed.querySelector("#im-pending")) renderAssistFeed(log);
       await updateAssistLive();
     } finally { busy = false; }
   }, 5000);
@@ -1633,7 +1642,7 @@ async function doAssistLocal(text, model) {
   let liveBusy = false; // 上一问没回来不叠问：连接占满时 1.5 秒一条，越排越长
   const liveT = setInterval(async () => {
     const el = document.querySelector("#im-pending .im-b");
-    if (!el || liveBusy) return;
+    if (!el || liveBusy || document.hidden) return;
     liveBusy = true;
     const p = await fetch("/im/progress").then(r => r.json()).catch(() => null).finally(() => { liveBusy = false; });
     if (p && p.local_assist && p.local_assist.text && el.isConnected) setMsg(el, "hourglass", p.local_assist.text);
@@ -1654,6 +1663,7 @@ async function updateAssistLive() {
   const feed = document.getElementById("im-feed");
   if (!feed) return;
   const p = await fetch("/im/progress").then(r => r.json()).catch(() => null);
+  if (!feed.isConnected) return;
   const remote = p ? Object.entries(p).filter(([k, v]) => k !== "local_assist" && v && v.text) : [];
   let el = document.getElementById("im-remote-live");
   if (!remote.length) { el?.remove(); return; }
@@ -1673,8 +1683,12 @@ function renderAssistFeed(log) {
   const CH_TXT = { feishu: "飞书", qq: "QQ", wechat_ilink: "微信", wecom_app: "企业微信", wechat_mp: "公众号", wecom: "企业微信", webhook: "Webhook", local: "本地" };
   const CH_ICON = { feishu: "bird", qq: "message-circle", wechat_ilink: "message-square", wecom_app: "building-2", wechat_mp: "megaphone", local: "laptop" };
   const n = (log || []).length;
-  if (feed._n === n) return; // 没有新消息就不重绘，避免打断用户滚动/选中
+  // 服务端只返回最近 100 条；满窗后长度不再增加，必须同时看最新一条。
+  const head = n ? log[0] : null;
+  const key = head && JSON.stringify([head.ts, head.channel, head.connection, head.dir, head.text]);
+  if (feed._n === n && feed._head === key) return;
   feed._n = n;
+  feed._head = key;
   const atBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 60;
   feed.innerHTML = n
     ? log.slice().reverse().map(m => {

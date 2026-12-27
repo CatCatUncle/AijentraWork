@@ -1,6 +1,6 @@
 {
   "name": "openworkbuddy",
-  "version": "0.24.0",
+  "version": "0.24.1",
   "description": "艾景特工作 — 本地桌面 AI Agent，支持自选模型、本机 CLI、团队自托管和可编辑的 PPTX、DOCX、XLSX 文件交付。",
   "keywords": ["aijentra-work", "openworkbuddy", "desktop-agent", "local-first", "office-automation", "self-hosted", "mcp", "cli"],
   "bugs": { "url": "https://github.com/CatCatUncle/AijentraWork/issues" },

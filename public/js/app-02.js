@@ -2391,8 +2391,7 @@ document.getElementById("new-task").onclick = () => {
 };
 renderHistory();
 loadPinnedFiles(false);
-renderLaneTabs();
-refreshLanes();
+renderLaneTabs(); // 先画本地默认项；只在 initAuth 确认账号后拉一次服务端工作线。
 pollCliLive(); // 这台机器的终端里有没有在跑活儿——工程线那个数字就是它
 reattachRunning(); // 刷新页面不丢正在跑的任务：找回并接上直播
 
@@ -3408,7 +3407,7 @@ bindComposer();
 // ================= 弹窗（技能/专家/定时/设置中心） =================
 // 关弹窗前先把快捷键改绑的武装态撤了。document 上那个捕获 keydown 不撤掉的话，
 // 弹窗关了它还在吞键：用户回聊天框打的第一个字符会消失，还会被静默绑成快捷键
-const closeModal = () => { if (window.__scCancelRebind) window.__scCancelRebind(); mask.classList.remove("show"); };
+const closeModal = () => { mBody.settingsTicket = null; if (window.__scCancelRebind) window.__scCancelRebind(); mask.classList.remove("show"); };
 document.getElementById("m-close").onclick = closeModal;
 mask.addEventListener("click", (e) => { if (e.target === mask) closeModal(); });
 document.querySelectorAll(".side-nav").forEach((nav) => nav.addEventListener("click", (e) => {
@@ -3440,6 +3439,7 @@ async function openModal(kind, subTab) {
   if (kind === "library") return openPageView("lib"); // 资料库同理
   closeSidebar();
   mask.classList.add("show");
+  mBody.settingsTicket = null;
   modalBox.dataset.kind = kind;
   modalBox.classList.toggle("wide", ["settings", "account", "proj-edit"].includes(kind));
   if (kind === "account") {
